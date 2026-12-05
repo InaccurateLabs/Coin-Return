@@ -100,10 +100,12 @@ first phone in all three modes):
 | **Held until the handset goes down** | nothing yet | collected if a call was answered, otherwise returned |
 | **Collected as each one drops** | nothing to do: each coin was collected as it dropped | nothing to do |
 
-- A call is "answered" when ringback or dialing turns into a connected call. A busy line,
-  no answer, or only the board's own free codes don't count.
-- **No answered call:** when the handset goes down with coins and no answered call, they are returned or
-  collected, as chosen on the card (the board's own codes, like 314, don't count as an answered call).
+- A call is "answered" when ringback or dialing turns into a connected call. A wrong number, a busy line,
+  no answer, or only the board's own codes don't count.
+- **No answered call:** when the handset goes down with coins and no answered call, they are, as chosen
+  on the card: **returned**; **collected if one of the board's codes was used, else returned** (a code
+  that isn't ticked Free, like 1212 for the weather, keeps the coin, while a wrong number or no answer
+  gives it back); or **collected**.
 - **Coin limit:** the hopper jams if too many coins pile up and are released together, so at a set number
   of coins (8 by default, 0 for no limit) they are returned or collected at once.
 - **A coin from the coin board while the handset is down** is returned at once, in every mode.

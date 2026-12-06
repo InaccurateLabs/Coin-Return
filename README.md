@@ -90,24 +90,28 @@ To add a phone, add a row to each table (and a `KNOWN[]` entry), mark anything n
 | Phone | Housing | Controller board | Made | Source |
 |---|---|---|---|---|
 | **GTE / Quadrum 120B style** (the project's first phone) | GTE / Quadrum, coin return lower right | **HB-1301-B** (40-pin DIP, two CP Clare reed relays, 310 V gas tube); smart or dumb not known **[verify]** | week 51, 1997 | photos and bench tests, 2026-10-24 to 2026-10-31 |
+| **Protel 7000** (the project's second phone) | not recorded **[verify]** (Protel fitted the 7000 to GTE / Quadrum-style housings) | **Protel model 7000** smart (COCOT) chassis, PCB marked ISS 1 26970, PRN85272: counts the coins, speaks its prompts, programmed by modem; electronic coin validator; NiCad pack inside (4.8 V when good) | not recorded | the user's notes, 2026-12-06; Protel's Flash 7000 installation manual (FL7000IUG2.0, telesfor.org) |
 
 ### 2. Coin detection
 
 | Phone | Sensor | Cable | Wires | Signal | Coins | Coin tones |
 |---|---|---|---|---|---|---|
 | GTE / Quadrum 120B style | passive coin switches (measured) | 4-wire, Molex KK 396 (coin board J3) | green common; white quarter, red dime, blue nickel | contact to common; closes for 40-95 ms per coin (measured with the coin switch capture: nickel 44-95 ms, dime 44-51 ms, quarter about 40 ms, with up to 3 ms of chatter at first contact) | 5, 10, 25 cents | not checked **[verify]** |
+| Protel 7000 | electronic coin validator; whether its 4-wire cable carries plain contacts the coin board can read is not known **[verify]** | 4-wire | Protel's setup sheet: green ground, white quarter, red dime, blue nickel (the first phone's order) **[verify]** | not measured | 5, 10, 25 cents (the validator takes all US and Canadian coins) | not checked |
 
 ### 3. Coin relay
 
 | Phone | Relay | Coils | Wires | Resistance | Operates at | Direction | Switch-off | Cable |
 |---|---|---|---|---|---|---|---|---|
 | GTE / Quadrum 120B style | **HD550002C** (QTI) | one, polarized | white and green to the coil path; red not connected | about 1 k at rest; 0.1 ohm across the coil once operated | 55 V no, 60 V yes on the bench (relay alone); **in the phone it needs 87 V** (about 67 mA through the 1.1 k coil) | white positive: lever left, **collect** (bench; confirm in the phone) **[verify]**; reversed: lever right, return | a contact on the white-green path opens as it operates, so it switches itself off | 3-wire, Molex KK 396 (coin board J2) |
+| Protel 7000 | escrow relay, **two coils**: left collect, right return | two | 3-wire plug, left to right **green, red, white**; collect coil on white and red; the return coil also uses green. Which wire is the common: **[verify]** | not measured yet: the readings so far (27 k each coil, 127 k green-white, 280 k green-red, drifting) were taken with the plug on the Protel board, so they include its circuit **[verify]** | not measured. The Protel fires it from its 4.8 V NiCad pack, so expect a low-voltage coil **[verify]** | left coil collects, right coil returns | not known | 3-wire, to the Protel board |
 
 ### 4. Coin board settings
 
 | Phone | Relay connector | J10 (two-coil) | HV (J14, J7-J9) | Pulse | Swap | Coin 4 | Tested |
 |---|---|---|---|---|---|---|---|
 | GTE / Quadrum 120B style | J2 | off | fit **J14 + J7 (87 V)**; 60 V and 78 V don't give the relay enough current with the phone's levers attached | 100 ms works (the armature moves at about 65-70 ms, seen as a dip in the coil current); 100-150 ms | **off** (the default): confirmed in the phone, collect and return both go the right way. On the bench alone, white positive collected, which looked like "on" | 0 (not fitted) | **yes**: collect and return in the phone, on answer and at hang-up (2026-11-14/15, 87 V, 100 ms) |
+| Protel 7000 | J11, with the common on pin 2 **[verify]** | **on** (two coils) **[verify]** | not known. The relay is fired from about 5 V in the phone: measure the coils, and try the lowest setting (J14 off, about 19 V) first **[verify]** | not known | not known | 0 | **no** |
 
 Notes on the columns:
 
@@ -133,6 +137,28 @@ Notes on the columns:
 - **A reversed J3 plug** counts nickels but not dimes or quarters.
 - **Marginal 3.3 V on the cable** (a bad crimp, or a clone module's small regulator) gives
   odd ADC readings and resets; coin board v2 has its own regulator for this.
+
+### The second phone: Protel 7000
+
+A smart (COCOT) phone, on line 1 of the bench fixture since 2026-12-06. Two ways to run it:
+
+- **On its own board** (Phone type: "Its own smart board"). The Protel counts the coins and works
+  the relay; Analog Redial only gives it a line. It needs the right tip/ring polarity, enough
+  loop current (it runs from the line and charges its NiCad from it) and, after a fresh
+  initialisation, a rate download from Protel's ExpressNet software by modem.
+- **Bypassed** (Phone type: "Coin switches and coin relay wired to the coin board"): the coin
+  cable on J3 and the two-coil relay on J11 with J10 fitted, once the coils are measured.
+
+Its own diagnostics (manual Appendix H), with no computer: with the handset down, hold the
+program button (just below the terminal block), lift the handset, release at the beep, then dial
+**9, 0, 2** with pauses. Three beeps right after the 9 means the phone was never initialised.
+Then each key is read back (keypad test) and each coin announced (coin recognition test);
+coin then **\*1** refunds and **\*2** collects (relay test); **\*3** says "Thank you" if the line is
+good and warbles if tip and ring are reversed or loop current isn't seen; **\* #** exits.
+Initialising: program mode, then **00** + the phone's 10-digit number + **\***.
+
+First notes (2026-12-06): the NiCad pack reads 0.6 V (flat); with the handset up the phone
+gives a quiet beep about once a second.
 
 ### Still to find out for the first phone
 

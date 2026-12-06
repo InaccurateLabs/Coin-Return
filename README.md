@@ -21,6 +21,7 @@ collects or returns the coins by firing the phone's coin relay.
 | This one | the project as a whole: what the pieces are, status, payphone types, links |
 | [docs/coin-board.md](docs/coin-board.md) | the coin board: how it works, output stage wiring pin by pin, parts and PCB layout |
 | [docs/payphone-firmware.md](docs/payphone-firmware.md) | the firmware: the Payphone tab (coin tones, coin required, messages, log) and the coin board's driver |
+| [docs/protel-7000.md](docs/protel-7000.md) | the second phone, a Protel 7000: its chassis, coin relay, diagnostic codes, and running it with or without its own board |
 
 Public version of the board reference: [docs/hardware-coin-board.md](../docs/hardware-coin-board.md).
 
@@ -90,7 +91,7 @@ To add a phone, add a row to each table (and a `KNOWN[]` entry), mark anything n
 | Phone | Housing | Controller board | Made | Source |
 |---|---|---|---|---|
 | **GTE / Quadrum 120B style** (the project's first phone) | GTE / Quadrum, coin return lower right | **HB-1301-B** (40-pin DIP, two CP Clare reed relays, 310 V gas tube); smart or dumb not known **[verify]** | week 51, 1997 | photos and bench tests, 2026-10-24 to 2026-10-31 |
-| **Protel 7000** (the project's second phone) | not recorded **[verify]** (Protel fitted the 7000 to GTE / Quadrum-style housings) | **Protel model 7000** smart (COCOT) chassis, PCB marked ISS 1 26970, PRN85272: counts the coins, speaks its prompts, programmed by modem; electronic coin validator; NiCad pack inside (4.8 V when good) | not recorded | the user's notes, 2026-12-06; Protel's Flash 7000 installation manual (FL7000IUG2.0, telesfor.org) |
+| **Protel 7000** (the project's second phone; [details](docs/protel-7000.md)) | not recorded **[verify]** (Protel fitted the 7000 to GTE / Quadrum-style housings) | **Protel model 7000** smart (COCOT) chassis, PCB marked ISS 1 26970, PRN85272: counts the coins, speaks its prompts, programmed by modem; electronic coin validator; NiCad pack inside (4.8 V when good) | not recorded | the user's notes, 2026-12-06; Protel's Flash 7000 installation manual (FL7000IUG2.0, telesfor.org) |
 
 ### 2. Coin detection
 
@@ -140,25 +141,9 @@ Notes on the columns:
 
 ### The second phone: Protel 7000
 
-A smart (COCOT) phone, on line 1 of the bench fixture since 2026-12-06. Two ways to run it:
-
-- **On its own board** (Phone type: "Its own smart board"). The Protel counts the coins and works
-  the relay; Analog Redial only gives it a line. It needs the right tip/ring polarity, enough
-  loop current (it runs from the line and charges its NiCad from it) and, after a fresh
-  initialisation, a rate download from Protel's ExpressNet software by modem.
-- **Bypassed** (Phone type: "Coin switches and coin relay wired to the coin board"): the coin
-  cable on J3 and the two-coil relay on J11 with J10 fitted, once the coils are measured.
-
-Its own diagnostics (manual Appendix H), with no computer: with the handset down, hold the
-program button (just below the terminal block), lift the handset, release at the beep, then dial
-**9, 0, 2** with pauses. Three beeps right after the 9 means the phone was never initialised.
-Then each key is read back (keypad test) and each coin announced (coin recognition test);
-coin then **\*1** refunds and **\*2** collects (relay test); **\*3** says "Thank you" if the line is
-good and warbles if tip and ring are reversed or loop current isn't seen; **\* #** exits.
-Initialising: program mode, then **00** + the phone's 10-digit number + **\***.
-
-First notes (2026-12-06): the NiCad pack reads 0.6 V (flat); with the handset up the phone
-gives a quiet beep about once a second.
+A smart (COCOT) phone on a Protel model 7000 chassis, with a two-coil QTI coin relay. Everything
+about it is on its own page, [docs/protel-7000.md](docs/protel-7000.md): photos, connectors, the
+relay, the chassis's diagnostic codes, initialising, bypassing the chassis, and adding a ringer.
 
 ### Still to find out for the first phone
 

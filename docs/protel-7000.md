@@ -26,7 +26,7 @@ bottom right).*
 | Housing | GTE / Quadrum style (single slot, coin return lower right) **[verify]** |
 | Coin relay | QTI, label reads **HD5000180P** (partly legible) **[verify]**: two coils, left collect, right return |
 | Coin detection | coin switches (three orange fingers: nickel, dime, quarter) to the chassis's **Trigger switch** header. The chassis also has an **Electronic coin validator** port; whether anything is plugged into it **[verify]** |
-| Ringer | **no bell**: the chassis has an electronic ringer. Protel sold a double-gong bell ringer assembly that mounts on the chassis |
+| Ringer | **no bell**: it rings through the beeper on the chassis board (an electronic ringer). Protel sold a double-gong bell ringer assembly that mounts on the chassis |
 | Power | runs from the line. The NiCad pack (4.8 V when good) charges from the line and powers the circuitry and the coin relay. The board also has a backup cell holder (cell type **[verify]**) |
 
 ## 2. Chassis connectors
@@ -77,13 +77,21 @@ only gives it a line. On the Payphone tab, set Phone type to **"Its own smart bo
 programmed"**: that turns off Analog Redial's own coin features for the line.
 
 1. **Replace the NiCad pack.** It read **0.6 V** (a good one reads about 4.8 V), and a pack that flat
-   rarely recovers. Use a 4.8 V pack of the same size and plug (4 cells; telesfor.org says
-   4 × 1/3 AA for the 7000) **[verify]**. NiMH works in place of NiCad. While you're there, check the backup cell on the board.
+   rarely recovers. G-Tel's 7000 manual lists a pack below 4.8 V as a cause of no dial tone.
+   - **Protel 4.8 V battery** from G-Tel (payphone.com): NiMH, listed for the 310, 2000/6000,
+     7000/9000 and 4000/8000 boards; Molex SL plug; 2 1/4" long, 1/2" high; $13.75 in 2026.
+   - Or a generic 4.8 V pack of 4 × 1/3 AA cells (telesfor.org's size for the 7000), with the old
+     pack's plug moved over. NiMH works in place of NiCad on a trickle charge from the line.
+   - Then leave it on the line: others report it takes a few days to charge.
+   - While you're in there, check the backup cell on the board (telesfor.org: 3.6 V lithium,
+     14250 size, keeps the settings and rates) **[verify]**.
 2. **Connect the line with the right polarity.** The phone checks it. If the loop current test
    (\*3, below) warbles, swap the two wires at the terminal block.
 3. **Run the diagnostics** (section 5).
-4. **If it says it was never initialised** (three beeps right after the 9): enter program mode and
-   dial **00** + the phone's 10-digit number + **\***. Analog Redial's own number for the line will do.
+4. **If it says it was never initialised** (three beeps right after the 9), or a voice keeps saying
+   **"Error 1"** (a RAM error, reported by philtel.org on another 7000): enter program mode and dial
+   **00** + a 10-digit number + **\***. Any number will do. That loads the default configuration, with
+   no computer needed.
 5. **Rates.** Rates normally come from Protel's ExpressNet software by modem, after initialising
    (section 6). If the old settings are still in memory, it may just work as programmed. Check
    with a test call: dial a 7-digit number, and it should ask for money.
@@ -179,15 +187,27 @@ touch tones, the hybrid and the ringer. To use the phone without it:
 
 ## 8. A ringer
 
-The phone has no bell. Analog Redial rings the line at 20-30 Hz, so any bell ringer that works on
-a real line will work here:
+The phone has no bell: the chassis rings through the beeper on its board, so it only rings while
+the chassis works. Analog Redial rings the line at 20-30 Hz, so any bell ringer that works on a
+real line will work here:
 - Protel's double-gong **bell ringer assembly** for the 7000 chassis.
 - Any phone's bell ringer (for example from a Western Electric 500/2500) wired across tip and ring
   **through a capacitor** (about 0.47-1 µF, 250 V, non-polarised). Without the capacitor the coil
   would draw loop current.
 - Mount it in the lower housing. On the bench, ring line 1 from the Diagnostics page.
 
-## 9. Log
+## 9. Sources
+
+- telesfor.org, [Protel](https://telesfor.org/payphones/doku.php?id=smart:protel) and its
+  [documents](https://telesfor.org/payphones/doku.php?id=smart:protel:docu): the Flash 7000
+  installation manual (FL7000IUG2.0), the init sheet, a keypad programming sheet, ExpressNet.
+- philtel.org, [Fixing a Protel payphone, part 1](https://philtel.org/2022/06/27/fixing-a-protel-pt1.html):
+  a 7000 brought back with a new battery, a new keypad and initialisation.
+- G-Tel (payphone.com): [Protel 4.8 Volt Battery](https://payphone.com/Protel-4.8-Volt-Battery.html),
+  [Protel 7000 refurbished board](https://payphone.com/Protel-7000-Refurbished-Board.html),
+  [310/7000 instruction manual](https://payphone.com/files/attachments/17424/310-7000%20Instruction%20Manual-Version3.3.pdf).
+
+## 10. Log
 
 - **2026-12-06:**
   - Connected to the fixture board's line 1.

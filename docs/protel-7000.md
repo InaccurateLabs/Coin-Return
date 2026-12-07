@@ -27,7 +27,7 @@ bottom right).*
 | Coin relay | QTI, label reads **HD5000180P** (partly legible) **[verify]**: two coils, left collect, right return |
 | Coin detection | coin switches (three orange fingers: nickel, dime, quarter) to the chassis's **Trigger switch** header. The chassis also has an **Electronic coin validator** port; whether anything is plugged into it **[verify]** |
 | Ringer | **no bell**: it rings through the beeper on the chassis board (an electronic ringer). Protel sold a double-gong bell ringer assembly that mounts on the chassis |
-| Power | runs from the line. The NiCad pack (4.8 V when good) charges from the line and powers the circuitry and the coin relay. The board also has a backup cell holder (cell type **[verify]**) |
+| Power | runs from the line. The NiCad pack (4.8 V when good) charges from the line and powers the circuitry and the coin relay. The board also has a backup cell, a **3.6 V lithium LS 14250** (1/2 AA, not rechargeable), that keeps the settings and rates |
 
 ## 2. Chassis connectors
 
@@ -68,7 +68,9 @@ Expect a high voltage there.
 - If the relay turns out to be two coils with a common, wire it to **J11** with the common on
   pin 2 and fit **J10**. In that mode the common is always the positive end.
 - If it is one polarized coil plus a position switch, as on the first phone, use **J2**.
-- Start at the lowest HV setting (J14 off, about 19 V) and short pulses, then go up.
+- It looks like G-Tel's **Elcotel 48V Dual-Solenoid Relay & Hopper** (90-12517, for GTE-style
+  housings), so it is probably a 48 V relay **[verify]**. The coin board's J14 alone (no J7-J9)
+  gives 52 V, the nearest setting. Start at 19 V (J14 off) with short pulses, then fit J14.
 
 ## 4. Running it on its own chassis (the easiest way)
 
@@ -83,8 +85,12 @@ programmed"**: that turns off Analog Redial's own coin features for the line.
    - Or a generic 4.8 V pack of 4 × 1/3 AA cells (telesfor.org's size for the 7000), with the old
      pack's plug moved over. NiMH works in place of NiCad on a trickle charge from the line.
    - Then leave it on the line: others report it takes a few days to charge.
-   - While you're in there, check the backup cell on the board (telesfor.org: 3.6 V lithium,
-     14250 size, keeps the settings and rates) **[verify]**.
+   - While you're in there, check the backup cell on the board: an LS 14250 (3.6 V lithium,
+     1/2 AA), which keeps the settings and rates. Below about 3.3 V, replace it (Saft LS14250 or
+     similar, with the same tabs or leads).
+   - **Without the pack** it gives no dial tone (G-Tel's manual: "battery not plugged in"). While
+     the new pack charges elsewhere, four AA NiMH cells in a holder, on the pack's plug, stand in.
+     Don't use a bench supply: the chassis charges whatever is on that plug.
 2. **Connect the line with the right polarity.** The phone checks it. If the loop current test
    (\*3, below) warbles, swap the two wires at the terminal block.
 3. **Run the diagnostics** (section 5).
@@ -93,7 +99,7 @@ programmed"**: that turns off Analog Redial's own coin features for the line.
    **00** + a 10-digit number + **\***. Any number will do. That loads the default configuration, with
    no computer needed.
 5. **Rates.** Rates normally come from Protel's ExpressNet software by modem, after initialising
-   (section 6). If the old settings are still in memory, it may just work as programmed. Check
+   (section 7). If the old settings are still in memory, it may just work as programmed. Check
    with a test call: dial a 7-digit number, and it should ask for money.
 
 Things to watch on Analog Redial's line:
@@ -112,7 +118,7 @@ Things to watch on Analog Redial's line:
 4. Wait for one beep, then release the button.
 5. Dial **9** (pause) **0** (pause) **2** (pause).
 
-**Three beeps right after the 9** mean the phone hasn't been initialised: initialise it (section 6),
+**Three beeps right after the 9** mean the phone hasn't been initialised: initialise it (section 7),
 then try again.
 
 | Test | How | Pass | Fail |
@@ -142,7 +148,16 @@ refunds). Write down which way this phone goes.
 - **\* # 2** (reporting command, off hook): calls the computer.
 - **2**, then hang up: clears flags such as "signal unit bad".
 
-## 6. Initialising and programming (needs a computer and a modem)
+## 6. Resetting
+
+- **Soft reset, to the defaults:** program mode, then **00** + any 10-digit number + **\***. This
+  needs no computer.
+- **Full reset (memory cleared):** unplug the line, the 4.8 V pack and the LS 14250, and leave it
+  for a few minutes. The settings live in battery-backed RAM, so this clears them, along with any
+  firmware update the phone took by modem (it goes back to the EPROM's DD7018). Then refit both
+  batteries, connect the line, and do the soft reset.
+
+## 7. Initialising and programming (needs a computer and a modem)
 
 From Protel's sheet "How to initialize a Protel phone" and the manual (section "Initializing the Phone").
 In program mode:
@@ -169,7 +184,7 @@ The software is ExpressNet III (MS-DOS); default login PROTEL / PROTELX3. It nee
 analog line or a line emulator: telesfor.org reports a VoIP adapter connects and then drops.
 Whether two Analog Redial lines can carry the modem call **[verify]**.
 
-## 7. Bypassing the chassis (if it can't be made to work)
+## 8. Bypassing the chassis (if it can't be made to work)
 
 Without the chassis the phone has no electronics of its own. The keypad, hook switch and handset
 reach the chassis only through the upper-housing DB25, and it's the chassis that makes the
@@ -185,7 +200,7 @@ touch tones, the hybrid and the ringer. To use the phone without it:
 3. **Coin relay:** to the coin board, as in section 3.
 4. **Ringer:** none. Fit a bell (see below), or use the handset receiver.
 
-## 8. A ringer
+## 9. A ringer
 
 The phone has no bell: the chassis rings through the beeper on its board, so it only rings while
 the chassis works. Analog Redial rings the line at 20-30 Hz, so any bell ringer that works on a
@@ -196,7 +211,7 @@ real line will work here:
   would draw loop current.
 - Mount it in the lower housing. On the bench, ring line 1 from the Diagnostics page.
 
-## 9. Sources
+## 10. Sources
 
 - telesfor.org, [Protel](https://telesfor.org/payphones/doku.php?id=smart:protel) and its
   [documents](https://telesfor.org/payphones/doku.php?id=smart:protel:docu): the Flash 7000
@@ -207,7 +222,7 @@ real line will work here:
   [Protel 7000 refurbished board](https://payphone.com/Protel-7000-Refurbished-Board.html),
   [310/7000 instruction manual](https://payphone.com/files/attachments/17424/310-7000%20Instruction%20Manual-Version3.3.pdf).
 
-## 10. Log
+## 11. Log
 
 - **2026-12-06:**
   - Connected to the fixture board's line 1.

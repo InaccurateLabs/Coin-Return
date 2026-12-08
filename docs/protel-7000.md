@@ -198,7 +198,13 @@ touch tones, the hybrid and the ringer. To use the phone without it:
 2. **Coins:** the trigger switch's 4-wire cable to the coin board's **J3**, if the switches are
    plain contacts, which the orange fingers suggest **[verify]**.
 3. **Coin relay:** to the coin board, as in section 3.
-4. **Ringer:** none. Fit a bell (see below), or use the handset receiver.
+4. **Ringer:** none. Pick a donor phone with an electronic ringer (a piezo sounder on its board) and
+   mount it in the housing, or fit a bell (see below).
+
+A working chassis doesn't help here: it owns the coin switches, the relay and the voice prompts
+(set with ExpressNet and a modem, not from the keypad), so the coin board can't run the coins
+while it's fitted. With the chassis, Analog Redial only gives it a line ("Its own smart board" in
+the Payphone tab).
 
 ## 9. A ringer
 

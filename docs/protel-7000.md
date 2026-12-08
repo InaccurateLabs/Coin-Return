@@ -20,7 +20,7 @@ bottom right).*
 > counts the coins itself (its electronic coin validator; it says each coin's value, "5 cents"),
 > and works the coin relay, so the coin board can't. This one's chassis also never closed the
 > loop (no dial tone, \*3 loop-current test fails: its line switch T2 is never driven). The plan is
-> to bypass it with a keypad adapter board (section 8).
+> to bypass it with a 2110V coinless phone board and a keypad adapter board (section 8).
 
 ## 1. Identification
 
@@ -200,8 +200,8 @@ touch tones, the hybrid and the ringer. To use the phone without it:
    - Trace the DB25 pinout. The keypad is a plain 3 x 4 row/column matrix on seven pins at the
      red-stripe end (philtel.org's pinout, in [keypad-adapter.md](keypad-adapter.md)); the
      hookswitch and handset pins are still to find.
-   - The plan is a keypad adapter board on the I²C bus instead of a donor phone:
-     [keypad-adapter.md](keypad-adapter.md).
+   - The plan: a 2110V coinless phone board (G-Tel, $29) as the phone circuit, with a keypad
+     adapter board between it and the keypad: [keypad-adapter.md](keypad-adapter.md).
    - Wire the parts to an ordinary phone's circuit: a cheap touch-tone phone's board (network and
      DTMF dialler) is the simplest.
    - Its tip and ring then go to Analog Redial.

@@ -227,7 +227,7 @@ lines, or as redundant sources).
    detection.
 4. Bypassing also takes away the phone's keypad circuit, hookswitch circuit,
    handset circuit and ringer: they lived on the controller. A Protel keypad is a plain 3 x 4
-   switch matrix on its DB-25 (philtel.org's pinout). The plan is a keypad adapter board:
+   switch matrix on its DB-25 (philtel.org's pinout). The plan: a 2110V coinless phone board plus a keypad adapter board:
    [docs/keypad-adapter.md](docs/keypad-adapter.md).
 
 ### "I just want a cool-looking phone, no coins"

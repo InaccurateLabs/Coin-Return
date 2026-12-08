@@ -1,8 +1,8 @@
 # Keypad adapter board
 
-**Status: v1 schematic and placed (unrouted) PCB, not ordered.** Every keypad pinout on it comes
-from philtel.org and still has to be checked on the Protel 7000 with a meter (see
-[What to measure](#what-to-measure)). KiCad project:
+**Status: v1 schematic and placed (unrouted) PCB, not ordered.** The Protel connector's handset,
+hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still
+have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project:
 [`PayPhone/Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
 
 ## Why
@@ -45,7 +45,9 @@ does the same for $29.
 | J1 | DB-25 female, right angle (housing over the board edge) | the Protel keypad's cable |
 | J2 | 1 x 8 header, 2.54 mm | a Bell coinless keypad's 8-pin cable |
 | J3 | 1 x 7 header, 2.54 mm | the 2110V's keypad connector, pin for pin (female-female DuPont cable) |
-| J5 | 2 x 13 header | **every DB-25 pin** (header pin n = DB-25 pin n): jumper the hookswitch and handset wires to the 2110V from here until their pins are known, and probe |
+| J5 | 2 x 13 header | **every DB-25 pin** (header pin n = DB-25 pin n): for probing, and for V1 (pin 5) until its use is known |
+| J7 | 1 x 2 header | the 2110V's 2-wire hookswitch input: H1, H2 |
+| J8 | 1 x 4 header | the 2110V's handset terminals: 1 R1 yellow, 2 R2 black (receiver), 3 T1 red, 4 T2 green (transmitter) |
 | J4 | 1 x 2 header | from the 2110V's ringer connector |
 | BZ1 | 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
 | J6 | JST-XH 2 | an external ringer (the 2110V ringer board, or a louder buzzer), in parallel with BZ1 |
@@ -57,54 +59,88 @@ the matrix wires.
 
 ![Keypad adapter v1 placement](pics/keypad-adapter-v1-placement.png)
 
-To do on the PCB: route it (two layers, 0.25 mm tracks are plenty: keypad contacts only), and
-fix the J1/J2/J3 pin mapping and the hookswitch/handset routing once measured.
+To do on the PCB: route it (two layers; 0.25 mm tracks for the keypad, 0.4 mm for the handset and
+hookswitch, which carry the loop current), and correct the keypad pin mapping once measured.
 
 ## Pinouts
+
+![Protel keypad assembly DB-25 pinout](pics/protel-keypad-db25.png)
+
+The Protel keypad assembly's DB-25 is male; the pin numbers are moulded on it. Pins 1-4 are empty,
+which shows philtel.org's drawing is of the connector's face: its seven keypad pins are at the
+other end, 10-13 and 22-25.
 
 The keypad is a plain switch matrix: pressing a key joins its row to its column.
 ROW1 = 1 2 3, ROW2 = 4 5 6, ROW3 = 7 8 9, ROW4 = \* 0 #;
 COL1 = 1 4 7 \*, COL2 = 2 5 8 0, COL3 = 3 6 9 #.
 
-| Net | Protel DB-25 (J1) | Bell 8-pin (J2) | 2110V 7-pin (J3) |
-|---|---|---|---|
-| ROW1 | 3 | 7 | 1 |
-| ROW2 | 2 | 2 | 2 |
-| ROW3 | 14 | 3 | 3 |
-| ROW4 | 15 | 5 | 4 |
-| COL1 | 17 | 6 | 7 |
-| COL2 | 4 | 8 | 6 |
-| COL3 | 1 | 4 | 5 |
-| not used | the other 18 | 1 | |
-| hookswitch | **?** | | (2110V's own 2-wire input) |
-| earpiece | **?** | | (2110V's handset terminals) |
-| microphone | **?** | | (2110V's handset terminals) |
+| Net | Protel DB-25 (J1) | Bell 8-pin (J2) | 2110V (J3, J7, J8) | Source |
+|---|---|---|---|---|
+| ROW1 | 11 | 7 | keypad 1 | philtel **[verify]** |
+| ROW2 | 12 | 2 | keypad 2 | philtel **[verify]** |
+| ROW3 | 25 | 3 | keypad 3 | philtel **[verify]** |
+| ROW4 | 23 (or 24) | 5 | keypad 4 | philtel **[verify]** |
+| COL1 | 22 | 6 | keypad 7 | philtel **[verify]** |
+| COL2 | 10 | 8 | keypad 6 | philtel **[verify]** |
+| COL3 | 13 | 4 | keypad 5 | philtel **[verify]** |
+| Transmitter T1 (red) | 7 | | handset | connector label |
+| Transmitter T2 (green) | 19 | | handset | connector label |
+| Receiver R1 (yellow) | 9 | | handset | connector label |
+| Receiver R2 (black) | 21 | | handset | connector label |
+| Hookswitch H1 | 8 | | hookswitch | connector label |
+| Hookswitch H2 | 20 | | hookswitch | connector label |
+| V1 | 5 | | (J5 only) | connector label; use not known, likely the volume button |
+| empty | 1-4 | 1 | | |
 
-Sources and assumptions, all **[verify]**:
-- **Protel DB-25:** philtel.org's drawing shows the seven pins at the red-stripe end of the male
-  connector, without pin numbers. The numbers above take the red-stripe end as pin 1 (top row
-  1-4, bottom row 14-17). philtel's two drawings disagree on which bottom pin is ROW4 (15 here,
-  from the wiring drawing; the pinout drawing has it one further along, at 16 in this numbering).
+Handset readings: red-green (transmitter) 1.4 k, black-yellow (receiver) 159 ohm, nothing between
+the pairs. 159 ohm is a dynamic receiver. 1.4 k is too high for a carbon or dynamic microphone:
+probably an amplified electret ("carbon-equivalent") that takes its power from the line. Read it
+both ways round: an amplified element reads differently with the meter leads swapped.
+
+Sources and assumptions:
+- **Protel DB-25 keypad pins:** philtel.org's drawing, numbered by its position on the connector.
+  philtel's two drawings disagree on which bottom pin is ROW4 (23 in the pinout drawing, 24 in the
+  wiring drawing); the board uses 23.
 - **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
   to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
 ## What to measure
 
-On the Protel 7000's keypad assembly, with the cable unplugged from the chassis:
+1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the matrix
+   pins and settles ROW4 (23 or 24).
+2. **Transmitter both ways round** (red-green, then green-red): a different reading means an
+   amplified element with a polarity, so T1/T2 must go the right way round on the 2110V. philtel
+   found the 2110V's TX- terminal is its ground: green (T2) is likely TX-.
+3. **V1 (pin 5):** which pin it closes to when the volume button is pressed.
+4. **The 2110V when it arrives:** its keypad connector's pin 1, its handset terminal labels, its
+   ringer output (a voltage for an active buzzer, or a tone for a bare piezo), and its volume
+   connector.
 
-1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the table
-   above, the pin numbering and the ROW4 question.
-2. **Hookswitch:** the two pins that are open with the handset down and closed with it up (the
-   reed switch read open on-hook, under 0.5 ohm off-hook).
-3. **Handset:** the earpiece pair and the microphone pair, and their resistance both ways round.
-   A carbon-equivalent microphone suits the 2110V ("most Carbon or Dynamic handsets"); an electret
-   may not.
-4. **Anything else on the DB-25:** the volume button, an alarm switch.
-5. **The 2110V when it arrives:** its keypad connector's pin 1, its ringer output (a voltage
-   for an active buzzer, or a tone for a bare piezo), and its volume connector.
+## Our own phone circuit instead of the 2110V?
+
+Possible, but it's most of a telephone: the 2110V does all of this for $29.
+
+| Job | What it needs |
+|---|---|
+| Line input | bridge rectifier (either polarity), surge protection (TVS), PhoneLine clearances |
+| Hookswitch | the reed switch drives an optoMOSFET (400 V class) that connects the circuit to the line; the reed itself shouldn't see line voltage |
+| Loop current | a DC load that holds about 25 mA at a few volts |
+| Handset | a speech circuit: power for the amplified transmitter, the receiver, a hybrid (transformer or transistor network) to split send and receive, and some sidetone |
+| Dialling | the keypad as touch tones: a dialler chip (most keypad-input ones are obsolete), a small microcontroller making the tones, or the keys sent to Analog Redial over I²C (no tones on the line, but firmware work) |
+| Ringer | a ring detector and buzzer, or Analog Redial switching a buzzer over I²C |
+
+The audio side (levels, sidetone, hum) is where the time goes: expect several rounds of
+prototypes. The I²C route fits Analog Redial best (one cable with the coin board, no tones to make),
+but it only works on an Analog Redial line. Worth doing later, once the 2110V version works and
+the 2110V runs out.
 
 ## Log
 
+- **2026-12-07 (later):** the Protel connector's labels give the handset (T1 7 red, T2 19 green,
+  R1 9 yellow, R2 21 black), hookswitch (H1 8, H2 20) and V1 (5); pins 1-4 empty, so philtel's
+  keypad pins are 10-13 and 22-25. Handset: transmitter 1.4 k, receiver 159 ohm. Board updated:
+  keypad pins moved, J7 (hookswitch) and J8 (handset) added; ERC clean, PCB matches the
+  schematic.
 - **2026-12-07:** v1 drawn: schematic (ERC clean), PCB with footprints placed, nets assigned and
   board outline, not routed (DRC: only the DB-25 silkscreen crossing the board edge, as expected
   for a connector that overhangs it).

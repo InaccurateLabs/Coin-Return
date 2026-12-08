@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="670" viewBox="0 0 1100 670" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="670" fill="#ffffff"/>
+<text x="550" y="38" font-size="24" font-weight="bold" text-anchor="middle" fill="#222">Protel keypad assembly: DB-25 (male), looking at its pins</text>
+<text x="550" y="64" font-size="15" text-anchor="middle" fill="#555">Pin numbers as moulded on the connector. Keypad pins from philtel.org (2023), not yet checked on this phone.</text>
+<path d="M120,245 L980,245 L945,385 L155,385 Z" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<circle cx="170.0" cy="285" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="170.0" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">1</text>
+<circle cx="233.3" cy="285" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="233.3" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">2</text>
+<circle cx="296.7" cy="285" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="296.7" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">3</text>
+<circle cx="360.0" cy="285" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="360.0" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">4</text>
+<circle cx="423.3" cy="285" r="13" fill="#7d3c98" stroke="#7d3c98" stroke-width="2"/>
+<text x="423.3" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<line x1="423.3" y1="272" x2="423.3" y2="183" stroke="#7d3c98" stroke-width="2"/>
+<text x="423.3" y="177" font-size="15" text-anchor="middle" fill="#7d3c98" font-weight="bold">V1</text>
+<circle cx="486.7" cy="285" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="486.7" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">6</text>
+<circle cx="550.0" cy="285" r="13" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="550.0" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
+<line x1="550.0" y1="272" x2="550.0" y2="183" stroke="#c0392b" stroke-width="2"/>
+<text x="550.0" y="177" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">T1 red</text>
+<circle cx="613.3" cy="285" r="13" fill="#1e8449" stroke="#1e8449" stroke-width="2"/>
+<text x="613.3" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">8</text>
+<line x1="613.3" y1="272" x2="613.3" y2="221" stroke="#1e8449" stroke-width="2"/>
+<text x="613.3" y="215" font-size="15" text-anchor="middle" fill="#1e8449" font-weight="bold">H1</text>
+<circle cx="676.7" cy="285" r="13" fill="#2471a3" stroke="#2471a3" stroke-width="2"/>
+<text x="676.7" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">9</text>
+<line x1="676.7" y1="272" x2="676.7" y2="183" stroke="#2471a3" stroke-width="2"/>
+<text x="676.7" y="177" font-size="15" text-anchor="middle" fill="#2471a3" font-weight="bold">R1 yellow</text>
+<circle cx="740.0" cy="285" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="740.0" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">10</text>
+<line x1="740.0" y1="272" x2="740.0" y2="221" stroke="#b9770e" stroke-width="2"/>
+<text x="740.0" y="215" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL2  2 5 8 0</text>
+<circle cx="803.3" cy="285" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="803.3" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">11</text>
+<line x1="803.3" y1="272" x2="803.3" y2="183" stroke="#b9770e" stroke-width="2"/>
+<text x="803.3" y="177" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW1  1 2 3</text>
+<circle cx="866.7" cy="285" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="866.7" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">12</text>
+<line x1="866.7" y1="272" x2="866.7" y2="221" stroke="#b9770e" stroke-width="2"/>
+<text x="866.7" y="215" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW2  4 5 6</text>
+<circle cx="930.0" cy="285" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="930.0" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
+<line x1="930.0" y1="272" x2="930.0" y2="183" stroke="#b9770e" stroke-width="2"/>
+<text x="930.0" y="177" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL3  3 6 9 #</text>
+<circle cx="201.7" cy="345" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="201.7" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">14</text>
+<circle cx="265.0" cy="345" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="265.0" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">15</text>
+<circle cx="328.3" cy="345" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="328.3" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">16</text>
+<circle cx="391.7" cy="345" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="391.7" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">17</text>
+<circle cx="455.0" cy="345" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="455.0" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">18</text>
+<circle cx="518.3" cy="345" r="13" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="518.3" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">19</text>
+<line x1="518.3" y1="358" x2="518.3" y2="457" stroke="#c0392b" stroke-width="2"/>
+<text x="518.3" y="473" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">T2 green</text>
+<circle cx="581.7" cy="345" r="13" fill="#1e8449" stroke="#1e8449" stroke-width="2"/>
+<text x="581.7" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">20</text>
+<line x1="581.7" y1="358" x2="581.7" y2="419" stroke="#1e8449" stroke-width="2"/>
+<text x="581.7" y="435" font-size="15" text-anchor="middle" fill="#1e8449" font-weight="bold">H2</text>
+<circle cx="645.0" cy="345" r="13" fill="#2471a3" stroke="#2471a3" stroke-width="2"/>
+<text x="645.0" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">21</text>
+<line x1="645.0" y1="358" x2="645.0" y2="457" stroke="#2471a3" stroke-width="2"/>
+<text x="645.0" y="473" font-size="15" text-anchor="middle" fill="#2471a3" font-weight="bold">R2 black</text>
+<circle cx="708.3" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="708.3" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">22</text>
+<line x1="708.3" y1="358" x2="708.3" y2="419" stroke="#b9770e" stroke-width="2"/>
+<text x="708.3" y="435" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL1  1 4 7 *</text>
+<circle cx="771.7" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="771.7" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">23</text>
+<line x1="771.7" y1="358" x2="771.7" y2="457" stroke="#b9770e" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="771.7" y="473" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW4  * 0 #</text>
+<circle cx="835.0" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="835.0" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">24</text>
+<line x1="835.0" y1="358" x2="835.0" y2="419" stroke="#b9770e" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="835.0" y="435" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">(ROW4?)</text>
+<circle cx="898.3" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="898.3" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">25</text>
+<line x1="898.3" y1="358" x2="898.3" y2="457" stroke="#b9770e" stroke-width="2"/>
+<text x="898.3" y="473" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW3  7 8 9</text>
+<circle cx="170" cy="507" r="7" fill="#c0392b"/><text x="186" y="512" font-size="14" fill="#333">Transmitter (microphone): T1 red, T2 green, 1.4 k between them</text>
+<circle cx="170" cy="527" r="7" fill="#2471a3"/><text x="186" y="532" font-size="14" fill="#333">Receiver (earpiece): R1 yellow, R2 black, 159 ohm</text>
+<circle cx="170" cy="547" r="7" fill="#1e8449"/><text x="186" y="552" font-size="14" fill="#333">Hookswitch (reed): H1, H2, open on-hook, closed off-hook</text>
+<circle cx="170" cy="567" r="7" fill="#7d3c98"/><text x="186" y="572" font-size="14" fill="#333">V1: use not known yet (likely the volume button)</text>
+<circle cx="170" cy="587" r="7" fill="#b9770e"/><text x="186" y="592" font-size="14" fill="#333">Keypad matrix (philtel.org); dashed: ROW4 is on 23 or 24, the two drawings disagree</text>
+<circle cx="170" cy="607" r="7" fill="#9aa0a6"/><text x="186" y="612" font-size="14" fill="#333">Empty (1-4), or nothing found on it</text>
+<text x="950" y="655" font-size="13" text-anchor="end" fill="#777">Measured 2026-12-07 (handset, hookswitch, V1)</text>
+</svg>

@@ -1,4 +1,4 @@
-[Home](../README.md) · [1 · Get a board](board.md) · **2 · Parts & assembly** · [3 · Flash & test](flashing.md) · [4 · Set up & use](setup.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board](build-coin-board.md) · [Board reference](hardware-coin-board.md)
 
 # Build the Coin Return board (v1), step by step
 
@@ -70,7 +70,7 @@ change from SMD to through-hole radial (Nichicon UVR1H101MPD, 8 mm dia, 3.5 mm l
 
 The surface-mount parts JLCPCB places (U1, U2, the MOSFETs, diodes, inductors, resistors and
 small capacitors) are listed in the
-[BOM](https://github.com/InaccurateLabs/Analog-Redial/blob/main/PayPhone/Payphone_coin_board_v1/jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv).
+[BOM](https://github.com/InaccurateLabs/Coin-Return/blob/main/Payphone_coin_board_v1/jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv).
 
 ## 4. Before you start
 

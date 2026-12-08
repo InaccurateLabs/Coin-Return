@@ -202,7 +202,7 @@ features switched off). `test_payphone_types.c` checks the phone type table (eve
 measured phones point at a real pair).
 
 **Bringing up a board** follows the Bring-up pane's steps (the public version is
-[hardware-coin-board.md §9](../../docs/hardware-coin-board.md#9-firmware-and-first-power-up)).
+[hardware-coin-board.md §9](hardware-coin-board.md#9-firmware-and-first-power-up)).
 On the first board the problems found were, in order: a bad 5 V crimp, A2 not soldered,
 VIO at 2.8 V from a clone module's regulator (U4 then reads the rail as 14 V and HV
 1.7x high), a bad VIO crimp, a reversed J3 plug, and a stiff coin lever. Start a new relay at

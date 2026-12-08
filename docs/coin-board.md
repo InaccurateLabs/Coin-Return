@@ -4,11 +4,11 @@
 coin switches, HV at every shunt setting tried (19, 52, 60, 87 and 112 V), collect and return.
 Section 11 has what the first board showed. Items still marked **[verify]** were not measured. Reference designators and pin numbers match
 `../Payphone_coin_board_v1/Payphone_coin_board_v1.kicad_sch`. For the short public version, see
-[docs/hardware-coin-board.md](../../docs/hardware-coin-board.md); for the phone and its firmware,
+[docs/hardware-coin-board.md](hardware-coin-board.md); for the phone and its firmware,
 [README.md](../README.md) and [payphone-firmware.md](payphone-firmware.md).
 
 > ⚠️ **High voltage, up to 119 V DC on a 240 µF capacitor.** Read
-> [Safety first](../../docs/hardware-coin-board.md#safety-first-high-voltage) before you build or
+> [Safety first](hardware-coin-board.md#safety-first-high-voltage) before you build or
 > power the board. It is provided as is.
 
 | Part | Covers |
@@ -854,7 +854,7 @@ The full list, with LCSC numbers, is
 
 One v1 board's worth. DigiKey prices are quantity 1 from the November 2026 order, before
 shipping (about $5). Check stock and price on each page before ordering. For the v2 board's
-parts see [build-coin-board-v2.md](../../docs/build-coin-board-v2.md) (when available).
+parts see [build-coin-board-v2.md](build-coin-board-v2.md) (when available).
 
 | | Qty | Component | DigiKey | AliExpress | Notes |
 |---|---:|---|---|---|---|

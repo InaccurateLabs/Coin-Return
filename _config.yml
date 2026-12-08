@@ -1,0 +1,16 @@
+# GitHub Pages site: README.md becomes the home page and docs/*.md the
+# pages. Publish from the main branch, root folder.
+title: Coin Return
+description: A coin board for real payphones, run by Analog Redial. Counts coins and collects or returns them.
+theme: jekyll-theme-cayman
+
+# Only README.md, docs/ and LICENSE belong on the site. KiCad projects and
+# card sources are linked from the docs by full GitHub URL.
+exclude:
+  - Custom.pretty
+  - Keypad_adapter_v1
+  - My_Quadrum_payphone
+  - Payphone_coin_board_v1
+  - Payphone_coin_board_v2
+  - instruction_cards
+  - "*.odp"

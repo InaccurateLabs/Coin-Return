@@ -1,0 +1,16 @@
+.DS_Store
+.claude/
+CLAUDE.md
+private/
+
+# KiCad local files
+**/.history/
+**/*-backups/
+**/_restore_backup_*/
+**/*.kicad_prl
+**/*.lck
+**/tmp*.rpt
+**/*.kicad_pcb.zip
+**/jlcpcb/project.db
+**/fp-info-cache
+*.svg.[0-9][0-9][0-9][0-9]_[0-9][0-9]_*.svg

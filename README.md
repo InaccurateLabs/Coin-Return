@@ -9,7 +9,7 @@ switches, a message plays for each, and the coins are collected or returned by i
 and a ground-start relay on P7) is being drawn in `Payphone_coin_board_v2/`.
 
 > ⚠️ **The coin board makes up to 119 V DC and stores it in a capacitor: it can injure or
-> kill.** Read [Safety first](../docs/hardware-coin-board.md#safety-first-high-voltage) before
+> kill.** Read [Safety first](docs/hardware-coin-board.md#safety-first-high-voltage) before
 > you build or power one. It is provided as is.
 
 Analog Redial can run a real coin payphone: the handset lifts, a spoken message asks for
@@ -23,7 +23,7 @@ collects or returns the coins by firing the phone's coin relay.
 | [docs/payphone-firmware.md](docs/payphone-firmware.md) | the firmware: the Payphone tab (coin tones, coin required, messages, log) and the coin board's driver |
 | [docs/protel-7000.md](docs/protel-7000.md) | the second phone, a Protel 7000: its chassis, coin relay, diagnostic codes, and running it with or without its own board |
 
-Public version of the board reference: [docs/hardware-coin-board.md](../docs/hardware-coin-board.md).
+Public version of the board reference: [docs/hardware-coin-board.md](docs/hardware-coin-board.md).
 
 ## The pieces
 
@@ -36,7 +36,7 @@ Public version of the board reference: [docs/hardware-coin-board.md](../docs/har
 - **Firmware** (`firmware/components/payphone/`, `coinboard/`): see
   [docs/payphone-firmware.md](docs/payphone-firmware.md).
 
-![Coin board v1 mounted in the Quadrum payphone](../docs/pics/coin_board_mounted.jpeg)
+![Coin board v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
 
 *Coin board v1 mounted in the phone on a 3D-printed bracket (`Payphone_coin_board_v2/Coin board bracket/`).*
 

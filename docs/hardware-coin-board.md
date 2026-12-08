@@ -1,9 +1,9 @@
-[Home](../README.md) · [1 · Get a board](board.md) · [2 · Parts & assembly](bom.md) · [3 · Flash & test](flashing.md) · [4 · Set up & use](setup.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board](build-coin-board.md) · [Board reference](hardware-coin-board.md)
 
 # Board reference: Coin Return
 
 > **Built and working with one payphone.** The design and fab files are published
-> ([KiCad project](https://github.com/InaccurateLabs/Analog-Redial/tree/main/PayPhone/Payphone_coin_board_v1)).
+> ([KiCad project](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v1)).
 > One v1 board has been built and runs a GTE / Quadrum style payphone: it counts the phone's coins
 > and collects and returns them. Other phones and relays haven't been tried yet. Values marked
 > as measured come from that phone; the rest come from datasheets and arithmetic.
@@ -257,7 +257,7 @@ short ones from J2 or J11 to the relay.
 ## 8. Ordering and building
 
 JLCPCB fabricates the board and places the surface-mount parts from the files in
-[`jlcpcb/production_files/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/PayPhone/Payphone_coin_board_v1/jlcpcb/production_files)
+[`jlcpcb/production_files/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v1/jlcpcb/production_files)
 (gerbers, BOM and placement). You solder the rest:
 
 - **Through-hole:** C1, K1, the connectors (J1/J6, J2/J11, J3/J12, J13), the jumper headers
@@ -351,12 +351,12 @@ errors while the page is open.
 ## See also
 
 - [Build the Coin Return board (v1), step by step](build-coin-board.md): the parts to order, which way round each part goes, and the checks before power
-- [Coin Return: design, wiring and parts](https://github.com/InaccurateLabs/Analog-Redial/blob/main/PayPhone/docs/coin-board.md): every part value, how each stage works,
+- [Coin Return: design, wiring and parts](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/coin-board.md): every part value, how each stage works,
   the output stage pin by pin, the parts list and the layout
-- [Payphone project overview](https://github.com/InaccurateLabs/Analog-Redial/blob/main/PayPhone/README.md): the pieces, status, what each known payphone needs,
+- [Payphone project overview](https://github.com/InaccurateLabs/Coin-Return/blob/main/README.md): the pieces, status, what each known payphone needs,
   and other payphone projects (PhilTel, Futel and more)
 - [telesfor.org payphone wiki](https://telesfor.org/payphones/doku.php?id=smart): smart (COCOT) and
   coin-line payphones, their makers and boards, and how to program them; a good place to identify a phone
-- [Payphone firmware](https://github.com/InaccurateLabs/Analog-Redial/blob/main/PayPhone/docs/payphone-firmware.md): the Payphone tab and the coin board's driver
-- [Schematic (PDF)](https://github.com/InaccurateLabs/Analog-Redial/blob/main/PayPhone/Payphone_coin_board_v1/Payphone_coin_board_v1_schematic.pdf)
-- [Board reference: v6](hardware-smd6.md), whose J11 header the coin board plugs into
+- [Payphone firmware](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/payphone-firmware.md): the Payphone tab and the coin board's driver
+- [Schematic (PDF)](https://github.com/InaccurateLabs/Coin-Return/blob/main/Payphone_coin_board_v1/Payphone_coin_board_v1_schematic.pdf)
+- [Board reference: v6](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/hardware-smd6.md), whose J11 header the coin board plugs into

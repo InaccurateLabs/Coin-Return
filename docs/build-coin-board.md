@@ -94,7 +94,7 @@ again, then solder the rest.
 F1 is the 1812 part beside the 5 V input, between the pin header and C5. It has no polarity.
 Tin one pad, set the fuse on it, and solder the other pad.
 
-![F1 fitted between the pin header and the C5 and C20 outlines](../PayPhone/docs/pics/build-coin-board/coin-F1.png)
+![F1 fitted between the pin header and the C5 and C20 outlines](pics/build-coin-board/coin-F1.png)
 *F1 fitted (marked E110). C5 and C20 sit beside it, with their + marks toward the top of the photo*
 
 ### Step 2: U3, the UC3843 (SOIC-8)
@@ -104,7 +104,7 @@ by the corner on the silkscreen.** Line the dot up with pin 1, tack one corner p
 that all eight pins sit on their pads, then solder the rest with flux. Check for bridges
 between pins with the magnifier.
 
-![U3 fitted, with its pin-1 dot at the top left](../PayPhone/docs/pics/build-coin-board/coin-U3.png)
+![U3 fitted, with its pin-1 dot at the top left](pics/build-coin-board/coin-U3.png)
 *U3 fitted: the pin-1 dot is at the top left of the chip*
 
 ### Step 3: D3, the SMBJ130A TVS diode
@@ -113,7 +113,7 @@ D3 clamps the high voltage if the feedback loop fails. It's **polarized: the ban
 marks the cathode, which goes to HV**, the side toward C1 and the high-voltage resistors. The
 other end goes to GND. Check it against the D3 outline on the board and the schematic.
 
-![D3 fitted with its band toward the top, beside L2 and the high-voltage resistors](../PayPhone/docs/pics/build-coin-board/coin-D3.png)
+![D3 fitted with its band toward the top, beside L2 and the high-voltage resistors](pics/build-coin-board/coin-D3.png)
 *D3 fitted: the stripe is at the top end of the diode, toward the HV side. D2 (below it) is placed by JLCPCB*
 
 ### Step 4: the 100 µF capacitors (C5, C7, C14, C20)

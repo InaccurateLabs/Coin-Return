@@ -36,7 +36,7 @@ Public version of the board reference: [docs/hardware-coin-board.md](../docs/har
 - **Firmware** (`firmware/components/payphone/`, `coinboard/`): see
   [docs/payphone-firmware.md](docs/payphone-firmware.md).
 
-![Coin board v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
+![Coin board v1 mounted in the Quadrum payphone](../docs/pics/coin_board_mounted.jpeg)
 
 *Coin board v1 mounted in the phone on a 3D-printed bracket (`Payphone_coin_board_v2/Coin board bracket/`).*
 

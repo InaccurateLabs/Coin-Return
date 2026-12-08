@@ -27,7 +27,7 @@ The Coin Return board connects a payphone's coin mechanism to Analog Redial. It 
 It plugs into v6's **J11** I²C accessory header. It should also work on any board or
 microcontroller with an I²C bus, 5 V and a 3.0-5.5 V logic supply.
 
-![Coin Return board overview: coin switches, two boost stages, jumper-selectable voltage, and a coin relay driven over I²C from Analog Redial](../PayPhone/docs/pics/coin-return-overview.png)
+![Coin Return board overview: coin switches, two boost stages, jumper-selectable voltage, and a coin relay driven over I²C from Analog Redial](pics/coin-return-overview.png)
 
 ## Safety first: high voltage
 
@@ -272,7 +272,7 @@ Fit **J2 or J11** for the relay and **J3 or J12** for the coin switches, not bot
 Estimated cost for 5 boards: about **$40 a board**, delivered to the US with the hand-solder
 parts. An estimate, not a quote.
 
-![The coin board mounted in the payphone's upper housing, wired to the coin switches and the coin relay](../PayPhone/docs/pics/coin_board_mounted.jpeg)
+![The coin board mounted in the payphone's upper housing, wired to the coin switches and the coin relay](pics/coin_board_mounted.jpeg)
 
 *The v1 board mounted in the GTE / Quadrum phone on a 3D-printed bracket, with the coin switch cable (J3) and the relay cable (J2) plugged in.*
 

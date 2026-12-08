@@ -16,6 +16,12 @@ right is the QTI coin relay above the coin switches' orange fingers, with the ho
 power section, with a relay, a transformer, a backup cell holder and the NiCad pack (white,
 bottom right).*
 
+> **Doesn't work with Analog Redial's coin features while its chassis is fitted.** The chassis
+> counts the coins itself (its electronic coin validator; it says each coin's value, "5 cents"),
+> and works the coin relay, so the coin board can't. This one's chassis also never closed the
+> loop (no dial tone, \*3 loop-current test fails: its line switch T2 is never driven). The plan is
+> to bypass it with a keypad adapter board (section 8).
+
 ## 1. Identification
 
 | | |
@@ -191,7 +197,11 @@ reach the chassis only through the upper-housing DB25, and it's the chassis that
 touch tones, the hybrid and the ringer. To use the phone without it:
 
 1. **Handset, hook switch and keypad.**
-   - Trace the DB25 pinout: the keypad is most likely a row/column matrix **[verify]**.
+   - Trace the DB25 pinout. The keypad is a plain 3 x 4 row/column matrix on seven pins at the
+     red-stripe end (philtel.org's pinout, in [keypad-adapter.md](keypad-adapter.md)); the
+     hookswitch and handset pins are still to find.
+   - The plan is a keypad adapter board on the I²C bus instead of a donor phone:
+     [keypad-adapter.md](keypad-adapter.md).
    - Wire the parts to an ordinary phone's circuit: a cheap touch-tone phone's board (network and
      DTMF dialler) is the simplest.
    - Its tip and ring then go to Analog Redial.

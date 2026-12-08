@@ -15,7 +15,7 @@ need, and what the firmware's "Collect and return method" setting does.
 | **Three-slot** (WE 233G, 234G) | ~1950s--1970s | Totalizer sends coin tones (1700+2200 Hz) | **Green box tones** (2200+2600 Hz) from the CO | Ground start | Tip/ring from Analog Redial. No extra hardware if the totalizer works. |
 | **Single-slot, tone** (WE 1C early) | ~1970s--1980s | Totalizer sends coin tones | **Green box tones** | Ground start | Same as three-slot. |
 | **Single-slot, ACTS** (WE 1D, 1D2) | ~1980s--2000s | Totalizer sends coin tones **[verify]** | **DC voltage** (+/-130 V polarity reversal) via ACTS | Ground start | Coin board for collect/return. Coin tones may still work for detection if the totalizer is intact. |
-| **COCOT** (Protel, Elcotel, Palco...) | ~1980s--2000s | Microprocessor, proprietary | Proprietary protocol | Varies | Usually not compatible without bypassing the phone's controller. |
+| **COCOT** (Protel, Elcotel, Palco...) | ~1980s--2000s | Microprocessor, proprietary | Proprietary protocol | Varies | **Not compatible while its controller is fitted.** If the phone says each coin's value as it drops ("5 cents"), its controller and electronic coin validator handle the coins and relay, and Analog Redial can't (tried: Protel 7000, [docs/protel-7000.md](docs/protel-7000.md)). Bypass the controller: coin parts to the coin board, keypad/hookswitch/handset to a keypad adapter. |
 | **Decorator / converted** | Any | None (mechanism removed) | None needed | Loop start | Just tip/ring -- works like a regular phone. |
 
 **[verify]** = not confirmed on real hardware; check on the bench.
@@ -225,6 +225,10 @@ lines, or as redundant sources).
    board, or remove the coin mechanism and use it as a decorator phone.
 3. If you bypass the controller: set to **Coin board**, use coin switches for
    detection.
+4. Bypassing also takes away the phone's keypad circuit, hookswitch circuit,
+   handset circuit and ringer: they lived on the controller. A Protel keypad is a plain 3 x 4
+   switch matrix on its DB-25 (philtel.org's pinout). The plan is a keypad adapter board:
+   [docs/keypad-adapter.md](docs/keypad-adapter.md).
 
 ### "I just want a cool-looking phone, no coins"
 

@@ -40,10 +40,6 @@ Public version of the board reference: [docs/hardware-coin-board.md](../docs/har
 
 *Coin board v1 mounted in the phone on a 3D-printed bracket (`Payphone_coin_board_v2/Coin board bracket/`).*
 
-![Coin board v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
-
-*Coin board v1 mounted in the phone on a 3D-printed bracket (`Payphone_coin_board_v2/Coin board bracket/`).*
-
 ## Payphone types
 
 Payphones differ in how they report coins and how their coin relay is driven. The housing
@@ -57,7 +53,7 @@ both, in that order (`firmware/components/payphone/payphone_types.c`, see
 | Inside | Coins seen by | Relay worked by | Analog Redial's part |
 |---|---|---|---|
 | **Coin switches and relay wired to the coin board** (own board removed or bypassed) | the coin board | the coin board, 19-119 V | everything: credit, messages, collect and return |
-| **Smart (COCOT) board, working and programmed**: Elcotel, Protel, Intellicall, Ernest, AT&T Private Payphone, Nortel Millennium | the phone's board | the phone's board | only the line; untried. Most need programming with their own software and a modem; an Elcotel 5 also needs a 6 V battery and line voltage for its escrow relay |
+| **Smart (COCOT) board, working and programmed**: Elcotel, Protel, Intellicall, Ernest, AT&T Private Payphone, Nortel Millennium | the phone's board | the phone's board | **doesn't work with the coin board**: only the line. A board that says each coin's value as it drops ("5 cents"), such as the Protel 7000 with its electronic coin validator, keeps the coins and relay to itself; to use the coin board, remove or bypass it. Most need programming with their own software and a modem; an Elcotel 5 also needs a 6 V battery and line voltage for its escrow relay |
 | **Coin-line totalizer** (the telephone companies' "dumb" phones: WE 1C, 1D, 2C, Gemini 4032C) | coin tones on the line (1700 + 2200 Hz) | on a real coin line, the exchange, with about ±130 V on the line; here, the coin board if the relay's wires are moved to J2 (untried) | credit and messages from the tones. A coin-first board also waits for a ground start (coin board v2) |
 | **No coin board: used as a phone** (the phone's own coin parts left alone) | coin tones on the line, if the phone sends any (untried) | nobody: coins can't be collected or returned | dial tone, ringing and calls; optionally credit and messages from the tones |
 | **Coinless** | - | - | nothing: a normal phone |
@@ -105,14 +101,14 @@ To add a phone, add a row to each table (and a `KNOWN[]` entry), mark anything n
 | Phone | Relay | Coils | Wires | Resistance | Operates at | Direction | Switch-off | Cable |
 |---|---|---|---|---|---|---|---|---|
 | GTE / Quadrum 120B style | **HD550002C** (QTI) | one, polarized | white and green to the coil path; red not connected | about 1 k at rest; 0.1 ohm across the coil once operated | 55 V no, 60 V yes on the bench (relay alone); **in the phone it needs 87 V** (about 67 mA through the 1.1 k coil) | white positive: lever left, **collect** (bench; confirm in the phone) **[verify]**; reversed: lever right, return | a contact on the white-green path opens as it operates, so it switches itself off | 3-wire, Molex KK 396 (coin board J2) |
-| Protel 7000 | escrow relay, **two coils**: left collect, right return | two | 3-wire plug, left to right **green, red, white**; collect coil on white and red; the return coil also uses green. Which wire is the common: **[verify]** | not measured yet: the readings so far (27 k each coil, 127 k green-white, 280 k green-red, drifting) were taken with the plug on the Protel board, so they include its circuit **[verify]** | not measured. The Protel fires it from its 4.8 V NiCad pack, so expect a low-voltage coil **[verify]** | left coil collects, right coil returns | not known | 3-wire, to the Protel board |
+| Protel 7000 | escrow relay, **two coils**: left collect, right return | two | 3-wire plug, left to right **green, red, white**; collect coil on white and red; the return coil also uses green. Which wire is the common: **[verify]** | not measured yet: the readings so far (27 k each coil, 127 k green-white, 280 k green-red, drifting) were taken with the plug on the Protel board, so they include its circuit **[verify]** | not measured. Protel's manual specifies an "industry standard (48V, 3-wire relay)", which its board makes from the 4.8 V pack **[verify]** | left coil collects, right coil returns | not known | 3-wire, to the Protel board |
 
 ### 4. Coin board settings
 
 | Phone | Relay connector | J10 (two-coil) | HV (J14, J7-J9) | Pulse | Swap | Coin 4 | Tested |
 |---|---|---|---|---|---|---|---|
 | GTE / Quadrum 120B style | J2 | off | fit **J14 + J7 (87 V)**; 60 V and 78 V don't give the relay enough current with the phone's levers attached | 100 ms works (the armature moves at about 65-70 ms, seen as a dip in the coil current); 100-150 ms | **off** (the default): confirmed in the phone, collect and return both go the right way. On the bench alone, white positive collected, which looked like "on" | 0 (not fitted) | **yes**: collect and return in the phone, on answer and at hang-up (2026-11-14/15, 87 V, 100 ms) |
-| Protel 7000 | J11, with the common on pin 2 **[verify]** | **on** (two coils) **[verify]** | not known. The relay is fired from about 5 V in the phone: measure the coils, and try the lowest setting (J14 off, about 19 V) first **[verify]** | not known | not known | 0 | **no** |
+| Protel 7000 | J11, with the common on pin 2 **[verify]** | **on** (two coils) **[verify]** | a 48 V relay (Protel's manual): **J14 alone (52 V)**; try J14 off (about 19 V) first **[verify]** | not known | not known | 0 | **no** |
 
 Notes on the columns:
 

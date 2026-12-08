@@ -20,7 +20,7 @@ telephone. Instead of designing that telephone circuit, this board uses an off-t
                                                  hookswitch)
 ```
 
-- **2110V coinless phone board** (G-Tel 90-02103-00, $28.95; "Limited availability, product is in
+- **2110V coinless phone board** ([2110V.md](2110V.md): what's on it, its connectors and settings; G-Tel 90-02103-00, $28.95; "Limited availability, product is in
   End of Life", 14 in stock 2026-12-07: buy two). A complete line-powered telephone: speech
   circuit, touch-tone dialler, ringer output. 3.75 x 3.75 in. Connections: a **7-pin keypad
   connector**, a 2-wire hookswitch, handset screw terminals or a 4-pin modular handset jack, line

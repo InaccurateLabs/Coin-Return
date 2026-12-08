@@ -116,6 +116,27 @@ Sources and assumptions:
    ringer output (a voltage for an active buzzer, or a tone for a bare piezo), and its volume
    connector.
 
+## v2: a standalone telephone board (planned)
+
+Chosen 2026-12-07: our own line-powered telephone board instead of the 2110V. It works on any
+phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life
+part with ones in production. The coin board stays as it is, on I²C.
+
+| Job | Part | Notes |
+|---|---|---|
+| Speech circuit | **UTC TEA1062NG-S16-R**, SOIC-16 (LCSC **C73297**, about $0.38, about 2,000 in stock; also in JLCPCB's library) | Unisonic's version of the classic Philips/NXP TEA1062: line interface, microphone and earpiece amplifiers, sidetone, line-loss compensation, DTMF input with confidence tone, mute input (**active high** on the TEA1062N; the TEA1062AN is active low). Works from 1.6 V across it; about 4 V at 15 mA. The datasheet's application circuit gives every value, so the levels come from it |
+| Power for the microcontroller | the TEA1062's VCC | **1.2 mA at 2.2-2.7 V** (datasheet, 15 mA line current), only while off-hook |
+| Keypad, touch tones | a low-power microcontroller running from that: **ATtiny412** class (1.8 V minimum, about 0.5 mA at 1-2 MHz, built-in DAC for the tones, UPDI programming). The CH32V003 is out: it needs 2.7 V | scans the 3 x 4 matrix, makes the two tones (DAC, filtered) into the DTMF input, holds MUTE during each tone |
+| Hookswitch | the reed switch connects the circuit to the line (through a small switch rated for line voltage) | |
+| Line input | bridge rectifier, TVS, PhoneLine clearances | |
+| Ringer | powered by the ring voltage: capacitor, bridge, zener, piezo (or a ringer IC) | works on-hook, with nothing else powered |
+| Programming | UPDI pads; later perhaps over the line (an audio bootloader, as [TinyAudioBoot](https://github.com/telavivmakers/TinyAudioBoot) does for the ATtiny85, but with slower FSK to suit a phone line) | |
+
+Still to check: the handset's microphone. The TEA1062 takes a dynamic, magnetic or piezo
+microphone (symmetric input) or an electret (with bias). The Protel handset's 1.4 k reading
+suggests an amplified carbon-replacement element, which may need bias from VCC or a swap for a
+plain electret capsule.
+
 ## Our own phone circuit instead of the 2110V?
 
 Possible, but it's most of a telephone: the 2110V does all of this for $29.

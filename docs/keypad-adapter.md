@@ -3,7 +3,7 @@
 **Status: v1 schematic and placed (unrouted) PCB, not ordered.** The Protel connector's handset,
 hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still
 have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project:
-[`PayPhone/Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
+[`Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
 
 ## Why
 

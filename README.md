@@ -6,7 +6,8 @@
 project's first phone, a GTE / Quadrum 120B style set: coins are counted from its coin
 switches, a message plays for each, and the coins are collected or returned by its coin relay
 (2026-11-14 and 15). No other phone has been tried. Coin board v2 (an on-board 3.3 V regulator
-and a ground-start relay on P7) is being drawn in `Payphone_coin_board_v2/`.
+and a ground-start relay on P7) is being drawn in `Payphone_coin_board_v2/`: it isn't finished,
+so don't build it (see [its README](Payphone_coin_board_v2/README.md)).
 
 > ⚠️ **The coin board makes up to 119 V DC and stores it in a capacitor: it can injure or
 > kill.** Read [Safety first](docs/hardware-coin-board.md#safety-first-high-voltage) before

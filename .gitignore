@@ -14,3 +14,8 @@ private/
 **/jlcpcb/project.db
 **/fp-info-cache
 *.svg.[0-9][0-9][0-9][0-9]_[0-9][0-9]_*.svg
+
+# Third-party manuals and datasheets stay local
+datasheets/
+docs/Programming_Protel_7000.pdf
+docs/Protel_Flash_7000_Installation_Manual.pdf

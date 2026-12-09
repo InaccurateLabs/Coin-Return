@@ -17,7 +17,7 @@ v2 is v1 with fixes for what the first board showed, plus ground start for coin-
 - **Ground start** for coin-first coin-line phones, which wait for the line to ground a lead
   before they give dial tone: relay K2 (G6S-2 type, 5 V), driven by Q7 (MMBT3904) from the
   expander's P7, with a flyback diode (D20), a green LED (D21) that lights while it's on, and
-  a 3-pin connector J15. Background and wiring: [ground-start.md](../ground-start.md).
+  a 3-pin connector J15. Background and wiring: [ground-start.md](../docs/ground-start.md).
   **No firmware for it yet.**
 - **The storage capacitor** is two 120 µF / 200 V parts (C1 and C9) instead of one 220 µF.
 - The connector part numbers are written out in full (Molex 0026604030 / 0026604040), J10 is

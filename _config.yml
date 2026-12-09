@@ -9,7 +9,7 @@ theme: jekyll-theme-cayman
 exclude:
   - Custom.pretty
   - Keypad_adapter_v1
-  - My_Quadrum_payphone
+  - HB-1301-B
   - Payphone_coin_board_v1
   - Payphone_coin_board_v2
   - instruction_cards

@@ -14505,7 +14505,7 @@
 				)
 			)
 		)
-		(property "Description" "K2 pole 1: 1 COM, 2 NO, 3 NC"
+		(property "Description" "Ground start + line: 1 TIP (K2 COM), 2 GND (K2 NO), 3 RING (sense)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14871,6 +14871,39 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+	)
+	(gr_text "TIP grn"
+		(at 108.675 46.5 0)
+		(layer "F.SilkS")
+		(uuid "d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e501")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 113.755 46.5 0)
+		(layer "F.SilkS")
+		(uuid "d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e502")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "RING red"
+		(at 118.835 46.5 0)
+		(layer "F.SilkS")
+		(uuid "d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e503")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)

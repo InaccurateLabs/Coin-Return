@@ -3199,6 +3199,136 @@
 			)
 		)
 	)
+	(footprint "Capacitor_THT:C_Rect_L18.0mm_W7.5mm_P15.00mm"
+		(layer "F.Cu")
+		(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c99")
+		(at 148 132)
+		(descr "Rect capacitor, film, L 18.0mm W 7.5mm, pin pitch 15.0mm")
+		(tags "capacitor film rect")
+		(property "Reference" "C1"
+			(at 0 -5 0)
+			(layer "F.SilkS")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c9a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "0.47uF 275VAC film"
+			(at 0 5 0)
+			(layer "F.Fab")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c9b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c9c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Film capacitor for an external bell ringer: in series between the bell coil and one side of the line, across tip and ring"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/b7f2d3c4-91a5-4e60-a8f1-3c2d5e7b9a01")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -9 -4)
+			(end 9 4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c9e")
+		)
+		(fp_rect
+			(start -9.5 -4.5)
+			(end 9.5 4.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c9f")
+		)
+		(fp_rect
+			(start -9 -3.75)
+			(end 9 3.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c10")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c11")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at -7.5 0)
+			(size 2.4 2.4)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/BELL_LINE")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c12")
+		)
+		(pad "2" thru_hole circle
+			(at 7.5 0)
+			(size 2.4 2.4)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/BELL_COIL")
+			(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c13")
+		)
+		(embedded_fonts no)
+	)
+	(gr_text "BELL RINGER CAP"
+		(at 148 127 0)
+		(layer "F.SilkS")
+		(uuid "c1b2a3d4-e5f6-4a7b-8c9d-0e1f2a3b4c14")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_line
 		(start 100 100)
 		(end 184 100)

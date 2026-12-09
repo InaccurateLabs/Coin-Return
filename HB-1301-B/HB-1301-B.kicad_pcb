@@ -181,7 +181,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/07dab68a-e216-499a-ba60-d3a9e161c420")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -651,7 +651,7 @@
 		)
 		(path "/ac52757a-b8a8-41a1-8528-70261e59c577")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -753,7 +753,7 @@
 		)
 		(path "/9eb2c78b-ed93-409e-ad50-7990c8a3ce1f")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -856,7 +856,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/945e6ac7-cf7b-40e1-b598-ac27768e091d")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1368,7 +1368,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/0fa75e36-ba2f-4490-9e04-85c6861ea8c1")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1838,7 +1838,7 @@
 		)
 		(path "/93e163f4-dc77-4d79-a560-beea2cca3dae")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1940,7 +1940,7 @@
 		)
 		(path "/4d126c6f-2c7f-461c-9bf7-b6b24451f226")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2042,7 +2042,7 @@
 		)
 		(path "/7cfc04d0-556e-4822-83b2-6094442a5b2e")
 		(sheetname "/")
-		(sheetfile "Quadrum_payphone.kicad_sch")
+		(sheetfile "HB-1301-B.kicad_sch")
 		(units
 			(unit
 				(name "A")

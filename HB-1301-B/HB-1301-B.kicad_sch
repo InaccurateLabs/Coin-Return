@@ -662,7 +662,7 @@
 			(uuid "b13c6339-ff9e-40ba-93a2-40236f9342dc")
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "J3")
 					(unit 1)
@@ -745,7 +745,7 @@
 			(uuid "bc8e5672-b1f3-45b8-a861-2721f3c98a73")
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "J2")
 					(unit 1)
@@ -821,7 +821,7 @@
 			)
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H5")
 					(unit 1)
@@ -897,7 +897,7 @@
 			)
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H3")
 					(unit 1)
@@ -973,7 +973,7 @@
 			)
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H1")
 					(unit 1)
@@ -1059,7 +1059,7 @@
 			(uuid "02c6e2d9-9c58-457d-b918-a9457590b87f")
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "J1")
 					(unit 1)
@@ -1135,7 +1135,7 @@
 			)
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H4")
 					(unit 1)
@@ -1211,7 +1211,7 @@
 			)
 		)
 		(instances
-			(project "Quadrum_payphone"
+			(project "HB-1301-B"
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H2")
 					(unit 1)

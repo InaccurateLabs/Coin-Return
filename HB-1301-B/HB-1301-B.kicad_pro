@@ -488,7 +488,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Quadrum_payphone.kicad_pro",
+    "filename": "HB-1301-B.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -644,8 +644,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Quadrum_payphone.kicad_sch",
-        "name": "Quadrum_payphone",
+        "filename": "HB-1301-B.kicad_sch",
+        "name": "HB-1301-B",
         "uuid": "dac5916a-9e6e-41af-bab9-416ffb673360"
       }
     ],
@@ -655,7 +655,7 @@
   "sheets": [
     [
       "dac5916a-9e6e-41af-bab9-416ffb673360",
-      "Quadrum_payphone"
+      "HB-1301-B"
     ]
   ],
   "text_variables": {},

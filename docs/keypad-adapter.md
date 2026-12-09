@@ -49,13 +49,39 @@ does the same for $29.
 | J7 | 1 x 2 header | the 2110V's 2-wire hookswitch input: H1, H2 |
 | J8 | 1 x 4 header | the 2110V's handset terminals: 1 R1 yellow, 2 R2 black (receiver), 3 T1 red, 4 T2 green (transmitter) |
 | J4 | 1 x 2 header | from the 2110V's ringer connector |
-| BZ1 | 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
+| BZ1 | TDK PS1240P02BT, 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
 | J6 | JST-XH 2 | an external ringer (the 2110V ringer board, or a louder buzzer), in parallel with BZ1 |
+| C1 | 0.47 µF, 275 VAC (X2) film capacitor | for an **external bell ringer**: wire it in series between the bell coil and one side of the line, across tip and ring (the coil would draw loop current without it: [protel-7000.md §9](protel-7000.md)) |
 | H1-H4 | M3 holes | mounting behind the keypad |
 
 Board 84 x 56 mm, two layers, no phone-line copper (the line goes to the 2110V's own jack), so the
-main board's PhoneLine clearances don't apply. **Plug in one keypad at a time:** J1 and J2 share
-the matrix wires.
+main board's PhoneLine clearances don't apply. C1 is a mounting spot only: its ends are just two
+pads (BELL_LINE, BELL_COIL), not tied to any board net. **Plug in one keypad at a time:** J1 and
+J2 share the matrix wires.
+
+## BOM (DigiKey, prices 2026-12)
+
+| Ref | Qty | Part | Mfr P/N | DigiKey P/N | Unit price | In stock | Notes |
+|---|---|---|---|---|---|---|---|
+| J1 | 1 | DB-25 female receptacle, right angle, THT | Amphenol ICC (FCI) **D25S13A4GV00LF** | **609-1507-ND** | $3.67 | 3,561 | matches the board's DSUB-25 Socket Horizontal footprint; alt: TE 5747846-4 (A32126-ND, $5.32) |
+| J2 | 1 | pin header 1x08, 2.54 mm, vertical | Sullins PRPC008SAAN-RC | 35-PRPC008SAAN-RC-ND | $0.17 | 4,610 | any 2.54 mm header |
+| J3 | 1 | pin header 1x07, 2.54 mm, vertical | Sullins PRPC007SAAN-RC | 35-PRPC007SAAN-RC-ND | $0.15 | 5,129 | |
+| J4, J7 | 2 | pin header 1x02, 2.54 mm, vertical | Sullins PRPC002SAAN-RC | 35-PRPC002SAAN-RC-ND | $0.10 | 112,579 | ringer in + hookswitch |
+| J8 | 1 | pin header 1x04, 2.54 mm, vertical | Sullins PRPC004SAAN-RC | 35-PRPC004SAAN-RC-ND | $0.10 | 3,735 | handset |
+| J5 | 1 | pin header 2x13, 2.54 mm, vertical | Sullins PRPC013DAAN-RC | 35-PRPC013DAAN-RC-ND | $0.49 | 3,507 | DB-25 breakout for probing |
+| J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | 455-B2B-XH-A-ND | $0.10 | 168,695 | external ringer plug |
+| BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **445-2525-1-ND** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 (490-4698-1-ND), Mallory PT-2040PQ 22 mm/90 dB (458-1078-ND, $1.70) if a bigger footprint is wanted |
+| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT | Würth **890324024005** | **732-5890-ND** | $0.71 | 9,557 | external-bell blocking cap; alt: Panasonic ECQ-U2A474ML (P10734-ND), KEMET R46KN347000P1M (399-6788-ND, 0 stock) |
+| H1-H4 | 4 | M3 mounting hole | - | - | - | - | |
+
+Total: about **$7.40** at unit quantities (not counting the PCB).
+
+**On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
+2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm
+externally-driven piezo transducer for BZ1; the 2110V's ringer output drives it, and its output
+type (DC pulse vs tone) still has to be measured — that's why the docs say **[verify]** for
+active vs passive. The TDK PS1240P02BT (0-30 V drive range) and the Murata PKM13E are both
+safe picks; for more volume, the 22 mm Mallory at 90 dB, or a real bell on C1.
 
 ![Keypad adapter v1 placement](pics/keypad-adapter-v1-placement.png)
 

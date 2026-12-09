@@ -7444,6 +7444,312 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Comparator:LM393"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 3.81 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LM393"
+				(at 6.35 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cmp open collector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM393_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+						(xy 2.286 -0.508)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM393_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+						(xy 2.286 -0.508)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM393_3_1"
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "RING ground-start comparator U6 (LM393, SOIC-8, LCSC C7955 Basic).\nDetects when the payphone grounds RING (coin deposit = line seizure).\n\nCircuit (place near the Ring label stub at ~95,253):\n  Ring ---[R54 470k]---+---[R55 10k]--- VIO\n                       |                      Idle: ~2.2 V\n                       +--- U6A pin 3 (IN+)   Grounded: ~3.2 V\n                       +---[C31 100nF]--- GND  (noise filter)\n\n  VIO ---[R56 2.2k]---+--- U6A pin 2 (IN-)   Threshold: ~2.7 V\n                      [R57 10k]\n                       |   GND\n\n  U6A pin 1 (OUT) ---+---[R58 10k]--- VIO (pull-up)\n                     +--- RING_DET label (run to J16 2-pin header or ESP32 GPIO)\n\n  U6 pin 8 (V+) = VIO, pin 4 (V-) = GND, [C32 100nF] bypass VIO-GND.\n  U6B: tie pins 5,6 to GND, leave pin 7 open.\n\nOutput: LOW = idle (RING at battery), HIGH = RING grounded (seizure).\nAlso feed the R54/R55 divider point to ADS1115 AIN3 via J13 for\nanalog backup and ground-start duration measurement."
+		(exclude_from_sim no)
+		(at 60 275 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "a1b2c3d4-e5f6-7890-abcd-ef0123456789")
 	)
 	(text "Voltage Measurement [Optional]"
 		(exclude_from_sim no)
@@ -7518,6 +7824,16 @@
 		)
 		(uuid "1b9737af-2901-40af-b389-7bbd416d9213")
 	)
+	(text "To Tip"
+		(exclude_from_sim no)
+		(at 290.068 237.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "21c91221-6717-4cfe-ba99-7fc928338b3d")
+	)
 	(text "3.3V from REG"
 		(exclude_from_sim no)
 		(at 52.832 235.458 0)
@@ -7528,9 +7844,19 @@
 		)
 		(uuid "2823a7cd-ebf2-44c4-9849-702e7a03303f")
 	)
+	(text "To GND"
+		(exclude_from_sim no)
+		(at 289.56 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "283fa5a4-23c3-4726-8c94-e1b753aa9528")
+	)
 	(text "Debug LEDs (green, dim, need VIO >= 3 V):\nD8-D10 on while a coin switch is closed,\nD11-D13 while EN_HV / POL / FIRE are high,\nD21 while the ground-start relay K2 is on.\nVIO: U5 makes 3.3 V from +5V (JP2 pads 1-2). Cut that\nbridge and close pads 2-3 to use the host VIO (J6 pin 4)."
 		(exclude_from_sim no)
-		(at 67.31 78.994 0)
+		(at 63.246 82.042 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7558,6 +7884,16 @@
 			)
 		)
 		(uuid "2e5bfe6d-62d3-4e7e-91b6-5b1cb5baf2d1")
+	)
+	(text "To Ring"
+		(exclude_from_sim no)
+		(at 289.56 232.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "336e43d1-5bfe-45a3-9c70-b76b48184fdf")
 	)
 	(text "Needs 10V on gate"
 		(exclude_from_sim no)
@@ -7785,9 +8121,9 @@
 		)
 		(uuid "cb150553-4412-4ade-91f0-2c10264a68a2")
 	)
-	(text "Ground-start relay K2 (V2). U1 P7 (net GS) drives it through Q7, as POL drives K1.\nPole 1 goes to J15: 1 COM, 2 NO, 3 NC, all free contacts: wire them to the line or\nto ground as the payphone needs. Pole 2 is spare. Contacts: 125 VAC / 110 VDC,\nso keep J15 and its traces well clear of the logic."
+	(text "Ground-start relay K2 (V2). U1 P7 (net GS) drives it through Q7, as POL drives K1.\nPole 1 COM -> J15-1 (Tip), NO -> J15-2 (GND). Pole 2 spare. NC not used.\nContacts: 125 VAC / 110 VDC, keep J15 and its traces well clear of the logic.\n\nJ15 terminal block:\n  Pin 1  Tip   (GREEN wire)  K2 COM — grounded when K2 energizes\n  Pin 2  GND   (earth ground) K2 NO — wire to chassis/earth ground lug\n  Pin 3  Ring  (RED wire)    not through K2 — sense terminal for LM393 / ADS1115\nWhen K2 energizes, COM closes to NO, grounding TIP = incoming-call signal.\nRING on pin 3 feeds the comparator (U6 LM393) for outgoing ground-start detection.\nK1 has NO spare pole: both are used for polarity reversal.\nStandard pair-1 colors: TIP = green, RING = red."
 		(exclude_from_sim no)
-		(at 210.566 216.916 0)
+		(at 299.72 221.488 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8381,12 +8717,6 @@
 		(uuid "e07ab9a1-00d0-4716-ad06-929b203c86fc")
 	)
 	(junction
-		(at 248.92 254)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e0f5d3a5-1a16-425d-b224-44b60e9965a1")
-	)
-	(junction
 		(at 123.19 186.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8469,6 +8799,10 @@
 	(no_connect
 		(at 144.78 228.6)
 		(uuid "27228070-3f54-467c-a118-0f84863cfea4")
+	)
+	(no_connect
+		(at 246.38 237.49)
+		(uuid "b0012c3c-5b4c-4724-a29d-166c55ba154a")
 	)
 	(no_connect
 		(at 71.12 55.88)
@@ -8994,6 +9328,16 @@
 	)
 	(wire
 		(pts
+			(xy 90.17 233.68) (xy 93.98 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bca5ef1-c883-4909-88f5-76e172ec8cff")
+	)
+	(wire
+		(pts
 			(xy 82.55 168.91) (xy 90.17 168.91)
 		)
 		(stroke
@@ -9274,16 +9618,6 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 232.41) (xy 279.4 232.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b852db0-d548-43b2-8220-308b70e32b05")
-	)
-	(wire
-		(pts
 			(xy 309.88 46.99) (xy 306.07 46.99)
 		)
 		(stroke
@@ -9351,16 +9685,6 @@
 			(type default)
 		)
 		(uuid "601075ca-9b4f-4839-8fde-0db61155e4a2")
-	)
-	(wire
-		(pts
-			(xy 248.92 254) (xy 248.92 255.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6153c1fa-01d2-48fc-8741-070d3e39396d")
 	)
 	(wire
 		(pts
@@ -10974,16 +11298,6 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 232.41) (xy 246.38 237.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb763a76-3db2-4819-a197-852a77ddd684")
-	)
-	(wire
-		(pts
 			(xy 149.86 35.56) (xy 152.4 35.56)
 		)
 		(stroke
@@ -11462,16 +11776,6 @@
 		)
 		(uuid "54b6620b-237e-4128-a704-eb78745ffa23")
 	)
-	(label "GS_NC"
-		(at 246.38 234.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "573048a9-ecfd-4256-ae38-8fda15becfe7")
-	)
 	(label "FIRE"
 		(at 93.98 58.42 0)
 		(effects
@@ -11533,24 +11837,14 @@
 		(uuid "66ffe36d-fdbe-4981-93d4-f383c5dfeaaf")
 	)
 	(label "HV"
-		(at 93.98 233.68 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "674fedf7-d1e7-4c7e-b6ff-672f0aa3cbd7")
-	)
-	(label "GS_COM"
-		(at 276.86 237.49 180)
+		(at 90.17 233.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "68829ffe-3081-42a1-957a-837fa2e119e9")
+		(uuid "674fedf7-d1e7-4c7e-b6ff-672f0aa3cbd7")
 	)
 	(label "FIRE"
 		(at 278.13 189.23 180)
@@ -11702,6 +11996,16 @@
 		)
 		(uuid "91190d94-5493-4456-9c6d-bfe038cfbd2d")
 	)
+	(label "Ring"
+		(at 95.25 252.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9e370d5a-ba70-432e-8383-0d7c3f361995")
+	)
 	(label "SDA_IN"
 		(at 30.48 58.42 0)
 		(effects
@@ -11772,16 +12076,6 @@
 		)
 		(uuid "abe039c7-d143-40d6-829d-56dcd190bb36")
 	)
-	(label "GS_COM"
-		(at 248.92 255.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "ae468002-0ecb-49e0-b69f-2559a74dbf39")
-	)
 	(label "EN_HV"
 		(at 300.99 82.55 270)
 		(effects
@@ -11791,16 +12085,6 @@
 			(justify right bottom)
 		)
 		(uuid "afaf45d4-062c-43bc-b2e6-7c1bc431344a")
-	)
-	(label "GS_NC"
-		(at 276.86 232.41 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b19fb3ac-588a-478d-a42b-aa1d1d639447")
 	)
 	(label "20V"
 		(at 44.45 138.43 180)
@@ -11821,6 +12105,16 @@
 			(justify left bottom)
 		)
 		(uuid "b654d261-f422-4722-ac17-27624aa31948")
+	)
+	(label "Ring"
+		(at 279.4 232.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b8cb0b4c-e4cf-497b-98b9-cdf5a9819097")
 	)
 	(label "COIL_A"
 		(at 256.54 171.45 0)
@@ -11851,6 +12145,16 @@
 			(justify left bottom)
 		)
 		(uuid "bf8ce20f-1241-4cbd-b3b7-a7ed928aa6f6")
+	)
+	(label "Tip"
+		(at 276.86 237.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c625c13f-a991-4496-b768-92829e9d7919")
 	)
 	(label "DIME_IN"
 		(at 208.28 74.93 180)
@@ -11933,7 +12237,7 @@
 		(uuid "deedd42f-8e26-4ec9-9604-bc7c60d48d09")
 	)
 	(label "ISENSE"
-		(at 119.38 236.22 180)
+		(at 119.38 236.22 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13015,90 +13319,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "#PWR0102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x03_Pin")
-		(at 90.17 252.73 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0f98aaae-2877-4ac6-ba65-46fe440d240e")
-		(property "Reference" "J13"
-			(at 85.852 252.222 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AIN3"
-			(at 94.742 252.476 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 90.17 262.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 90.17 262.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Spare analog input: 1 VIO, 2 AIN3 in, 3 GND (hand-solder)"
-			(at 90.17 252.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8da0cca0-553f-4a53-a783-aca4c1b780f8")
-		)
-		(pin "2"
-			(uuid "e1064672-d8d6-4a34-9ce7-7c1211bf2505")
-		)
-		(pin "3"
-			(uuid "c410f7fb-3bf4-483d-8ea8-92308624b4d8")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "J13")
 					(unit 1)
 				)
 			)
@@ -16828,8 +17048,8 @@
 				)
 			)
 		)
-		(property "Value" "Ground start"
-			(at 284.42 230.25 0)
+		(property "Value" "TIP / GND / RING"
+			(at 284.48 228.092 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16860,7 +17080,7 @@
 				)
 			)
 		)
-		(property "Description" "K2 pole 1: 1 COM, 2 NO, 3 NC"
+		(property "Description" "Ground start + line: 1 TIP (K2 COM), 2 GND (K2 NO), 3 RING (sense)"
 			(at 284.48 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -30883,83 +31103,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 95.25 255.27 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ece2f8a1-360c-45aa-930e-1f43f99883c9")
-		(property "Reference" "#PWR0208"
-			(at 95.25 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 96.52 258.572 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 11.43 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 11.43 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 11.43 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc34b6e9-99fa-42c9-b329-eeaff4ca420b")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0208")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 35.56 245.11 90)
 		(unit 1)
@@ -31210,83 +31353,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "#PWR0311")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 95.25 250.19 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f20c5bd7-1be8-4686-8ce5-6cd81c432aeb")
-		(property "Reference" "#PWR0207"
-			(at 95.25 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIO"
-			(at 96.266 247.65 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 11.43 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 11.43 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 11.43 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a5fbeb1f-4d19-4120-8feb-f66358a757a0")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0207")
 					(unit 1)
 				)
 			)

@@ -75,46 +75,90 @@ TIP (from AG1171) ----+---- to phone
 | Board area | Larger | Smaller (SOT-23 + 2 resistors) |
 
 A relay is simpler and avoids any worry about MOSFET body-diode paths or
-voltage spikes. A second G6S-2 pole (K1 already has a spare pole if it's
-a DPDT) might work if the contact rating is sufficient.
+voltage spikes.
 
-**Check:** can the spare pole of K1 (G6S-2) be repurposed for TIP ground?
-K1's coil is already driven by Q2. If so, no new relay or driver needed —
-just route K1's second pole between TIP and GND and control the timing in
-firmware. The coin board's K1 is DPDT; currently only one pole is used for
-polarity switching.
+~~A second G6S-2 pole (K1) might work~~ — **no: K1 has no spare pole.**
+Both K1 poles are used for polarity reversal (pole 1 switches COIL_A
+between HV and RETURN; pole 2 switches COIL_B the opposite way). All
+8 pins are committed. See [coin-board.md, Block B](coin-board.md#block-b-polarity-relay-and-the-coin-relay-connector).
+
+**K2 (added in v2)** is the dedicated ground-start relay, driven by Q7
+from U1 P7. Its pole 1 contacts come out on **J15**.
+
+#### J15 terminal block (v2 schematic)
+
+J15 is a 3-pin screw terminal for TIP, earth ground, and RING:
+
+Standard telephone pair-1 colors: **TIP = green**, **RING = red**.
+
+| J15 pin | Schematic net | Relay contact | Wire to | Color |
+|---|---|---|---|---|
+| 1 | **Tip** | K2 COM | **TIP** (from AG1171 / phone line) | **green** |
+| 2 | **GS_NO** | K2 NO | **Earth ground** (board GND or chassis ground lug) | — |
+| 3 | **Ring** | *(not through K2)* | **RING** (from AG1171 / phone line) | **red** |
+
+- K2 NC is unused (no_connect). K2 pole 2 is unused.
+- When the firmware raises GS (P7 high → Q7 on → K2 energizes), COM closes
+  to NO and TIP is grounded — signaling the payphone that an incoming call
+  is arriving.
+- J15 pin 3 (Ring) is a convenience terminal: it puts RING on a net that
+  the LM393 comparator and ADS1115 can sense for outgoing ground-start
+  detection.
 
 ### 2b. RING ground detector (phone -> CO, outgoing calls)
 
-Detect when the payphone grounds RING to seize the line.
+Detect when the payphone grounds RING to seize the line (coin deposit on a
+3-slot or coin-first phone closes contacts that ground RING).
+
+**Primary: LM393 comparator (U6, SOIC-8, LCSC C7955, JLCPCB Basic).**
+
+The RING voltage is negative in idle (-24 V to -48 V from the AG1171
+battery), so a pull-up divider biases the sense point into a positive range
+the LM393 can read:
 
 ```
-RING (from AG1171) ---+---- to phone
-                      |
-                   R_top (e.g. 470k)
-                      |
-                      +--- to ADS1115 AIN channel (or comparator)
-                      |
-                   R_bot (e.g. 10k)
-                      |
-                     GND
+Ring (J15-3) ---[R54 470k]---+---[R55 10k]--- VIO (3.3 V)
+                              |
+                              +--- U6A pin 3 (IN+, non-inverting)
+                              |
+                              +---[C31 100nF]--- GND   (noise filter)
+                              |
+                              +--- (also to ADS1115 AIN3 via J13 for analog backup)
+
+VIO ---[R56 2.2k]---+--- U6A pin 2 (IN-, inverting)   threshold ~2.7 V
+                     |
+                 [R57 10k]
+                     |
+                    GND
+
+U6A pin 1 (OUT, open collector) ---+---[R58 10k]--- VIO   (pull-up)
+                                   |
+                                   +--- RING_DET   (to J16 header or ESP32 GPIO)
+
+U6 pin 8 (V+) = VIO,  pin 4 (V-) = GND,  [C32 100nF] bypass VIO to GND.
+U6B: tie pins 5 and 6 to GND, leave pin 7 (output) floating.
 ```
 
-- In idle state, RING sits at about -24 V to -48 V (AG1171 battery).
-  The divider scales this to a small negative voltage the ADS1115 can
-  read (it handles +/-2.048 V in differential mode, or 0-VDD in
-  single-ended).
-- When the phone grounds RING, the voltage jumps to ~0 V. The divider
-  output goes to ~0 V too.
-- The ADS1115 is already on the coin board with spare channels (AIN2 or
-  AIN3). No new IC needed.
+| State | RING voltage | Sense point (R54/R55) | LM393 output (RING_DET) |
+|---|---|---|---|
+| Idle (battery) | -24 to -48 V | ~1.5 to 2.5 V (below 2.7 V threshold) | **LOW** |
+| RING grounded (seizure) | ~0 V | ~3.2 V (above threshold) | **HIGH** |
+
+The LM393's open-collector output with the 10 k pull-up gives a clean
+digital signal. The firmware watches RING_DET: a rising edge means the
+phone has grounded RING (coin deposit → ground-start seizure → provide
+dial tone).
+
+**Backup: ADS1115 AIN3.** The same R54/R55 divider point feeds AIN3
+through J13 (with the existing R52 10 k / C25 100 nF filter). The firmware
+can read the actual RING voltage for diagnostics, measure ground-start
+duration, or use the ADC as the sole detector if the LM393 is not
+populated. If the ADS1115 module is removed to save cost, the LM393
+handles detection on its own.
+
 - **Distinguish from normal off-hook:** RING ground = RING near 0 V but
   SHK still low (no loop current). Normal off-hook = SHK high (loop
   current through both wires). Firmware checks both.
-
-**Alternative:** use an LM393 comparator with a threshold set at about
-half the idle RING voltage, output to a MCP23008 GPIO interrupt pin.
-Faster response than ADS1115 polling, but adds a part.
 
 ### 2c. Earth ground connection
 
@@ -133,19 +177,28 @@ this wire. On a WE payphone, the ground lug is inside the housing.
 
 ---
 
-## 3. Bill of materials impact
+## 3. Bill of materials impact (v2)
 
-| Part | Purpose | Est. cost |
-|---|---|---|
-| 1 relay (SPST, 5 V, >= 60 V) or 1 MOSFET (60 V+ SOT-23) | TIP ground switch | ~$1-2 |
-| 1 NPN driver + flyback diode (if relay) | Relay control | ~$0.20 |
-| 2 resistors (voltage divider) | RING sense | ~$0.02 |
-| 1 ADS1115 channel (already on board) | RING voltage reading | $0 |
-| 1 screw terminal or spade pad | Earth ground | ~$0.10 |
-| **Total** | | **~$1-2** |
+| Ref | Part | Purpose | LCSC | Basic/Ext | Est. cost |
+|---|---|---|---|---|---|
+| K2 | G6S-2 relay, 5 V DPDT | TIP ground switch | — | hand solder | ~$1.50 |
+| Q7 | MMBT3904, SOT-23 | relay driver | C20526 | Basic | $0.02 |
+| D20 | 1N4148W, SOD-123 | flyback diode | C81598 | Basic | $0.02 |
+| D21 | green LED, 0805 | GS indicator | C2297 | Basic | $0.03 |
+| **U6** | **LM393, SOIC-8** | **RING comparator** | **C7955** | **Basic** | **$0.08** |
+| R54 | 470 k, 0805 | RING divider top | C17470 | Basic | $0.01 |
+| R55 | 10 k, 0805 | RING divider pull-up to VIO | C17414 | Basic | $0.01 |
+| R56 | 2.2 k, 0805 | threshold top | C17520 | Basic | $0.01 |
+| R57 | 10 k, 0805 | threshold bottom | C17414 | Basic | $0.01 |
+| R58 | 10 k, 0805 | output pull-up | C17414 | Basic | $0.01 |
+| C31 | 100 nF, 0805 | sense-point filter | C28233 | Basic | $0.01 |
+| C32 | 100 nF, 0805 | U6 bypass | C28233 | Basic | $0.01 |
+| J15 | 3-pin screw terminal, 5.08 mm | TIP / GND / RING | — | hand solder | $0.15 |
+| **Total** | | | | | **~$1.90** |
 
-One more MCP23008 GPIO used (for TIP ground control). The MCP23008 has
-8 GPIOs; check current allocation for a spare.
+U1 P7 drives K2 (via Q7). All new parts except K2 and J15 are JLCPCB Basic —
+no additional extended-part fee. The ADS1115 AIN3 provides analog backup
+for RING sensing but is optional.
 
 ---
 
@@ -221,9 +274,10 @@ for coin switch closures (Nickel, Dime, Quarter inputs). The sequence:
 
 ## 6. Open questions
 
-- [ ] Does K1's spare DPDT pole have enough contact rating for TIP ground
-  current (~30 mA at ~48 V)? The G6S-2 is rated 2 A at 30 VDC — yes,
-  easily. **This is probably the simplest path: no new relay.**
+- [x] ~~Does K1's spare DPDT pole have enough contact rating for TIP ground?~~
+  **No — K1 has no spare pole.** Both poles are used for polarity reversal
+  (see [coin-board.md, Block B](coin-board.md#block-b-polarity-relay-and-the-coin-relay-connector)).
+  K2 (added in v2) is the dedicated ground-start relay instead.
 - [ ] Which ADS1115 channel is free for RING sensing? Check current
   allocation (AIN0 = HV monitor, AIN1 = 20 V monitor, AIN2 = ISENSE,
   AIN3 = spare?).

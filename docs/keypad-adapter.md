@@ -63,18 +63,14 @@ J2 share the matrix wires.
 
 | Ref | Qty | Part | Mfr P/N | DigiKey P/N | Unit price | In stock | Notes |
 |---|---|---|---|---|---|---|---|
-| J1 | 1 | DB-25 female receptacle, right angle, THT | Amphenol ICC (FCI) **D25S13A4GV00LF** | **609-1507-ND** | $3.67 | 3,561 | matches the board's DSUB-25 Socket Horizontal footprint; alt: TE 5747846-4 (A32126-ND, $5.32) |
-| J2 | 1 | pin header 1x08, 2.54 mm, vertical | Sullins PRPC008SAAN-RC | 35-PRPC008SAAN-RC-ND | $0.17 | 4,610 | any 2.54 mm header |
-| J3 | 1 | pin header 1x07, 2.54 mm, vertical | Sullins PRPC007SAAN-RC | 35-PRPC007SAAN-RC-ND | $0.15 | 5,129 | |
-| J4, J7 | 2 | pin header 1x02, 2.54 mm, vertical | Sullins PRPC002SAAN-RC | 35-PRPC002SAAN-RC-ND | $0.10 | 112,579 | ringer in + hookswitch |
-| J8 | 1 | pin header 1x04, 2.54 mm, vertical | Sullins PRPC004SAAN-RC | 35-PRPC004SAAN-RC-ND | $0.10 | 3,735 | handset |
-| J5 | 1 | pin header 2x13, 2.54 mm, vertical | Sullins PRPC013DAAN-RC | 35-PRPC013DAAN-RC-ND | $0.49 | 3,507 | DB-25 breakout for probing |
-| J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | 455-B2B-XH-A-ND | $0.10 | 168,695 | external ringer plug |
-| BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **445-2525-1-ND** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 (490-4698-1-ND), Mallory PT-2040PQ 22 mm/90 dB (458-1078-ND, $1.70) if a bigger footprint is wanted |
-| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT | Würth **890324024005** | **732-5890-ND** | $0.71 | 9,557 | external-bell blocking cap; alt: Panasonic ECQ-U2A474ML (P10734-ND), KEMET R46KN347000P1M (399-6788-ND, 0 stock) |
+| J1 | 1 | DB-25 female receptacle, right angle, THT, board locks | Assmann WSW **A-DF 25 A/KG-T4S** | **[AE10937-ND](https://www.digikey.com/en/products/detail/assmann-wsw-components/A-DF-25-A-KG-T4S/1241818)** | $1.66 | 1,111 | fits the board's DSUB-25 Socket Horizontal footprint (same 2.77 x 2.84 mm pins and board-lock holes); alt: Amphenol ICC D25S13A4GV00LF ([609-1507-ND](https://www.digikey.com/en/products/result?keywords=609-1507-ND), $3.67) |
+| J2-J5, J7, J8 | | various 2.54 mm pin headers | | | | | 1x8, 1x7, 2x 1x2, 1x4 and 2x13, vertical (or cut from break-away strips) |
+| J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | [455-B2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-B2B-XH-A-ND) | $0.10 | 168,695 | external ringer plug |
+| BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **[445-2525-1-ND](https://www.digikey.com/en/products/result?keywords=445-2525-1-ND)** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 ([490-4698-1-ND](https://www.digikey.com/en/products/result?keywords=490-4698-1-ND)), Mallory PT-2040PQ 22 mm/90 dB ([458-1078-ND](https://www.digikey.com/en/products/result?keywords=458-1078-ND), $1.70) if a bigger footprint is wanted |
+| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT | Würth **890324024005** | **[732-5890-ND](https://www.digikey.com/en/products/result?keywords=732-5890-ND)** | $0.71 | 9,557 | external-bell blocking cap; alt: Panasonic ECQ-U2A474ML ([P10734-ND](https://www.digikey.com/en/products/result?keywords=P10734-ND)), KEMET R46KN347000P1M ([399-6788-ND](https://www.digikey.com/en/products/result?keywords=399-6788-ND), 0 stock) |
 | H1-H4 | 4 | M3 mounting hole | - | - | - | - | |
 
-Total: about **$7.40** at unit quantities (not counting the PCB).
+Total: about **$3.25** at unit quantities, plus the pin headers (about $1) and the PCB.
 
 **On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
 2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm

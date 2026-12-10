@@ -5425,7 +5425,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L18.0mm_W7.5mm_P15.00mm"
+		(property "Footprint" "Capacitor_THT:C_Rect_L18.0mm_W9.0mm_P15.00mm_FKS3_FKP3"
 			(at 185.42 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5473,7 +5473,7 @@
 			)
 		)
 	)
-	(label "BELL_LINE"
+	(label "LINE_TIP"
 		(at 185.42 114.3 180)
 		(effects
 			(font
@@ -5493,6 +5493,143 @@
 		)
 		(uuid "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c11")
 	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 210.82 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ec6bb96-f1aa-4ebd-9e36-74dc2955a048")
+		(property "Reference" "J9"
+			(at 210.82 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Line + bell"
+			(at 210.82 127.0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal"
+			(at 210.82 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Optional, for a mechanical bell: 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil. C1 sits in series with the coil."
+			(at 210.82 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9e5e72d2-c5a2-4f21-be25-3b1f675a0d78")
+		)
+		(pin "2"
+			(uuid "14664e1a-2a63-4992-90ba-81d43b84c5ff")
+		)
+		(pin "3"
+			(uuid "a5a8ca42-61b2-402e-955b-abb607554705")
+		)
+		(pin "4"
+			(uuid "8b8fa8e9-bfcc-4ef0-a53d-5d9ea4a01cff")
+		)
+		(instances
+			(project "Keypad_adapter_v1"
+				(path "/88774e63-946e-49de-88aa-9b7db3eacd0a"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LINE_TIP"
+		(at 205.74 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7dbfc8e1-a9ad-4099-a7b6-adecfe9a2a48")
+	)
+	(label "LINE_RING"
+		(at 205.74 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1493e21b-29fc-4695-84cf-fc17e4aa8913")
+	)
+	(label "BELL_COIL"
+		(at 205.74 119.38000000000001 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ef6d1713-ffe8-4b59-81c8-fe673a90f21e")
+	)
+	(label "LINE_RING"
+		(at 205.74 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9d5b0ee3-6681-4601-baa2-cdae3d186c67")
+	)
+	(text "Mechanical bell (optional): wire the line's Tip and Ring to J9 1-2, in parallel with the 2110V's line\nterminals, and the bell coil to J9 3-4. C1 (0.47 uF, X2) in series blocks the loop current, so the\ncoil only sees the ringing. Fit J9 and C1 only for a bell. These nets carry ringing (up to ~90 V\nRMS on a real line): keep 0.8 mm from everything else (PhoneLine net class)."
+		(exclude_from_sim no)
+		(at 175.26 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "618b5d49-59c9-452b-81d8-9b669e18b90c")
+	)
+
 	(sheet_instances
 		(path "/"
 			(page "1")

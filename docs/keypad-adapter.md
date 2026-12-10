@@ -51,13 +51,23 @@ does the same for $29.
 | J4 | 1 x 2 header | from the 2110V's ringer connector |
 | BZ1 | TDK PS1240P02BT, 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
 | J6 | JST-XH 2 | an external ringer (the 2110V ringer board, or a louder buzzer), in parallel with BZ1 |
-| C1 | 0.47 µF, 275 VAC (X2) film capacitor | for an **external bell ringer**: wire it in series between the bell coil and one side of the line, across tip and ring (the coil would draw loop current without it: [protel-7000.md §9](protel-7000.md)) |
+| C1 | 0.47 µF, 275 VAC (X2) film capacitor | **optional, for a mechanical bell:** in series with the bell coil, between J9's Tip and the coil, so the coil only sees the ringing and doesn't draw loop current ([protel-7000.md §9](protel-7000.md)) |
+| J9 | 4-position screw terminal, 5.08 mm | **optional, for a mechanical bell:** 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil |
 | H1-H4 | M3 holes | mounting behind the keypad |
 
-Board 84 x 56 mm, two layers, no phone-line copper (the line goes to the 2110V's own jack), so the
-main board's PhoneLine clearances don't apply. C1 is a mounting spot only: its ends are just two
-pads (BELL_LINE, BELL_COIL), not tied to any board net. **Plug in one keypad at a time:** J1 and
-J2 share the matrix wires.
+Board 84 x 56 mm, two layers. The line itself goes to the 2110V's own terminals; the only
+phone-line copper here is the optional bell circuit, J9 and C1 (nets LINE_TIP, LINE_RING,
+BELL_COIL), which carries the ringing: up to about 90 V RMS on a real line, about 60 V RMS from
+Analog Redial. Those nets are in the PhoneLine net class (0.8 mm clearance, 0.4 mm tracks).
+Without a bell, leave J9 and C1 off. **Plug in one keypad at a time:** J1 and J2 share the matrix
+wires.
+
+**Wiring a mechanical bell:** run two wires from the line (the 2110V's tip and ring terminals) to
+J9 1 (Tip) and 2 (Ring), and the bell coil's two wires to J9 3 and 4. The circuit is then Tip, C1,
+the coil, Ring: the capacitor passes the 20-30 Hz ringing and blocks the DC loop current, so the
+bell only rings and doesn't hold the line. 0.47 µF is the usual value for one bell (a Western
+Electric 500's network uses about 0.45 µF); rated 250 V or more (the X2 part is). If a bell rings
+weakly on Analog Redial's lower ringing voltage, 1 µF gives it more current.
 
 ## BOM (DigiKey, prices 2026-12)
 
@@ -67,10 +77,11 @@ J2 share the matrix wires.
 | J2-J5, J7, J8 | | various 2.54 mm pin headers | | | | | 1x8, 1x7, 2x 1x2, 1x4 and 2x13, vertical (or cut from break-away strips) |
 | J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | [455-B2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-B2B-XH-A-ND) | $0.10 | 168,695 | external ringer plug |
 | BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **[445-2525-1-ND](https://www.digikey.com/en/products/result?keywords=445-2525-1-ND)** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 ([490-4698-1-ND](https://www.digikey.com/en/products/result?keywords=490-4698-1-ND)), Mallory PT-2040PQ 22 mm/90 dB ([458-1078-ND](https://www.digikey.com/en/products/result?keywords=458-1078-ND), $1.70) if a bigger footprint is wanted |
-| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT | Würth **890324024005** | **[732-5890-ND](https://www.digikey.com/en/products/result?keywords=732-5890-ND)** | $0.71 | 9,557 | external-bell blocking cap; alt: Panasonic ECQ-U2A474ML ([P10734-ND](https://www.digikey.com/en/products/result?keywords=P10734-ND)), KEMET R46KN347000P1M ([399-6788-ND](https://www.digikey.com/en/products/result?keywords=399-6788-ND), 0 stock) |
+| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT, 15 mm pitch | Würth **890324024005** | **[732-5890-ND](https://www.digikey.com/en/products/result?keywords=732-5890-ND)** | $0.71 | 9,557 | **optional, for a mechanical bell;** alt: Panasonic ECQ-U2A474ML ([P10734-ND](https://www.digikey.com/en/products/result?keywords=P10734-ND)), KEMET R46KN347000P1M ([399-6788-ND](https://www.digikey.com/en/products/result?keywords=399-6788-ND), 0 stock) |
+| J9 | 1 | screw terminal, 4 positions, 5.08 mm, PCB | Phoenix Contact **1729144** (MKDS 1,5/4-5,08) | [277-1249-ND](https://www.digikey.com/en/products/detail/phoenix-contact/1729144/260617) | $1.94 | 0 (backordered) | **optional, for a mechanical bell;** any 4-position 5.08 mm PCB screw terminal fits the footprint |
 | H1-H4 | 4 | M3 mounting hole | - | - | - | - | |
 
-Total: about **$3.25** at unit quantities, plus the pin headers (about $1) and the PCB.
+Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $2.65.
 
 **On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
 2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm
@@ -81,7 +92,7 @@ safe picks; for more volume, the 22 mm Mallory at 90 dB, or a real bell on C1.
 
 ![Keypad adapter v1 placement](pics/keypad-adapter-v1-placement.png)
 
-To do on the PCB: route it (two layers; 0.25 mm tracks for the keypad, 0.4 mm for the handset and
+To do on the PCB: Update PCB from Schematic (adds J9 and C1's footprint), route it (two layers; J9, C1 and their tracks carry the line, so keep 0.8 mm from everything else: the PhoneLine net class does this; 0.25 mm tracks for the keypad, 0.4 mm for the handset and
 hookswitch, which carry the loop current), and correct the keypad pin mapping once measured.
 
 ## Pinouts

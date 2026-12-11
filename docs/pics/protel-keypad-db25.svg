@@ -73,12 +73,10 @@
 <text x="708.3" y="435" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL1  1 4 7 *</text>
 <circle cx="771.7" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
 <text x="771.7" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">23</text>
-<line x1="771.7" y1="358" x2="771.7" y2="457" stroke="#b9770e" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="771.7" y1="358" x2="771.7" y2="457" stroke="#b9770e" stroke-width="2"/>
 <text x="771.7" y="473" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW4  * 0 #</text>
-<circle cx="835.0" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
-<text x="835.0" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">24</text>
-<line x1="835.0" y1="358" x2="835.0" y2="419" stroke="#b9770e" stroke-width="2" stroke-dasharray="5,4"/>
-<text x="835.0" y="435" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">(ROW4?)</text>
+<circle cx="835.0" cy="345" r="13" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="835.0" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#9aa0a6">24</text>
 <circle cx="898.3" cy="345" r="13" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
 <text x="898.3" y="350" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">25</text>
 <line x1="898.3" y1="358" x2="898.3" y2="457" stroke="#b9770e" stroke-width="2"/>
@@ -87,7 +85,7 @@
 <circle cx="170" cy="527" r="7" fill="#2471a3"/><text x="186" y="532" font-size="14" fill="#333">Receiver (earpiece): R1 yellow, R2 black, 159 ohm</text>
 <circle cx="170" cy="547" r="7" fill="#1e8449"/><text x="186" y="552" font-size="14" fill="#333">Hookswitch (reed): H1, H2, open on-hook, closed off-hook</text>
 <circle cx="170" cy="567" r="7" fill="#7d3c98"/><text x="186" y="572" font-size="14" fill="#333">V1: use not known yet (likely the volume button)</text>
-<circle cx="170" cy="587" r="7" fill="#b9770e"/><text x="186" y="592" font-size="14" fill="#333">Keypad matrix (philtel.org); dashed: ROW4 is on 23 or 24, the two drawings disagree</text>
+<circle cx="170" cy="587" r="7" fill="#b9770e"/><text x="186" y="592" font-size="14" fill="#333">Keypad matrix (philtel.org; ROW4 on 23 confirmed)</text>
 <circle cx="170" cy="607" r="7" fill="#9aa0a6"/><text x="186" y="612" font-size="14" fill="#333">Empty (1-4), or nothing found on it</text>
 <text x="950" y="655" font-size="13" text-anchor="end" fill="#777">Measured 2026-12-07 (handset, hookswitch, V1)</text>
 </svg>

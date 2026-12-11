@@ -112,7 +112,7 @@ COL1 = 1 4 7 \*, COL2 = 2 5 8 0, COL3 = 3 6 9 #.
 | ROW1 | 11 | 7 | keypad 1 | philtel **[verify]** |
 | ROW2 | 12 | 2 | keypad 2 | philtel **[verify]** |
 | ROW3 | 25 | 3 | keypad 3 | philtel **[verify]** |
-| ROW4 | 23 (or 24) | 5 | keypad 4 | philtel **[verify]** |
+| ROW4 | 23 | 5 | keypad 4 | confirmed 2026-12-10 |
 | COL1 | 22 | 6 | keypad 7 | philtel **[verify]** |
 | COL2 | 10 | 8 | keypad 6 | philtel **[verify]** |
 | COL3 | 13 | 4 | keypad 5 | philtel **[verify]** |
@@ -132,15 +132,14 @@ both ways round: an amplified element reads differently with the meter leads swa
 
 Sources and assumptions:
 - **Protel DB-25 keypad pins:** philtel.org's drawing, numbered by its position on the connector.
-  philtel's two drawings disagree on which bottom pin is ROW4 (23 in the pinout drawing, 24 in the
-  wiring drawing); the board uses 23.
+  ROW4 is on pin 23 (confirmed; philtel's wiring drawing shows 24, its pinout drawing 23).
 - **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
   to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
 ## What to measure
 
 1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the matrix
-   pins and settles ROW4 (23 or 24).
+   pins (ROW4 on 23 is already confirmed).
 2. **Transmitter both ways round** (red-green, then green-red): a different reading means an
    amplified element with a polarity, so T1/T2 must go the right way round on the 2110V. philtel
    found the 2110V's TX- terminal is its ground: green (T2) is likely TX-.

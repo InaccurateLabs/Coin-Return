@@ -51,7 +51,7 @@ does the same for $29.
 | J4 | 1 x 2 header | from the 2110V's ringer connector |
 | BZ1 | TDK PS1240P02BT, 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
 | J6 | JST-XH 2 | an external ringer (the 2110V ringer board, or a louder buzzer), in parallel with BZ1 |
-| C1 | 0.47 µF, 275 VAC (X2) film capacitor | **optional, for a mechanical bell:** in series with the bell coil, between J9's Tip and the coil, so the coil only sees the ringing and doesn't draw loop current ([protel-7000.md §9](protel-7000.md)) |
+| C1 | 1 µF, 250 V DC polyester film capacitor, 15 mm pitch | **optional, for a mechanical bell:** in series with the bell coil, between J9's Tip and the coil, so the coil only sees the ringing and doesn't draw loop current ([protel-7000.md §9](protel-7000.md)) |
 | J9 | 4-position screw terminal, 5.08 mm | **optional, for a mechanical bell:** 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil |
 | H1-H4 | M3 holes | mounting behind the keypad |
 
@@ -65,9 +65,17 @@ wires.
 **Wiring a mechanical bell:** run two wires from the line (the 2110V's tip and ring terminals) to
 J9 1 (Tip) and 2 (Ring), and the bell coil's two wires to J9 3 and 4. The circuit is then Tip, C1,
 the coil, Ring: the capacitor passes the 20-30 Hz ringing and blocks the DC loop current, so the
-bell only rings and doesn't hold the line. 0.47 µF is the usual value for one bell (a Western
-Electric 500's network uses about 0.45 µF); rated 250 V or more (the X2 part is). If a bell rings
-weakly on Analog Redial's lower ringing voltage, 1 µF gives it more current.
+bell only rings and doesn't hold the line. The capacitor must be non-polarised and rated 250 V or
+more.
+
+**C1's value:** 0.47 µF is the traditional value (a Western Electric 500's network uses about
+0.45 µF), sized for a phone company line's 75-90 V ringing. Analog Redial rings at about 60 V, so
+the board uses **1 µF**: the capacitor sets most of the ringing current, and 1 µF passes about
+twice what 0.47 µF does, so the bell is noticeably louder. If the bell is still quiet, set the
+ring frequency first (Settings → Diagnostics → Ring frequency test), then try **2.2 µF**. A bigger
+capacitor doesn't harm the bell, but it loads the line's ring generator more, so don't go bigger
+than you need. All three values come in 250 V film with 15 mm lead spacing, which fits C1's
+footprint.
 
 ## BOM (DigiKey, prices 2026-12)
 
@@ -77,11 +85,11 @@ weakly on Analog Redial's lower ringing voltage, 1 µF gives it more current.
 | J2-J5, J7, J8 | | various 2.54 mm pin headers | | | | | 1x8, 1x7, 2x 1x2, 1x4 and 2x13, vertical (or cut from break-away strips) |
 | J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | [455-B2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-B2B-XH-A-ND) | $0.10 | 168,695 | external ringer plug |
 | BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **[445-2525-1-ND](https://www.digikey.com/en/products/result?keywords=445-2525-1-ND)** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 ([490-4698-1-ND](https://www.digikey.com/en/products/result?keywords=490-4698-1-ND)), Mallory PT-2040PQ 22 mm/90 dB ([458-1078-ND](https://www.digikey.com/en/products/result?keywords=458-1078-ND), $1.70) if a bigger footprint is wanted |
-| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT, 15 mm pitch | Würth **890324024005** | **[732-5890-ND](https://www.digikey.com/en/products/result?keywords=732-5890-ND)** | $0.71 | 9,557 | **optional, for a mechanical bell;** alt: Panasonic ECQ-U2A474ML ([P10734-ND](https://www.digikey.com/en/products/result?keywords=P10734-ND)), KEMET R46KN347000P1M ([399-6788-ND](https://www.digikey.com/en/products/result?keywords=399-6788-ND), 0 stock) |
+| C1 | 1 | film capacitor 1 µF ±10%, 250 V DC (160 V AC), metallized polyester, radial THT, 15 mm pitch, 18.5 x 8 mm | Cornell Dubilier **105MMR250K** | **[1572-1190-ND](https://www.digikey.com/en/products/detail/cornell-dubilier-knowles/105MMR250K/5410542)** | $0.77 | 2,605 | **optional, for a mechanical bell;** 0.47 µF (traditional) or 2.2 µF (louder) also fit, see C1's value above |
 | J9 | 1 | screw terminal, 4 positions, 5.08 mm, PCB | Phoenix Contact **1729144** (MKDS 1,5/4-5,08) | [277-1249-ND](https://www.digikey.com/en/products/detail/phoenix-contact/1729144/260617) | $1.94 | 0 (backordered) | **optional, for a mechanical bell;** any 4-position 5.08 mm PCB screw terminal fits the footprint |
 | H1-H4 | 4 | M3 mounting hole | - | - | - | - | |
 
-Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $2.65.
+Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $2.70.
 
 **On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
 2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm

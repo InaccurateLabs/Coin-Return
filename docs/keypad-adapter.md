@@ -52,7 +52,7 @@ does the same for $29.
 | BZ1 | TDK PS1240P02BT, 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
 | J6 | JST-XH 2 | an external ringer (the 2110V ringer board, or a louder buzzer), in parallel with BZ1 |
 | C1 | 1 µF, 250 V DC polyester film capacitor, 15 mm pitch | **optional, for a mechanical bell:** in series with the bell coil, between J9's Tip and the coil, so the coil only sees the ringing and doesn't draw loop current ([protel-7000.md §9](protel-7000.md)) |
-| J9 | two 2-position screw terminals, 5.00 mm, side by side | **optional, for a mechanical bell:** 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil |
+| J9 | 4-position screw terminal, 5.00 mm | **optional, for a mechanical bell:** 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil |
 | H1-H4 | M3 holes | mounting behind the keypad |
 
 Board 84 x 56 mm, two layers. The line itself goes to the 2110V's own terminals; the only
@@ -86,10 +86,10 @@ footprint.
 | J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | [455-B2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-B2B-XH-A-ND) | $0.10 | 168,695 | external ringer plug |
 | BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **[445-2525-1-ND](https://www.digikey.com/en/products/result?keywords=445-2525-1-ND)** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 ([490-4698-1-ND](https://www.digikey.com/en/products/result?keywords=490-4698-1-ND)), Mallory PT-2040PQ 22 mm/90 dB ([458-1078-ND](https://www.digikey.com/en/products/result?keywords=458-1078-ND), $1.70) if a bigger footprint is wanted |
 | C1 | 1 | film capacitor 1 µF ±10%, 250 V DC (160 V AC), metallized polyester, radial THT, 15 mm pitch, 18.5 x 8 mm | Cornell Dubilier **105MMR250K** | **[1572-1190-ND](https://www.digikey.com/en/products/detail/cornell-dubilier-knowles/105MMR250K/5410542)** | $0.77 | 2,605 | **optional, for a mechanical bell;** 0.47 µF (traditional) or 2.2 µF (louder) also fit, see C1's value above |
-| J9 | 2 | screw terminal, 2 positions, 5.00 mm, side wire entry, THT, 300 V, 12-30 AWG | Würth **691137710002** | **[732-10955-ND](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/691137710002/6644051)** | $0.38 | 72,224 | **optional, for a mechanical bell;** one for Tip/Ring (1-2), one for the bell coil (3-4); 5.00 mm pitch, not 5.08 mm |
+| J9 | 1 | screw terminal, 4 positions, 5.00 mm, side wire entry, THT, 300 V, 12-30 AWG | Würth **691137710004** | **[732-10957-ND](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/691137710004/6644053)** | $0.73 | 3,642 | **optional, for a mechanical bell;** 5.00 mm pitch, not 5.08 mm: the footprint must match |
 | H1-H4 | 4 | M3 mounting hole | - | - | - | - | |
 
-Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $1.55.
+Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $1.50.
 
 **On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
 2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm

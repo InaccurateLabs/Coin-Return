@@ -7,9 +7,8 @@ theme: jekyll-theme-cayman
 # Only README.md, docs/ and LICENSE belong on the site. KiCad projects and
 # card sources are linked from the docs by full GitHub URL.
 exclude:
-  - Custom.pretty
   - Keypad_adapter_v1
-  - HB-1301-B
+  - HB-1301-B_phone_board
   - Payphone_coin_board_v1
   - Payphone_coin_board_v2
   - instruction_cards

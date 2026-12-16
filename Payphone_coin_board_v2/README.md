@@ -29,6 +29,5 @@ v2 is v1 with fixes for what the first board showed, plus ground start for coin-
 |---|---|
 | `Payphone_coin_board_v2.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | the KiCad project (PCB not routed for the new parts) |
 | `Payphone_coin_board_v1_schematic.pdf` | **v1's** schematic, for comparison; there is no v2 PDF yet |
-| `Coin board bracket/` | the 3D-printed mounting bracket (STL and 3MF); it fits v1 |
 | `jlcpcb/` | v1's fab files, not v2's: don't use |
 | `HV_Relay.kicad_sch` | an unused leftover sheet |

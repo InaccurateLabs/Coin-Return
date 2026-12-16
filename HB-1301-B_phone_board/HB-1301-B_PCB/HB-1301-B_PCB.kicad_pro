@@ -488,7 +488,11 @@
     "pinned_symbol_libs": []
   },
   "meta": {
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_pro
     "filename": "HB-1301-B.kicad_pro",
+========
+    "filename": "HB-1301-B_PCB.kicad_pro",
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_pro
     "version": 3
   },
   "net_settings": {
@@ -644,8 +648,13 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_pro
         "filename": "HB-1301-B.kicad_sch",
         "name": "HB-1301-B",
+========
+        "filename": "HB-1301-B_PCB.kicad_sch",
+        "name": "HB-1301-B_PCB",
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_pro
         "uuid": "dac5916a-9e6e-41af-bab9-416ffb673360"
       }
     ],
@@ -655,7 +664,11 @@
   "sheets": [
     [
       "dac5916a-9e6e-41af-bab9-416ffb673360",
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_pro
       "HB-1301-B"
+========
+      "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_pro
     ]
   ],
   "text_variables": {},

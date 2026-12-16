@@ -32,6 +32,9 @@ Public version of the board reference: [docs/hardware-coin-board.md](docs/hardwa
   coin tones, the coin counter). The coin board plugs into v6's J11 I²C header.
 - **Coin Return board** (`Payphone_coin_board_v1/`): makes up to 119 V to fire the coin relay in
   either direction, reads the 5 / 10 / 25 cent switches, and talks I²C. One v1 built and working.
+- **HB-1301-B phone board** (`HB-1301-B_phone_board/`, [README](HB-1301-B_phone_board/README.md)): the
+  first phone's original board, drawn in KiCad, and the 3D-printed bracket that mounts the coin
+  board where it was (STEP, STL, 3MF and the Onshape link).
 - **Instruction cards** (`instruction_cards/`): the printed cards for the phone's
   upper and lower panels, and their standard sizes (see its README).
 - **Firmware** (`firmware/components/payphone/`, `coinboard/`): see
@@ -39,7 +42,7 @@ Public version of the board reference: [docs/hardware-coin-board.md](docs/hardwa
 
 ![Coin board v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
 
-*Coin board v1 mounted in the phone on a 3D-printed bracket (`Payphone_coin_board_v2/Coin board bracket/`).*
+*Coin board v1 mounted in the phone on a 3D-printed bracket (`HB-1301-B_phone_board/Mounting_bracket/`).*
 
 ## Payphone types
 

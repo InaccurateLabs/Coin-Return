@@ -223,7 +223,7 @@ the chassis works. Analog Redial rings the line at 20-30 Hz, so any bell ringer 
 real line will work here:
 - Protel's double-gong **bell ringer assembly** for the 7000 chassis.
 - Any phone's bell ringer (for example from a Western Electric 500/2500) wired across tip and ring
-  **through a capacitor** (about 0.47-1 µF, 250 V, non-polarised). Without the capacitor the coil
+  **through a capacitor** (1 µF on Analog Redial, 0.47 µF traditional, 2.2 µF for a quiet bell; 250 V, non-polarised). Without the capacitor the coil
   would draw loop current.
 - Mount it in the lower housing. On the bench, ring line 1 from the Diagnostics page.
 

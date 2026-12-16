@@ -51,30 +51,45 @@ does the same for $29.
 | J4 | 1 x 2 header | from the 2110V's ringer connector |
 | BZ1 | TDK PS1240P02BT, 12 mm piezo, 7.6 mm pin spacing | sounds with the 2110V's ringer output |
 | J6 | JST-XH 2 | an external ringer (the 2110V ringer board, or a louder buzzer), in parallel with BZ1 |
-| C1 | 0.47 µF, 275 VAC (X2) film capacitor | for an **external bell ringer**: wire it in series between the bell coil and one side of the line, across tip and ring (the coil would draw loop current without it: [protel-7000.md §9](protel-7000.md)) |
+| C1 | 1 µF, 250 V DC polyester film capacitor, 15 mm pitch | **optional, for a mechanical bell:** in series with the bell coil, between J9's Tip and the coil, so the coil only sees the ringing and doesn't draw loop current ([protel-7000.md §9](protel-7000.md)) |
+| J9 | 4-position screw terminal, 5.00 mm | **optional, for a mechanical bell:** 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil |
 | H1-H4 | M3 holes | mounting behind the keypad |
 
-Board 84 x 56 mm, two layers, no phone-line copper (the line goes to the 2110V's own jack), so the
-main board's PhoneLine clearances don't apply. C1 is a mounting spot only: its ends are just two
-pads (BELL_LINE, BELL_COIL), not tied to any board net. **Plug in one keypad at a time:** J1 and
-J2 share the matrix wires.
+Board 84 x 56 mm, two layers. The line itself goes to the 2110V's own terminals; the only
+phone-line copper here is the optional bell circuit, J9 and C1 (nets LINE_TIP, LINE_RING,
+BELL_COIL), which carries the ringing: up to about 90 V RMS on a real line, about 60 V RMS from
+Analog Redial. Those nets are in the PhoneLine net class (0.8 mm clearance, 0.4 mm tracks).
+Without a bell, leave J9 and C1 off. **Plug in one keypad at a time:** J1 and J2 share the matrix
+wires.
+
+**Wiring a mechanical bell:** run two wires from the line (the 2110V's tip and ring terminals) to
+J9 1 (Tip) and 2 (Ring), and the bell coil's two wires to J9 3 and 4. The circuit is then Tip, C1,
+the coil, Ring: the capacitor passes the 20-30 Hz ringing and blocks the DC loop current, so the
+bell only rings and doesn't hold the line. The capacitor must be non-polarised and rated 250 V or
+more.
+
+**C1's value:** 0.47 µF is the traditional value (a Western Electric 500's network uses about
+0.45 µF), sized for a phone company line's 75-90 V ringing. Analog Redial rings at about 60 V, so
+the board uses **1 µF**: the capacitor sets most of the ringing current, and 1 µF passes about
+twice what 0.47 µF does, so the bell is noticeably louder. If the bell is still quiet, set the
+ring frequency first (Settings → Diagnostics → Ring frequency test), then try **2.2 µF**. A bigger
+capacitor doesn't harm the bell, but it loads the line's ring generator more, so don't go bigger
+than you need. All three values come in 250 V film with 15 mm lead spacing, which fits C1's
+footprint.
 
 ## BOM (DigiKey, prices 2026-12)
 
 | Ref | Qty | Part | Mfr P/N | DigiKey P/N | Unit price | In stock | Notes |
 |---|---|---|---|---|---|---|---|
-| J1 | 1 | DB-25 female receptacle, right angle, THT | Amphenol ICC (FCI) **D25S13A4GV00LF** | **609-1507-ND** | $3.67 | 3,561 | matches the board's DSUB-25 Socket Horizontal footprint; alt: TE 5747846-4 (A32126-ND, $5.32) |
-| J2 | 1 | pin header 1x08, 2.54 mm, vertical | Sullins PRPC008SAAN-RC | 35-PRPC008SAAN-RC-ND | $0.17 | 4,610 | any 2.54 mm header |
-| J3 | 1 | pin header 1x07, 2.54 mm, vertical | Sullins PRPC007SAAN-RC | 35-PRPC007SAAN-RC-ND | $0.15 | 5,129 | |
-| J4, J7 | 2 | pin header 1x02, 2.54 mm, vertical | Sullins PRPC002SAAN-RC | 35-PRPC002SAAN-RC-ND | $0.10 | 112,579 | ringer in + hookswitch |
-| J8 | 1 | pin header 1x04, 2.54 mm, vertical | Sullins PRPC004SAAN-RC | 35-PRPC004SAAN-RC-ND | $0.10 | 3,735 | handset |
-| J5 | 1 | pin header 2x13, 2.54 mm, vertical | Sullins PRPC013DAAN-RC | 35-PRPC013DAAN-RC-ND | $0.49 | 3,507 | DB-25 breakout for probing |
-| J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | 455-B2B-XH-A-ND | $0.10 | 168,695 | external ringer plug |
-| BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **445-2525-1-ND** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 (490-4698-1-ND), Mallory PT-2040PQ 22 mm/90 dB (458-1078-ND, $1.70) if a bigger footprint is wanted |
-| C1 | 1 | film capacitor 0.47 µF, 275 VAC (X2), radial THT | Würth **890324024005** | **732-5890-ND** | $0.71 | 9,557 | external-bell blocking cap; alt: Panasonic ECQ-U2A474ML (P10734-ND), KEMET R46KN347000P1M (399-6788-ND, 0 stock) |
+| J1 | 1 | DB-25 female receptacle, right angle, THT, board locks | Assmann WSW **A-DF 25 A/KG-T4S** | **[AE10937-ND](https://www.digikey.com/en/products/detail/assmann-wsw-components/A-DF-25-A-KG-T4S/1241818)** | $1.66 | 1,111 | fits the board's DSUB-25 Socket Horizontal footprint (same 2.77 x 2.84 mm pins and board-lock holes); alt: Amphenol ICC D25S13A4GV00LF ([609-1507-ND](https://www.digikey.com/en/products/result?keywords=609-1507-ND), $3.67) |
+| J2-J5, J7, J8 | | various 2.54 mm pin headers | | | | | 1x8, 1x7, 2x 1x2, 1x4 and 2x13, vertical (or cut from break-away strips) |
+| J6 | 1 | JST-XH 2-pin header, vertical | JST B2B-XH-A | [455-B2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-B2B-XH-A-ND) | $0.10 | 168,695 | external ringer plug |
+| BZ1 | 1 | piezo transducer, 12 mm, externally driven | TDK **PS1240P02BT** | **[445-2525-1-ND](https://www.digikey.com/en/products/result?keywords=445-2525-1-ND)** (CT) | $0.77 | 42,191 | 4 kHz, 12.2 mm dia, 0-30 V drive; alt: Murata PKM13EPYH4000-A0 ([490-4698-1-ND](https://www.digikey.com/en/products/result?keywords=490-4698-1-ND)), Mallory PT-2040PQ 22 mm/90 dB ([458-1078-ND](https://www.digikey.com/en/products/result?keywords=458-1078-ND), $1.70) if a bigger footprint is wanted |
+| C1 | 1 | film capacitor 1 µF ±10%, 250 V DC (160 V AC), metallized polyester, radial THT, 15 mm pitch, 18.5 x 8 mm | Cornell Dubilier **105MMR250K** | **[1572-1190-ND](https://www.digikey.com/en/products/detail/cornell-dubilier-knowles/105MMR250K/5410542)** | $0.77 | 2,605 | **optional, for a mechanical bell;** 0.47 µF (traditional) or 2.2 µF (louder) also fit, see C1's value above |
+| J9 | 1 | screw terminal, 4 positions, 5.00 mm, side wire entry, THT, 300 V, 12-30 AWG | Würth **691137710004** | **[732-10957-ND](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/691137710004/6644053)** | $0.73 | 3,642 | **optional, for a mechanical bell;** 5.00 mm pitch, not 5.08 mm: the footprint must match |
 | H1-H4 | 4 | M3 mounting hole | - | - | - | - | |
 
-Total: about **$7.40** at unit quantities (not counting the PCB).
+Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $1.50.
 
 **On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
 2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm
@@ -85,7 +100,7 @@ safe picks; for more volume, the 22 mm Mallory at 90 dB, or a real bell on C1.
 
 ![Keypad adapter v1 placement](pics/keypad-adapter-v1-placement.png)
 
-To do on the PCB: route it (two layers; 0.25 mm tracks for the keypad, 0.4 mm for the handset and
+To do on the PCB: Update PCB from Schematic (adds J9 and C1's footprint), route it (two layers; J9, C1 and their tracks carry the line, so keep 0.8 mm from everything else: the PhoneLine net class does this; 0.25 mm tracks for the keypad, 0.4 mm for the handset and
 hookswitch, which carry the loop current), and correct the keypad pin mapping once measured.
 
 ## Pinouts
@@ -105,7 +120,7 @@ COL1 = 1 4 7 \*, COL2 = 2 5 8 0, COL3 = 3 6 9 #.
 | ROW1 | 11 | 7 | keypad 1 | philtel **[verify]** |
 | ROW2 | 12 | 2 | keypad 2 | philtel **[verify]** |
 | ROW3 | 25 | 3 | keypad 3 | philtel **[verify]** |
-| ROW4 | 23 (or 24) | 5 | keypad 4 | philtel **[verify]** |
+| ROW4 | 23 | 5 | keypad 4 | confirmed 2026-12-10 |
 | COL1 | 22 | 6 | keypad 7 | philtel **[verify]** |
 | COL2 | 10 | 8 | keypad 6 | philtel **[verify]** |
 | COL3 | 13 | 4 | keypad 5 | philtel **[verify]** |
@@ -125,15 +140,14 @@ both ways round: an amplified element reads differently with the meter leads swa
 
 Sources and assumptions:
 - **Protel DB-25 keypad pins:** philtel.org's drawing, numbered by its position on the connector.
-  philtel's two drawings disagree on which bottom pin is ROW4 (23 in the pinout drawing, 24 in the
-  wiring drawing); the board uses 23.
+  ROW4 is on pin 23 (confirmed; philtel's wiring drawing shows 24, its pinout drawing 23).
 - **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
   to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
 ## What to measure
 
 1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the matrix
-   pins and settles ROW4 (23 or 24).
+   pins (ROW4 on 23 is already confirmed).
 2. **Transmitter both ways round** (red-green, then green-red): a different reading means an
    amplified element with a polarity, so T1/T2 must go the right way round on the 2110V. philtel
    found the 2110V's TX- terminal is its ground: green (T2) is likely TX-.

@@ -662,7 +662,11 @@
 			(uuid "b13c6339-ff9e-40ba-93a2-40236f9342dc")
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "J3")
 					(unit 1)
@@ -745,7 +749,11 @@
 			(uuid "bc8e5672-b1f3-45b8-a861-2721f3c98a73")
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "J2")
 					(unit 1)
@@ -821,7 +829,11 @@
 			)
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H5")
 					(unit 1)
@@ -897,7 +909,11 @@
 			)
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H3")
 					(unit 1)
@@ -973,7 +989,11 @@
 			)
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H1")
 					(unit 1)
@@ -1059,7 +1079,11 @@
 			(uuid "02c6e2d9-9c58-457d-b918-a9457590b87f")
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "J1")
 					(unit 1)
@@ -1135,7 +1159,11 @@
 			)
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H4")
 					(unit 1)
@@ -1211,7 +1239,11 @@
 			)
 		)
 		(instances
+<<<<<<<< HEAD:HB-1301-B/HB-1301-B.kicad_sch
 			(project "HB-1301-B"
+========
+			(project "HB-1301-B_PCB"
+>>>>>>>> ad99059799adb3297f5e1284acb78e8a6d230d98:HB-1301-B_phone_board/HB-1301-B_PCB/HB-1301-B_PCB.kicad_sch
 				(path "/dac5916a-9e6e-41af-bab9-416ffb673360"
 					(reference "H2")
 					(unit 1)

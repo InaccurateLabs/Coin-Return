@@ -488,7 +488,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "HB-1301-B.kicad_pro",
+    "filename": "HB-1301-B_PCB.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -644,8 +644,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "HB-1301-B.kicad_sch",
-        "name": "HB-1301-B",
+        "filename": "HB-1301-B_PCB.kicad_sch",
+        "name": "HB-1301-B_PCB",
         "uuid": "dac5916a-9e6e-41af-bab9-416ffb673360"
       }
     ],
@@ -655,7 +655,7 @@
   "sheets": [
     [
       "dac5916a-9e6e-41af-bab9-416ffb673360",
-      "HB-1301-B"
+      "HB-1301-B_PCB"
     ]
   ],
   "text_variables": {},

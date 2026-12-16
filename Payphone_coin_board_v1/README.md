@@ -37,4 +37,4 @@ returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones 
   first board showed on the bench
 - [Firmware](../docs/payphone-firmware.md): the Payphone tab and the coin board driver
 
-The 3D-printed mounting bracket is in `../Payphone_coin_board_v2/Coin board bracket/`.
+The 3D-printed mounting bracket is in `../HB-1301-B_phone_board/Mounting_bracket/` (see [its README](../HB-1301-B_phone_board/README.md)).

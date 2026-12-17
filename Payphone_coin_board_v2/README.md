@@ -11,9 +11,9 @@ v2 is v1 with fixes for what the first board showed, plus ground start for coin-
 
 - **Its own 3.3 V regulator** (U5, XC6206P332MR, with C29/C30). On v1 the logic runs from the
   main board's 3.3 V over the cable, and a bad crimp or a clone ESP32 module's small regulator
-  left it low, which upset the voltage readings and reset the I/O expander. A 3-pin header
-  (JP2, "VIO source") picks the on-board regulator or the cable's 3.3 V; it replaces v1's
-  solder jumper JP1.
+  left it low, which upset the voltage readings and reset the I/O expander. VIO now always
+  comes from U5 (fed from +5 V after F1). JP2 is DNP; the host's 3.3 V on J6/J1 pin 4 is
+  present on the connector but not connected to anything.
 - **Ground start** for coin-first coin-line phones, which wait for the line to ground a lead
   before they give dial tone: relay K2 (G6S-2 type, 5 V), driven by Q7 (MMBT3904) from the
   expander's P7, with a flyback diode (D20), a green LED (D21) that lights while it's on, and

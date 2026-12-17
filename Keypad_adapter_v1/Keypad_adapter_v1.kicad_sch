@@ -3443,6 +3443,16 @@
 		)
 		(uuid "618b5d49-59c9-452b-81d8-9b669e18b90c")
 	)
+	(text "Bell coil on 3/4"
+		(exclude_from_sim no)
+		(at 221.488 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6ff9fdf8-a464-4566-8ef8-9b74d76d0363")
+	)
 	(text "Keypad adapter v1: lets a Protel keypad (DB-25) or a Bell coinless keypad (8-pin) drive a 2110V coinless phone board,\nwith the 2110V's ringer on an on-board buzzer. Fit or plug in ONE keypad at a time: both share the matrix nets.\nMatrix: ROW1 = 1 2 3, ROW2 = 4 5 6, ROW3 = 7 8 9, ROW4 = * 0 #; COL1 = 1 4 7 *, COL2 = 2 5 8 0, COL3 = 3 6 9 #.\nKeypad pinouts are from philtel.org (2023), not yet checked on this phone: confirm with a meter before ordering.\nDB-25 handset and hookswitch pins (labels on the Protel keypad's connector): 7 T1 red, 19 T2 green (transmitter, 1.4 k);\n9 R1 yellow, 21 R2 black (receiver, 159 ohm); 8 H1, 20 H2 (hookswitch); 5 V1 (use unknown, on J5 only). J5: header pin n = DB-25 pin n.\nC1: 0.47 uF 275 VAC film, mounting spot for an external bell ringer's series capacitor (pads only, not tied to a board net).\nNo phone-line copper on this board: the line goes to the 2110V's own RJ11."
 		(exclude_from_sim no)
 		(at 20.32 12.7 0)
@@ -3461,6 +3471,36 @@
 	(no_connect
 		(at 77.47 102.87)
 		(uuid "fec3b8ab-9e3c-4412-ba74-c8bb4c7cbb10")
+	)
+	(wire
+		(pts
+			(xy 184.15 106.68) (xy 205.74 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "016a7d75-2d94-42be-9359-fbc442e9b923")
+	)
+	(wire
+		(pts
+			(xy 184.15 99.06) (xy 205.74 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96644711-8f31-4e48-92ef-976155ecc396")
+	)
+	(wire
+		(pts
+			(xy 205.74 101.6) (xy 205.74 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eee3a3ad-fc3a-44c9-adc8-5a15dae064d1")
 	)
 	(label "RING_B"
 		(at 153.67 115.57 180)
@@ -3972,7 +4012,7 @@
 		)
 		(uuid "9639f6cd-373a-493c-822d-4e5146d3f650")
 	)
-	(label "BELL_COIL2"
+	(label "BELL_COIL"
 		(at 205.74 106.68 180)
 		(effects
 			(font
@@ -3983,7 +4023,7 @@
 		(uuid "9d5b0ee3-6681-4601-baa2-cdae3d186c67")
 	)
 	(label "LINE_TIP"
-		(at 185.42 114.3 180)
+		(at 184.15 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3993,7 +4033,7 @@
 		(uuid "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c10")
 	)
 	(label "BELL_COIL"
-		(at 185.42 121.92 180)
+		(at 184.15 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4191,16 +4231,6 @@
 			(justify right bottom)
 		)
 		(uuid "ee5ce3c0-192e-4da8-b6b7-bec0c16d14e5")
-	)
-	(label "BELL_COIL"
-		(at 205.74 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ef6d1713-ffe8-4b59-81c8-fe673a90f21e")
 	)
 	(label "DB14"
 		(at 38.1 60.96 180)
@@ -4629,7 +4659,7 @@
 			)
 		)
 		(property "Value" "Line + bell"
-			(at 210.82 111.76 0)
+			(at 207.264 109.982 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5321,7 +5351,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 185.42 118.11 0)
+		(at 184.15 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5331,7 +5361,7 @@
 		(dnp no)
 		(uuid "b7f2d3c4-91a5-4e60-a8f1-3c2d5e7b9a01")
 		(property "Reference" "C1"
-			(at 185.42 111.76 0)
+			(at 179.324 102.616 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5341,7 +5371,7 @@
 			)
 		)
 		(property "Value" "0.47uF 275VAC film"
-			(at 185.42 124.46 0)
+			(at 184.15 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5351,7 +5381,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Rect_L18.0mm_W9.0mm_P15.00mm_FKS3_FKP3"
-			(at 185.42 118.11 0)
+			(at 184.15 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5362,7 +5392,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 118.11 0)
+			(at 184.15 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5373,7 +5403,7 @@
 			)
 		)
 		(property "Description" "Film capacitor for an external bell ringer (0.47 uF, 275 VAC / X2 class): wire in series between the bell coil and one side of the line, across tip and ring. Non-polarised [verify lead spacing against the part bought]"
-			(at 185.42 118.11 0)
+			(at 184.15 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -5,6 +5,302 @@
 	(uuid "65d67a88-28a0-4b0c-a749-df348fda1ee9")
 	(paper "A3")
 	(lib_symbols
+		(symbol "Comparator:LM393"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 3.81 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LM393"
+				(at 6.35 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cmp open collector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM393_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+						(xy 2.286 -0.508)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM393_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+						(xy 2.286 -0.508)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM393_3_1"
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x03_Pin"
 			(pin_names
 				(offset 1.016)
@@ -4321,230 +4617,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCM_SL_Pin_Headers:PINHD_1x3_Male"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "PINHD_1x3_Male"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -3"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Pin Header"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "PinHeader_1x03_P2.54mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "PINHD_1x3_Male_0_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 2.54) (xy 0 2.54)
-					)
-					(stroke
-						(width 0.3)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 2.54) (xy 0 2.54)
-					)
-					(stroke
-						(width 0.5)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0) (xy 0 0)
-					)
-					(stroke
-						(width 0.3)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0) (xy 0 0)
-					)
-					(stroke
-						(width 0.5)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0.3)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0.5)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "PINHD_1x3_Male_1_1"
-				(pin passive line
-					(at -3.81 2.54 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -3.81 -2.54 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "PCM_SL_Pin_Headers:PINHD_1x5_Male"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -7444,312 +7516,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Comparator:LM393"
-			(pin_names
-				(offset 0.127)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 3.81 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "LM393"
-				(at 6.35 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "cmp open collector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LM393_1_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
-						(xy 2.286 -0.508)
-					)
-					(stroke
-						(width 0.127)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin open_collector line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "LM393_2_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
-						(xy 2.286 -0.508)
-					)
-					(stroke
-						(width 0.127)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "LM393_3_1"
-				(pin power_in line
-					(at -2.54 -7.62 90)
-					(length 3.81)
-					(name "V-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 7.62 270)
-					(length 3.81)
-					(name "V+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-	)
-	(text "RING ground-start comparator U6 (LM393, SOIC-8, LCSC C7955 Basic).\nDetects when the payphone grounds RING (coin deposit = line seizure).\n\nCircuit (place near the Ring label stub at ~95,253):\n  Ring ---[R54 470k]---+---[R55 10k]--- VIO\n                       |                      Idle: ~2.2 V\n                       +--- U6A pin 3 (IN+)   Grounded: ~3.2 V\n                       +---[C31 100nF]--- GND  (noise filter)\n\n  VIO ---[R56 2.2k]---+--- U6A pin 2 (IN-)   Threshold: ~2.7 V\n                      [R57 10k]\n                       |   GND\n\n  U6A pin 1 (OUT) ---+---[R58 10k]--- VIO (pull-up)\n                     +--- RING_DET label (run to J16 2-pin header or ESP32 GPIO)\n\n  U6 pin 8 (V+) = VIO, pin 4 (V-) = GND, [C32 100nF] bypass VIO-GND.\n  U6B: tie pins 5,6 to GND, leave pin 7 open.\n\nOutput: LOW = idle (RING at battery), HIGH = RING grounded (seizure).\nAlso feed the R54/R55 divider point to ADS1115 AIN3 via J13 for\nanalog backup and ground-start duration measurement."
-		(exclude_from_sim no)
-		(at 60 275 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "a1b2c3d4-e5f6-7890-abcd-ef0123456789")
 	)
 	(text "Voltage Measurement [Optional]"
 		(exclude_from_sim no)
@@ -7771,16 +7537,6 @@
 		)
 		(uuid "0b3feb55-d011-45b1-ab1b-5b3829329cd7")
 	)
-	(text "3.3V from host"
-		(exclude_from_sim no)
-		(at 31.75 235.712 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "0e9d4f3e-337c-49fb-89fe-bca59b3c34fe")
-	)
 	(text "J14 HV boost: no shunt = U3 unpowered, HV about 19 V;\nshunt fitted = the J7-J9 voltage. R53 holds Q6 off\nwhile U3 has no power"
 		(exclude_from_sim no)
 		(at 28.194 128.524 0)
@@ -7791,17 +7547,6 @@
 			(justify left top)
 		)
 		(uuid "13b99faf-4776-4781-ab58-968c30dee708")
-	)
-	(text "3.3 V logic supply (V2). U5 makes VIO from +5V\n(after F1), so U1 and U4 no longer depend on the\nhost's 3.3 V. JP2 picks the source of VIO:\npads 1-2 (bridged) = U5, the default; \nclose pads 2-3 = the host's VIO on J6/J1 pin 4.\nNever both: with U5 in use, leave pin 4 open."
-		(exclude_from_sim no)
-		(at 15.24 216.408 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "17d5dddd-d7b9-4005-b6ea-b449d1a60fd3")
 	)
 	(text "D16-D19 B5819W: coin inputs\nup to 40 V"
 		(exclude_from_sim no)
@@ -7834,16 +7579,6 @@
 		)
 		(uuid "21c91221-6717-4cfe-ba99-7fc928338b3d")
 	)
-	(text "3.3V from REG"
-		(exclude_from_sim no)
-		(at 52.832 235.458 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "2823a7cd-ebf2-44c4-9849-702e7a03303f")
-	)
 	(text "To GND"
 		(exclude_from_sim no)
 		(at 289.56 234.95 0)
@@ -7854,7 +7589,7 @@
 		)
 		(uuid "283fa5a4-23c3-4726-8c94-e1b753aa9528")
 	)
-	(text "Debug LEDs (green, dim, need VIO >= 3 V):\nD8-D10 on while a coin switch is closed,\nD11-D13 while EN_HV / POL / FIRE are high,\nD21 while the ground-start relay K2 is on.\nVIO: U5 makes 3.3 V from +5V (JP2 pads 1-2). Cut that\nbridge and close pads 2-3 to use the host VIO (J6 pin 4)."
+	(text "Debug LEDs (green, dim, need VIO >= 3 V):\nD8-D10 on while a coin switch is closed,\nD11-D13 while EN_HV / POL / FIRE are high,\nD21 while the ground-start relay K2 is on.\nVIO: U5 makes 3.3 V from +5V (always on-board)."
 		(exclude_from_sim no)
 		(at 63.246 82.042 0)
 		(effects
@@ -8037,6 +7772,16 @@
 		)
 		(uuid "9b57bb17-1405-4573-b435-972e080bf772")
 	)
+	(text "RING ground-start comparator U6 (LM393, SOIC-8, LCSC C7955 Basic).\nDetects when the payphone grounds RING (coin deposit = line seizure).\n\nCircuit (place near the Ring label stub at ~95,253):\n  Ring ---[R54 470k]---+---[R55 10k]--- VIO\n                       |                      Idle: ~2.2 V\n                       +--- U6A pin 3 (IN+)   Grounded: ~3.2 V\n                       +---[C31 100nF]--- GND  (noise filter)\n\n  VIO ---[R56 2.2k]---+--- U6A pin 2 (IN-)   Threshold: ~2.7 V\n                      [R57 10k]\n                       |   GND\n\n  U6A pin 1 (OUT) ---+---[R58 10k]--- VIO (pull-up)\n                     +--- RING_DET label (run to J16 2-pin header or ESP32 GPIO)\n\n  U6 pin 8 (V+) = VIO, pin 4 (V-) = GND, [C32 100nF] bypass VIO-GND.\n  U6B: tie pins 5,6 to GND, leave pin 7 open.\n\nOutput: LOW = idle (RING at battery), HIGH = RING grounded (seizure).\nAlso feed the R54/R55 divider point to ADS1115 AIN3 via J13 for\nanalog backup and ground-start duration measurement."
+		(exclude_from_sim no)
+		(at 108.712 293.116 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "a1b2c3d4-e5f6-7890-abcd-ef0123456789")
+	)
 	(text "HV SET (fit jumpers)\nno J14         19 V\nJ14            52 V\nJ14 J9         60 V\nJ14 J8         78 V\nJ14 J8 J9      85 V\nJ14 J7         87 V\nJ14 J7 J9      94 V\nJ14 J7 J8     112 V\nJ14 J7 J8 J9  119 V"
 		(exclude_from_sim no)
 		(at 172.72 199.39 0)
@@ -8090,7 +7835,7 @@
 		)
 		(uuid "b50b1787-a03e-4a16-8625-d9b10adb80e9")
 	)
-	(text "Changes for V2:\nadd ground start relay\n\nslightly bigger holes for A-D board.\nfix silkscreen for HV area.\nMove coin switch terminal block pitch to 5mm or 5.08mm\nadd 3.3V regulator as an option.\nKeeping original Molex 0026604030/040 (KK 396 with friction lock ramp).\nC1: 2x 120uF/200V (Chemi-Con EPAG201ELL121MJ40S), 10mm dia, 5mm lead spacing.\n\n!! rotate 180 the large white connector for coin counting switches."
+	(text "Changes for V2:\nadd ground start relay\n\nslightly bigger holes for A-D board.\nfix silkscreen for HV area.\nMove coin switch terminal block pitch to 5mm or 5.08mm\nadd 3.3V regulator (U5, always used; JP2 removed/DNP).\nKeeping original Molex 0026604030/040 (KK 396 with friction lock ramp).\nC1: 2x 120uF/200V (Chemi-Con EPAG201ELL121MJ40S), 10mm dia, 5mm lead spacing.\n\n!! rotate 180 the large white connector for coin counting switches."
 		(exclude_from_sim no)
 		(at 213.106 103.632 0)
 		(effects
@@ -8165,7 +7910,7 @@
 		(uuid "fe899734-d4d5-4ae2-b78f-f71bb305438d")
 	)
 	(junction
-		(at 54.61 260.35)
+		(at 59.69 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "006c06c6-adab-4766-8530-b8e441820ed5")
@@ -8579,12 +8324,6 @@
 		(uuid "aaee3c8b-b5bc-4fbf-be6e-e7d48b04db67")
 	)
 	(junction
-		(at 35.56 241.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ab807731-4320-471d-b72b-f5f8b835fffd")
-	)
-	(junction
 		(at 176.53 138.43)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8615,7 +8354,7 @@
 		(uuid "ba8b66e8-398d-4c25-8a5f-fd94f814e589")
 	)
 	(junction
-		(at 24.13 260.35)
+		(at 29.21 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c321f4a7-2526-4d36-9aaf-8b7382d63c0b")
@@ -8828,16 +8567,6 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 241.3) (xy 41.91 237.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00777f9a-6ba0-459d-991a-a0e39d0088ca")
-	)
-	(wire
-		(pts
 			(xy 92.71 153.67) (xy 80.01 153.67)
 		)
 		(stroke
@@ -8848,7 +8577,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 260.35) (xy 24.13 260.35)
+			(xy 36.83 102.87) (xy 29.21 102.87)
 		)
 		(stroke
 			(width 0)
@@ -9178,17 +8907,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 241.3) (xy 35.56 245.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "271d12d2-1ad4-4b5b-9e80-136e2a2fb426")
-	)
-	(wire
-		(pts
-			(xy 54.61 260.35) (xy 54.61 262.89)
+			(xy 59.69 102.87) (xy 59.69 105.41)
 		)
 		(stroke
 			(width 0)
@@ -10168,7 +9887,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 260.35) (xy 24.13 262.89)
+			(xy 29.21 102.87) (xy 29.21 105.41)
 		)
 		(stroke
 			(width 0)
@@ -10398,7 +10117,7 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 260.35) (xy 54.61 260.35)
+			(xy 52.07 102.87) (xy 59.69 102.87)
 		)
 		(stroke
 			(width 0)
@@ -11268,16 +10987,6 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 241.3) (xy 39.37 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9bbe2fd-7cb1-4885-9396-a777885ec3d6")
-	)
-	(wire
-		(pts
 			(xy 124.46 238.76) (xy 124.46 252.73)
 		)
 		(stroke
@@ -11345,16 +11054,6 @@
 			(type default)
 		)
 		(uuid "f10a0766-c500-4d15-a43f-3ff11bf890f4")
-	)
-	(wire
-		(pts
-			(xy 44.45 241.3) (xy 46.99 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f149f828-046d-4512-b42b-491fbf2bc939")
 	)
 	(wire
 		(pts
@@ -12773,7 +12472,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:XC6206PxxxMR")
-		(at 39.37 260.35 0)
+		(at 44.45 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12783,7 +12482,7 @@
 		(dnp no)
 		(uuid "0991141e-7d05-4489-8e9a-282d0eda9c21")
 		(property "Reference" "U5"
-			(at 39.37 251.95 0)
+			(at 44.45 94.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12793,7 +12492,7 @@
 			)
 		)
 		(property "Value" "XC6206P332MR"
-			(at 39.37 254.25 0)
+			(at 44.45 96.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12803,7 +12502,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
-			(at 39.37 260.35 0)
+			(at 44.45 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12814,7 +12513,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 260.35 0)
+			(at 44.45 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12825,7 +12524,7 @@
 			)
 		)
 		(property "Description" "3.3 V 200 mA LDO. VIO load is about 15 mA"
-			(at 39.37 260.35 0)
+			(at 44.45 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12836,7 +12535,7 @@
 			)
 		)
 		(property "LCSC" "C5446"
-			(at 39.37 260.35 0)
+			(at 44.45 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13177,7 +12876,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Custom:CP_Elec_8x10_dual_THT_3.5mm"
 			(at 54.61 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -14357,7 +14056,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 54.61 260.35 0)
+		(at 59.69 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14367,7 +14066,7 @@
 		(dnp no)
 		(uuid "1be0ebaf-91e3-45b4-8912-4a79772765eb")
 		(property "Reference" "#PWR0304"
-			(at 54.61 254 0)
+			(at 59.69 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14377,8 +14076,8 @@
 				)
 			)
 		)
-		(property "Value" "VIO_REG"
-			(at 54.61 256.54 0)
+		(property "Value" "VIO"
+			(at 59.69 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14388,7 +14087,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 54.61 260.35 0)
+			(at 59.69 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14399,7 +14098,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 260.35 0)
+			(at 59.69 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14409,8 +14108,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"VIO_REG\""
-			(at 54.61 260.35 0)
+		(property "Description" "Power symbol creates a global label with name \"VIO\""
+			(at 59.69 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16384,84 +16083,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 41.91 237.49 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "351f15b8-9456-4fce-b4b3-1000024d574d")
-		(property "Reference" "#PWR0307"
-			(at 35.56 237.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIO"
-			(at 41.91 233.68 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 41.91 237.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 41.91 237.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VIO\""
-			(at 41.91 237.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f93c4c8a-4294-4c32-8be3-8f12370662d1")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0307")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "PCM_SparkFun-Resistor:R_Small")
 		(at 166.37 109.22 180)
 		(unit 1)
@@ -17304,7 +16925,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 54.61 267.97 0)
+		(at 59.69 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17314,7 +16935,7 @@
 		(dnp no)
 		(uuid "41119019-fc58-4888-80ef-139167734adc")
 		(property "Reference" "#PWR0305"
-			(at 54.61 274.32 0)
+			(at 59.69 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17325,7 +16946,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 54.61 271.78 0)
+			(at 59.69 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17336,7 +16957,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 54.61 267.97 0)
+			(at 59.69 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17347,7 +16968,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 267.97 0)
+			(at 59.69 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17358,7 +16979,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 54.61 267.97 0)
+			(at 59.69 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17626,7 +17247,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 24.13 265.43 0)
+		(at 29.21 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17636,7 +17257,7 @@
 		(dnp no)
 		(uuid "42263824-9612-4084-908e-01e23805a485")
 		(property "Reference" "C29"
-			(at 22.13 264.65 0)
+			(at 27.21 107.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17647,7 +17268,7 @@
 			)
 		)
 		(property "Value" "1uF 16V"
-			(at 22.13 266.75 0)
+			(at 27.21 109.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17658,7 +17279,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 24.13 265.43 0)
+			(at 29.21 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17669,7 +17290,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 24.13 265.43 0)
+			(at 29.21 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17680,7 +17301,7 @@
 			)
 		)
 		(property "Description" "LDO input capacitor (X7R)"
-			(at 24.13 265.43 0)
+			(at 29.21 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18485,7 +18106,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 24.13 260.35 0)
+		(at 29.21 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18495,7 +18116,7 @@
 		(dnp no)
 		(uuid "5132e66a-4de3-416e-af69-0bdc0e561dbe")
 		(property "Reference" "#PWR0302"
-			(at 24.13 254 0)
+			(at 29.21 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18506,7 +18127,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 24.13 256.54 0)
+			(at 29.21 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18516,7 +18137,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 24.13 260.35 0)
+			(at 29.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18527,7 +18148,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 24.13 260.35 0)
+			(at 29.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18538,7 +18159,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 24.13 260.35 0)
+			(at 29.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22281,7 +21902,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Custom:CP_Elec_8x10_dual_THT_3.5mm"
 			(at 326.39 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -22346,88 +21967,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "C7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_SL_Pin_Headers:PINHD_1x3_Male")
-		(at 41.91 245.11 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "79aec2c7-de3a-464a-b6a7-dea67efd0208")
-		(property "Reference" "JP2"
-			(at 48.006 246.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIO source"
-			(at 54.356 242.824 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 36.83 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/ads1015.pdf"
-			(at 50.8 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -3"
-			(at 41.91 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6edbeee-4669-4985-a89e-1891bc634712")
-		)
-		(pin "2"
-			(uuid "69aaaf33-bfbc-4757-b4cf-f44311f9f0e7")
-		)
-		(pin "3"
-			(uuid "1bac925f-fa2f-4c07-85cd-217ce8d0e9e3")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "JP2")
 					(unit 1)
 				)
 			)
@@ -22682,7 +22221,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 39.37 267.97 0)
+		(at 44.45 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22692,7 +22231,7 @@
 		(dnp no)
 		(uuid "8183897d-0fc7-4399-a79c-1148ebd1379b")
 		(property "Reference" "#PWR0301"
-			(at 39.37 274.32 0)
+			(at 44.45 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22703,7 +22242,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 39.37 271.78 0)
+			(at 44.45 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22714,7 +22253,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 267.97 0)
+			(at 44.45 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22725,7 +22264,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 267.97 0)
+			(at 44.45 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22736,7 +22275,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 39.37 267.97 0)
+			(at 44.45 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23703,83 +23242,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "J12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 31.75 241.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9015f334-7f54-4f51-ae39-cd2b5b458b29")
-		(property "Reference" "#PWR0308"
-			(at 25.4 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIO_HOST"
-			(at 27.94 241.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 31.75 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VIO_HOST\""
-			(at 31.75 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b4d86952-b607-437b-92e6-5677b9107dc0")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0308")
 					(unit 1)
 				)
 			)
@@ -26405,7 +25867,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Custom:CP_Elec_8x10_dual_THT_3.5mm"
 			(at 278.13 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -26477,7 +25939,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 54.61 265.43 0)
+		(at 59.69 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26487,7 +25949,7 @@
 		(dnp no)
 		(uuid "b36f3ab0-9cb5-4deb-a97c-55abc2a40d36")
 		(property "Reference" "C30"
-			(at 52.61 264.65 0)
+			(at 57.69 107.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26498,7 +25960,7 @@
 			)
 		)
 		(property "Value" "1uF 16V"
-			(at 52.61 266.75 0)
+			(at 57.69 109.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26509,7 +25971,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 54.61 265.43 0)
+			(at 59.69 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26520,7 +25982,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 265.43 0)
+			(at 59.69 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26531,7 +25993,7 @@
 			)
 		)
 		(property "Description" "LDO output capacitor (X7R)"
-			(at 54.61 265.43 0)
+			(at 59.69 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30931,7 +30393,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Custom:CP_Elec_8x10_dual_THT_3.5mm"
 			(at 43.18 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -31097,83 +30559,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "Rfbb1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 35.56 245.11 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ef2d8f65-d883-4e2b-9cbe-0da64cd752e0")
-		(property "Reference" "#FLG0309"
-			(at 29.21 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 31.75 245.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 35.56 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 35.56 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a8d1240e-c801-4848-bbc6-a44a59d3fe35")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#FLG0309")
 					(unit 1)
 				)
 			)
@@ -32102,7 +31487,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 24.13 267.97 0)
+		(at 29.21 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32112,7 +31497,7 @@
 		(dnp no)
 		(uuid "fc038193-29db-4a1c-836f-2e48b2dd3f4e")
 		(property "Reference" "#PWR0303"
-			(at 24.13 274.32 0)
+			(at 29.21 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32123,7 +31508,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 24.13 271.78 0)
+			(at 29.21 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32134,7 +31519,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 24.13 267.97 0)
+			(at 29.21 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32145,7 +31530,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 24.13 267.97 0)
+			(at 29.21 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32156,7 +31541,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 24.13 267.97 0)
+			(at 29.21 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32251,83 +31636,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "#PWR0204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 46.99 241.3 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fd031c16-d7f3-4828-bf3b-1451670b1cad")
-		(property "Reference" "#PWR0306"
-			(at 40.64 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIO_REG"
-			(at 50.8 241.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 46.99 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 46.99 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VIO_REG\""
-			(at 46.99 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d3b75768-0eb9-4c53-9c94-2967121a2fa8")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0306")
 					(unit 1)
 				)
 			)

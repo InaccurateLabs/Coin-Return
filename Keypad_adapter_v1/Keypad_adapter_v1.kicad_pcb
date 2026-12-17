@@ -1874,7 +1874,7 @@
 		(descr "JST XH series connector, B2B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J6"
-			(at 1.25 -3.55 0)
+			(at 6.39 3.51 0)
 			(layer "F.SilkS")
 			(uuid "4a8ece50-791c-40e4-86b6-aad37d51cb06")
 			(effects
@@ -2255,7 +2255,7 @@
 		(property "Reference" "C1"
 			(at 9.88 -5.75 90)
 			(layer "F.SilkS")
-			(uuid "b81e921a-517d-4354-9b39-89014959dd17")
+			(uuid "84ee7ad3-b32e-4b2a-b353-4e5ca40d23a6")
 			(effects
 				(font
 					(size 1 1)
@@ -2264,9 +2264,9 @@
 			)
 		)
 		(property "Value" "0.47uF 275VAC film"
-			(at 7.5 5.75 90)
-			(layer "F.Fab")
-			(uuid "d57745f9-e1e5-420d-986c-0d56a31f7172")
+			(at 6.77 3.0275 90)
+			(layer "F.SilkS")
+			(uuid "305d516f-d766-4669-bd0a-2d4f0037c437")
 			(effects
 				(font
 					(size 1 1)
@@ -2278,7 +2278,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "176e725d-d5da-415e-a144-ba58ceccc0e8")
+			(uuid "b4891862-a4d4-406b-8c6a-7cb31d2823fe")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2289,7 +2289,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1f8fb9b4-15ab-4d5d-905f-2bea62cd862e")
+			(uuid "ee516b7f-0a6a-45f5-a0af-2fb57782e26d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2947,8 +2947,8 @@
 			)
 		)
 		(property "Value" "Protel keypad (DB-25)"
-			(at -16.62 18.61 0)
-			(layer "F.Fab")
+			(at -16.15 6.04 0)
+			(layer "F.SilkS")
 			(uuid "ad8cf5a2-106d-4463-8a9d-5b494a3ce623")
 			(effects
 				(font
@@ -3509,7 +3509,7 @@
 		(descr "Terminal Block Phoenix MKDS-1,5-4-5.08, 4 pins, pitch 5.08mm, size 20.3x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-4-5.08 pitch 5.08mm size 20.3x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J9"
-			(at 7.62 -6.32 90)
+			(at 18.93 -0.03 180)
 			(layer "F.SilkS")
 			(uuid "bf21ea5e-459d-4c69-ae5b-05fda21813fd")
 			(effects
@@ -3911,7 +3911,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/BELL_COIL")
+			(net "/LINE_RING")
 			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(uuid "602c1086-3089-40ee-86fd-53ac75445ca2")
@@ -3922,7 +3922,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/BELL_COIL2")
+			(net "/BELL_COIL")
 			(pinfunction "Pin_4_4")
 			(pintype "passive")
 			(uuid "9a206596-dbf1-451f-8bab-3bf77b5081d6")
@@ -4012,7 +4012,7 @@
 		)
 	)
 	(gr_text "Hook Out"
-		(at 133.01 125.5 0)
+		(at 132.98 125.77 0)
 		(layer "F.SilkS")
 		(uuid "eef4f542-cef7-4fb7-8390-45987a2ebc20")
 		(effects
@@ -4022,10 +4022,21 @@
 			)
 		)
 	)
-	(gr_text "R1 R2 T1 T2\nHandset"
-		(at 133.24 137.7 0)
+	(gr_text "R1 R2 T1 T2\nHandset out"
+		(at 133.62 137.66 0)
 		(layer "F.SilkS")
 		(uuid "8158cd9c-bc6d-4a13-9700-251fa6de6acf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Ringer Out"
+		(at 140.8 123.31 0)
+		(layer "F.SilkS")
+		(uuid "a7414180-e88d-4ed4-8353-04fad458fe86")
 		(effects
 			(font
 				(size 1 1)
@@ -5392,44 +5403,28 @@
 		(uuid "a56c541f-5f7a-4a42-881d-dcd9e1e33638")
 	)
 	(segment
-		(start 168.81 142.2)
-		(end 167.9025 142.2)
-		(width 0.4)
-		(layer "F.Cu")
-		(net "/LINE_TIP")
-		(uuid "0c2fca2c-65a4-44db-99d3-c2b33760f734")
-	)
-	(segment
-		(start 161.7825 136.08)
+		(start 164.0025 142.2)
 		(end 157.8825 136.08)
-		(width 0.4)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "/LINE_TIP")
-		(uuid "2262f76d-3bf6-48d3-97d1-5bd9db1fdd20")
+		(uuid "0eade64d-8778-4c24-8ccc-f44814966cd9")
 	)
 	(segment
-		(start 167.9025 142.2)
-		(end 161.7825 136.08)
-		(width 0.4)
+		(start 168.81 142.2)
+		(end 164.0025 142.2)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "/LINE_TIP")
-		(uuid "48a339ab-e556-46be-83fd-594ade53107b")
+		(uuid "f7eddbbd-9920-4e3c-a187-58bf4e42160a")
 	)
 	(segment
-		(start 168.81 132.04)
-		(end 168.05 132.04)
-		(width 0.4)
+		(start 162.93 121.08)
+		(end 157.8825 121.08)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "/BELL_COIL")
-		(uuid "97b5ff92-9eda-47d2-8901-94e474e32a39")
-	)
-	(segment
-		(start 168.05 132.04)
-		(end 157.8825 121.8725)
-		(width 0.4)
-		(layer "F.Cu")
-		(net "/BELL_COIL")
-		(uuid "ba9f8dcc-c618-49ec-8e9e-717036b0cbd5")
+		(uuid "79eec8bd-db23-4589-881b-86845fefecb2")
 	)
 	(segment
 		(start 157.8825 121.8725)
@@ -5440,36 +5435,28 @@
 		(uuid "dc8d205b-08dd-4cb2-9f05-b27e9f51a0ca")
 	)
 	(segment
-		(start 170.75 137.12)
-		(end 171.91 135.96)
-		(width 0.4)
+		(start 168.81 126.96)
+		(end 162.93 121.08)
+		(width 0.5)
 		(layer "F.Cu")
-		(net "/LINE_RING")
-		(uuid "72f5da08-266f-4c03-9255-3e39cbfe4275")
+		(net "/BELL_COIL")
+		(uuid "e0e5b3d1-f377-4aec-bcfe-4a1734dc7c23")
 	)
 	(segment
 		(start 168.81 137.12)
-		(end 170.75 137.12)
-		(width 0.4)
+		(end 168.81 132.04)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "/LINE_RING")
-		(uuid "79a795dd-21d1-4679-9421-fa2f39b0b706")
+		(uuid "0afd27dc-127c-436c-9286-4511f60d838d")
 	)
 	(segment
-		(start 171.91 130.06)
-		(end 168.81 126.96)
+		(start 168.81 132.04)
+		(end 168.05 132.04)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/LINE_RING")
-		(uuid "93ebf8d2-fd76-4266-b690-0372f0b33d12")
-	)
-	(segment
-		(start 171.91 135.96)
-		(end 171.91 130.06)
-		(width 0.4)
-		(layer "F.Cu")
-		(net "/LINE_RING")
-		(uuid "9b79d847-4c48-4946-b49c-290a763997ca")
+		(uuid "97b5ff92-9eda-47d2-8901-94e474e32a39")
 	)
 	(embedded_fonts no)
 )

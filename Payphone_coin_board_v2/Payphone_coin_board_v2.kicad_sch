@@ -15558,10 +15558,19 @@
 				)
 			)
 		)
-		(property "Value" "PINHD_1x5_Male"
+		(property "Value" "Header 2.54mm 1x5P"
 			(at 16.256 56.134 90)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42431835"
+			(at 16.256 56.134 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15647,7 +15656,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HV boost"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 73.406 142.748 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15656,6 +15665,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 73.406 142.748 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -17767,10 +17785,19 @@
 				)
 			)
 		)
-		(property "Value" "TIP / GND / RING"
+		(property "Value" "Screw terminal 5.08mm 3P KF128-5.08-3P"
 			(at 284.48 228.092 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C474953"
+			(at 284.48 228.092 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18534,7 +18561,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2-coil Enable"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 261.874 180.848 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18543,6 +18570,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 261.874 180.848 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -21671,10 +21707,19 @@
 				)
 			)
 		)
-		(property "Value" "JST XH 5 right-angle"
+		(property "Value" "S5B-XH-A JST XH 5P right-angle"
 			(at 26.67 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C263757"
+			(at 26.67 49.53 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21962,7 +22007,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PINHD_1x2_Male"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 149.606 175.768 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21971,6 +22016,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 149.606 175.768 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -22913,7 +22967,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MKDS 1,5/3-5,08"
+		(property "Value" "Screw terminal 5.08mm 3P KF128-5.08-3P"
 			(at 238.506 178.562 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22922,6 +22976,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C474953"
+			(at 238.506 178.562 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
@@ -24299,7 +24362,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PINHD_1x2_Male"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 141.986 175.768 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24308,6 +24371,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 141.986 175.768 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -24649,7 +24721,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Molex 0026604040"
+		(property "Value" "Molex 26604040 KK396 4P"
 			(at 196.342 46.736 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24658,6 +24730,15 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(property "LCSC" "C240824"
+			(at 196.342 46.736 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_Molex:Molex_KK-396_A-41791-0004_1x04_P3.96mm_Vertical"
@@ -25071,10 +25152,19 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "Screw terminal 5.00mm 5P DB126V-5.0-5P"
 			(at 214.884 72.898 90)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2835160"
+			(at 214.884 72.898 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25522,10 +25612,19 @@
 				)
 			)
 		)
-		(property "Value" "P0 select"
+		(property "Value" "Header 2.54mm 1x3P"
 			(at 142.748 116.332 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49257"
+			(at 142.748 116.332 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31287,7 +31386,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PINHD_1x2_Male"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 157.226 175.768 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31296,6 +31395,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 157.226 175.768 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -31762,7 +31870,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Molex 0026604030"
+		(property "Value" "Molex 26604030 KK396 3P"
 			(at 252.476 163.322 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31771,6 +31879,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C240823"
+			(at 252.476 163.322 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "Connector_Molex:Molex_KK-396_A-41791-0003_1x03_P3.96mm_Vertical"

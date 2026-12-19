@@ -15568,15 +15568,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C42431835"
-			(at 16.256 56.134 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"
 			(at 20.32 71.12 0)
 			(hide yes)
@@ -15601,6 +15592,17 @@
 		)
 		(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -5"
 			(at 19.05 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42431835"
+			(at 16.256 56.134 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15642,7 +15644,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "2716c123-2f9d-4cbf-8899-820eb69d0f3c")
 		(property "Reference" "J14"
@@ -15665,15 +15667,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "LCSC" "C42431798"
-			(at 73.406 142.748 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -15700,6 +15693,17 @@
 		)
 		(property "Description" "Shunt fitted: U3 gets 20V and stage 2 runs (HV per J7-J9). No shunt: stage 2 unpowered, HV about 19 V (hand-solder)"
 			(at 76.2 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 73.406 142.748 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17795,15 +17799,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C474953"
-			(at 284.48 228.092 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
 			(at 284.48 234.95 0)
 			(hide yes)
@@ -17828,6 +17823,17 @@
 		)
 		(property "Description" "Ground start + line: 1 TIP (K2 COM), 2 GND (K2 NO), 3 RING (sense)"
 			(at 284.48 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C474953"
+			(at 284.48 228.092 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18547,7 +18553,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "462164e6-3b1d-4cd4-a60b-578ea1ca1c9b")
 		(property "Reference" "J10"
@@ -18570,15 +18576,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "LCSC" "C42431798"
-			(at 261.874 180.848 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -18605,6 +18602,17 @@
 		)
 		(property "Description" "Shunt on: COIL_C (J2/J11 pin 2) to HV, for a two-coil relay with a common wire (hand-solder)"
 			(at 267.97 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 261.874 180.848 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21717,15 +21725,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C263757"
-			(at 26.67 49.53 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal"
 			(at 26.67 68.58 0)
 			(hide yes)
@@ -21750,6 +21749,17 @@
 		)
 		(property "Description" "JST XH connector, 5 pins, 2.50 mm (B5B-XH-A; mates with XHP-5)"
 			(at 26.67 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C263757"
+			(at 26.67 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22018,15 +22028,6 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C42431798"
-			(at 149.606 175.768 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 151.13 175.26 0)
 			(hide yes)
@@ -22060,6 +22061,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C42431798"
+			(at 149.606 175.768 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7b9d3adc-ec8d-4459-9b09-96ad96de7133")
 		)
@@ -22084,7 +22096,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "68987876-7eaf-4c02-94e6-89b6d4eee038")
 		(property "Reference" "K2"
 			(at 268.18 244.08 0)
@@ -22953,8 +22965,8 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
+		(in_pos_files yes)
+		(dnp yes)
 		(uuid "74bb2414-e5bd-44c9-ad54-12ec9402b2f1")
 		(property "Reference" "J11"
 			(at 251.46 168.91 0)
@@ -22968,7 +22980,7 @@
 			)
 		)
 		(property "Value" "Screw terminal 5.08mm 3P KF128-5.08-3P"
-			(at 238.506 178.562 0)
+			(at 233.426 167.386 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22976,15 +22988,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "LCSC" "C474953"
-			(at 238.506 178.562 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
@@ -23011,6 +23014,17 @@
 		)
 		(property "Description" "Coin relay screw terminal, in parallel with J2 (Phoenix 1715734, hand-solder)"
 			(at 251.46 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C474953"
+			(at 238.506 178.562 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24373,15 +24387,6 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C42431798"
-			(at 141.986 175.768 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 143.51 175.26 0)
 			(hide yes)
@@ -24406,6 +24411,17 @@
 		)
 		(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -2"
 			(at 144.78 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 141.986 175.768 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24732,15 +24748,6 @@
 				(justify right)
 			)
 		)
-		(property "LCSC" "C240824"
-			(at 196.342 46.736 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_Molex:Molex_KK-396_A-41791-0004_1x04_P3.96mm_Vertical"
 			(at 77.47 3.97 0)
 			(hide yes)
@@ -24765,6 +24772,17 @@
 		)
 		(property "Description" "Molex KK 396, 4-pin, coin switch cable (hand-solder)"
 			(at 77.47 13.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C240824"
+			(at 196.342 46.736 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25162,15 +25180,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C2835160"
-			(at 214.884 72.898 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-05P_1x05_P5.00mm"
 			(at 213.36 85.09 0)
 			(hide yes)
@@ -25195,6 +25204,17 @@
 		)
 		(property "Description" "Screw terminal, 5 pins"
 			(at 212.09 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2835160"
+			(at 214.884 72.898 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25599,7 +25619,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "9ae2521c-3cb8-4c68-9d67-3f89037ddd96")
 		(property "Reference" "J16"
@@ -25616,15 +25636,6 @@
 			(at 142.748 116.332 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C49257"
-			(at 142.748 116.332 0)
-			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25655,6 +25666,17 @@
 		)
 		(property "Description" "Ground start + line: 1 TIP (K2 COM), 2 GND (K2 NO), 3 RING (sense)"
 			(at 142.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49257"
+			(at 142.748 116.332 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26864,7 +26886,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "a7314f22-3c4e-4f30-9b98-5a75500788b8")
 		(property "Reference" "K1"
@@ -31397,15 +31419,6 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C42431798"
-			(at 157.226 175.768 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 158.75 175.26 0)
 			(hide yes)
@@ -31430,6 +31443,17 @@
 		)
 		(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -2"
 			(at 160.02 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 157.226 175.768 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31881,15 +31905,6 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C240823"
-			(at 252.476 163.322 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Connector_Molex:Molex_KK-396_A-41791-0003_1x03_P3.96mm_Vertical"
 			(at 265.43 168.75 0)
 			(hide yes)
@@ -31914,6 +31929,17 @@
 		)
 		(property "Description" "Molex KK 396, 3-pin, coin relay cable (hand-solder)"
 			(at 265.43 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C240823"
+			(at 252.476 163.322 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -6,16 +6,17 @@ No v2 board has been built yet; [coin board v1](../Payphone_coin_board_v1/) is b
 - Board reference: [docs/hardware-coin-board-v2.md](../docs/hardware-coin-board-v2.md)
 - Assembly and bring-up: [docs/build-coin-board-v2.md](../docs/build-coin-board-v2.md)
 
-> ⛔ **Don't order it yet.** The schematic is finished, but the PCB still needs Update PCB from
-> Schematic, placing and routing the ground-start detector (U6, R63-R72, C31, C32, D22, J16) and
-> rerouting J1/J6 for their new pin order. The fab files in `jlcpcb/` are still v1's and need
+> ⛔ **Don't order it yet.** The schematic is finished, but the PCB still needs placing and routing
+> of the ground-start detector (U6, R63-R72, C31, C32, D22, J16), J1/J6 rerouted for their new pin
+> order, and J1 swapped to the right-angle footprint (Update PCB from Schematic). The fab files in `jlcpcb/` are still v1's and need
 > exporting again after that.
 
 ## What changes from v1
 
 - **Cable pin order (J1, J6): 1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**, the same as
-  Analog Redial v6.1 and v7's J11, so those take a straight cable. A v6 main board (1 GND ... 5 +5 V)
-  needs a reversed cable.
+  Analog Redial v6.1 (the boards being made now) and v7's J11, so those take a straight cable. J1 is
+  the right-angle S5B-XH-A, as on v6.1. The first five v6 boards (1 GND ... 5 +5 V) need a reversed
+  cable. Always check that +5 V meets +5 V before plugging in.
 - **Its own 3.3 V regulator** (U5, XC6206P332MR, with C29/C30). On v1 the logic runs from the
   main board's 3.3 V over the cable, and a bad crimp or a clone ESP32 module's small regulator
   left it low. VIO now always comes from U5, fed from +5 V after F1; the host's 3.3 V pin isn't

@@ -495,7 +495,7 @@
 				(pins "7" "8" "9" "10" "1" "2" "6" "3" "4" "5")
 			)
 		)
-		(attr smd exclude_from_pos_files)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.57 -15)
@@ -1190,7 +1190,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -2488,7 +2488,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.979646 -2.875)
@@ -9652,7 +9652,7 @@
 				(pins "1" "2" "3" "4")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 13.9 -5.22)
@@ -13288,7 +13288,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr through_hole exclude_from_pos_files dnp)
+		(attr through_hole exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.66 -5.32)
@@ -17268,7 +17268,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 12.82 -5.32)
@@ -18949,6 +18949,18 @@
 			(at 2.5 14.9 90)
 			(layer "F.Fab")
 			(uuid "6c608ee7-5b19-4eab-b1cb-59b90837da48")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C192257"
+			(at 2.5 14.9 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31c840bc-7f1c-4733-95a1-4919ca59f572")
 			(effects
 				(font
 					(size 1 1)
@@ -24203,7 +24215,7 @@
 				(pins "1" "2" "3" "4" "5")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.56 9.31)
@@ -27940,6 +27952,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C192257"
+			(at 2.5 14.9 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fdf5829-d925-489d-9014-e63d77b43a7b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Datasheet" ""
 			(at 0 0 90)
 			(unlocked yes)
@@ -27976,7 +28000,7 @@
 				(pins "1" "12" "3" "4" "5" "10" "9" "8")
 			)
 		)
-		(attr through_hole dnp)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.6 -1.5)
@@ -28394,7 +28418,7 @@
 				(pins "1" "2" "3" "4" "5")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -29637,7 +29661,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 9.94 -5.22)
@@ -31207,7 +31231,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.979646 -2.875)
@@ -33974,7 +33998,7 @@
 				(pins "1" "2" "3" "4" "5")
 			)
 		)
-		(attr through_hole exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 22.62 3.92)

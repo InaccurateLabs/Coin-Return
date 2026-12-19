@@ -1135,10 +1135,22 @@
 				)
 			)
 		)
-		(property "Value" "P0 select"
+		(property "Value" "Header 2.54mm 1x3P"
 			(at 0 7.46 90)
 			(layer "F.Fab")
 			(uuid "952d0bf2-5596-43b6-b238-3f3a89ffe86a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C49257"
+			(at 0 7.46 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3a11bff-88b7-493e-ad0e-39b3e15e8ec7")
 			(effects
 				(font
 					(size 1 1)
@@ -6207,10 +6219,22 @@
 				)
 			)
 		)
-		(property "Value" "PINHD_1x2_Male"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "a941b790-c135-4953-8c29-c6dd759aa192")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 0 4.92 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0273e083-32b6-47bd-aea9-30153bebf821")
 			(effects
 				(font
 					(size 1 1)
@@ -9513,10 +9537,22 @@
 				)
 			)
 		)
-		(property "Value" "Molex 0026604040"
+		(property "Value" "Molex 26604040 KK396 4P"
 			(at 5.94 6.1 90)
 			(layer "F.Fab")
 			(uuid "58aead09-3d9d-48f3-bba0-d0ef37503f85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C240824"
+			(at 5.94 6.1 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2505a584-6ccf-4f48-bd86-3f88ff084ff9")
 			(effects
 				(font
 					(size 1 1)
@@ -10361,10 +10397,22 @@
 				)
 			)
 		)
-		(property "Value" "2-coil Enable"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 0 4.92 90)
 			(layer "F.Fab")
 			(uuid "279cc854-4c99-438e-83b2-a14efdeb261a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 0 4.92 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fed7b48-78d2-4185-97be-71ef62649cf5")
 			(effects
 				(font
 					(size 1 1)
@@ -13185,10 +13233,22 @@
 				)
 			)
 		)
-		(property "Value" "MKDS 1,5/3-5,08"
+		(property "Value" "Screw terminal 5.08mm 3P KF128-5.08-3P"
 			(at 5.08 5.72 0)
 			(layer "F.Fab")
 			(uuid "02908209-395b-4c74-994a-259e8214af97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C474953"
+			(at 5.08 5.72 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6dc5e273-6a45-4ffc-bc30-5e7116c9c074")
 			(effects
 				(font
 					(size 1 1)
@@ -13963,10 +14023,22 @@
 				)
 			)
 		)
-		(property "Value" "HV boost"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 0 4.92 90)
 			(layer "F.Fab")
 			(uuid "b36af7ce-317b-4733-b2e1-323f4357866e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 0 4.92 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f725dc7-aea4-4939-92bc-ca6ea39c3a78")
 			(effects
 				(font
 					(size 1 1)
@@ -17141,10 +17213,22 @@
 				)
 			)
 		)
-		(property "Value" "TIP / GND / RING"
+		(property "Value" "Screw terminal 5.08mm 3P KF128-5.08-3P"
 			(at 5.08 5.72 90)
 			(layer "F.Fab")
 			(uuid "d584fe59-9eee-4388-8d17-fd98c7a89a18")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C474953"
+			(at 5.08 5.72 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9706851e-d056-4c31-b8e5-87e4d8761d70")
 			(effects
 				(font
 					(size 1 1)
@@ -22026,10 +22110,22 @@
 				)
 			)
 		)
-		(property "Value" "PINHD_1x2_Male"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "2dcc7317-117d-4e75-b4c0-14f320adb405")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 0 4.92 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df3b9c5d-8629-4bef-b6a5-53dff848d8f1")
 			(effects
 				(font
 					(size 1 1)
@@ -24063,10 +24159,22 @@
 				)
 			)
 		)
-		(property "Value" "JST XH 5 right-angle"
+		(property "Value" "S5B-XH-A JST XH 5P right-angle"
 			(at 5 10.4 270)
 			(layer "F.Fab")
 			(uuid "3433b0cb-2702-427e-82a1-9329ac996367")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C263757"
+			(at 5 10.4 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05bccb00-28c6-4bf3-9179-b127a176abed")
 			(effects
 				(font
 					(size 1 1)
@@ -28253,10 +28361,22 @@
 				)
 			)
 		)
-		(property "Value" "PINHD_1x5_Male"
+		(property "Value" "Header 2.54mm 1x5P"
 			(at 0 12.54 0)
 			(layer "F.Fab")
 			(uuid "b632cf4d-a3e3-4b15-844a-ea0403cdc727")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C42431835"
+			(at 0 12.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f909175-f8ad-496f-a0e3-7bc4bfd2ec41")
 			(effects
 				(font
 					(size 1 1)
@@ -28854,10 +28974,22 @@
 				)
 			)
 		)
-		(property "Value" "PINHD_1x2_Male"
+		(property "Value" "Header 2.54mm 1x2P"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "36017f3c-829a-415e-8513-69de69859840")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C42431798"
+			(at 0 4.92 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e616f6bb-7f56-485c-aad9-403b145b8c0f")
 			(effects
 				(font
 					(size 1 1)
@@ -29412,10 +29544,22 @@
 				)
 			)
 		)
-		(property "Value" "Molex 0026604030"
+		(property "Value" "Molex 26604030 KK396 3P"
 			(at 3.96 6.1 90)
 			(layer "F.Fab")
 			(uuid "45cb8f2c-5b5c-4213-8681-6d4e36901c31")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C240823"
+			(at 3.96 6.1 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6f26a26-a905-40b1-8511-8b5bfe4a5974")
 			(effects
 				(font
 					(size 1 1)
@@ -33797,10 +33941,22 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "Screw terminal 5.00mm 5P DB126V-5.0-5P"
 			(at 9.75 4.92 180)
 			(layer "F.Fab")
 			(uuid "c83d1e58-b812-4af5-a4a8-ceb385889766")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2835160"
+			(at 9.75 4.92 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e207569-3512-404b-99a5-857167631912")
 			(effects
 				(font
 					(size 1 1)

@@ -1,7 +1,7 @@
 # Ground-start signaling for the Coin Return board
 
-**Status: planning only.** Nothing here is built or tested. This doc
-captures the design intent so it can be picked up later.
+**Status:** the hardware is on coin board v2 (designed, not built yet). There is no firmware for
+it yet. Sections 4 and later are the firmware plan.
 
 ---
 
@@ -69,7 +69,7 @@ TIP (from AG1171) ----+---- to phone
 | | Relay | MOSFET |
 |---|---|---|
 | Part | SPST, 5 V coil, >= 60 V contacts (e.g. G6K-2F, one pole) | N-channel, >= 60 V Vds, SOT-23 (e.g. BSS138 or AO3400A) |
-| Drive | MCP23008 GPIO -> NPN driver (same circuit as K1's Q2) + flyback diode | MCP23008 GPIO -> gate resistor; add a current-limit resistor in series with drain-to-GND path |
+| Drive | TCA9534A (U1) pin -> NPN driver (same circuit as K1's Q2) + flyback diode | TCA9534A (U1) pin -> gate resistor; add a current-limit resistor in series with drain-to-GND path |
 | Current | 20-30 mA through contacts (phone's TIP ground draw) | Same, plus Rds(on) drop |
 | Galvanic isolation | Yes | No |
 | Board area | Larger | Smaller (SOT-23 + 2 resistors) |
@@ -85,80 +85,67 @@ between HV and RETURN; pole 2 switches COIL_B the opposite way). All
 **K2 (added in v2)** is the dedicated ground-start relay, driven by Q7
 from U1 P7. Its pole 1 contacts come out on **J15**.
 
-#### J15 terminal block (v2 schematic)
+#### J15 terminal block (v2)
 
-J15 is a 3-pin screw terminal for TIP, earth ground, and RING:
+J15 is a 3-pin screw terminal, wired in parallel with the line between Analog Redial and the
+phone. Standard pair-1 colors: **TIP = green**, **RING = red**.
 
-Standard telephone pair-1 colors: **TIP = green**, **RING = red**.
+| J15 pin | Net | Wire to |
+|---|---|---|
+| 1 | **Tip** (K2 COM) | the line's TIP (green) |
+| 2 | **GND** (K2 NO, board ground) | the payphone's ground wire |
+| 3 | **Ring** (to the detector, not through K2) | the line's RING (red) |
 
-| J15 pin | Schematic net | Relay contact | Wire to | Color |
-|---|---|---|---|---|
-| 1 | **Tip** | K2 COM | **TIP** (from AG1171 / phone line) | **green** |
-| 2 | **GS_NO** | K2 NO | **Earth ground** (board GND or chassis ground lug) | — |
-| 3 | **Ring** | *(not through K2)* | **RING** (from AG1171 / phone line) | **red** |
-
-- K2 NC is unused (no_connect). K2 pole 2 is unused.
-- When the firmware raises GS (P7 high → Q7 on → K2 energizes), COM closes
-  to NO and TIP is grounded — signaling the payphone that an incoming call
-  is arriving.
-- J15 pin 3 (Ring) is a convenience terminal: it puts RING on a net that
-  the LM393 comparator and ADS1115 can sense for outgoing ground-start
-  detection.
+- K2's NO contact is on board GND, so K2 grounds Tip with no extra wiring, and the phone's ground
+  wire lands on the same pin. K2's NC and its second pole are unused.
+- When the firmware raises GS (P7 high: Q7 on, K2 energized, D21 lit), Tip is grounded.
 
 ### 2b. RING ground detector (phone -> CO, outgoing calls)
 
-Detect when the payphone grounds RING to seize the line (coin deposit on a
-3-slot or coin-first phone closes contacts that ground RING).
-
-**Primary: LM393 comparator (U6, SOIC-8, LCSC C7955, JLCPCB Basic).**
-
-The RING voltage is negative in idle (-24 V to -48 V from the AG1171
-battery), so a pull-up divider biases the sense point into a positive range
-the LM393 can read:
+Detects the payphone grounding RING to seize the line. The board has both detectors, from one
+divider: an LM393 comparator (works without the ADS1115) and the ADS1115's AIN3 (reads the
+voltage).
 
 ```
-Ring (J15-3) ---[R54 470k]---+---[R55 10k]--- VIO (3.3 V)
-                              |
-                              +--- U6A pin 3 (IN+, non-inverting)
-                              |
-                              +---[C31 100nF]--- GND   (noise filter)
-                              |
-                              +--- (also to ADS1115 AIN3 via J13 for analog backup)
+ Ring (J15-3) --[R63 1M 1206]--+--[R64 1M 1206]--+-- RING_SNS --+-- U6A pin 2 (IN-)
+                           RING_MID              |              +--[R52 10k]-- AIN3 (C25 100nF)
+                                          R65 100k to VIO
+                                          R66 33k to GND
+                                          C31 100nF to GND
 
-VIO ---[R56 2.2k]---+--- U6A pin 2 (IN-, inverting)   threshold ~2.7 V
-                     |
-                 [R57 10k]
-                     |
-                    GND
+ VIO --[R67 150k]--+--[R68 33k]-- GND
+                   +-- U6A pin 3 (IN+), threshold
+                   +--[R69 1M]-- U6A pin 1 (hysteresis)
 
-U6A pin 1 (OUT, open collector) ---+---[R58 10k]--- VIO   (pull-up)
-                                   |
-                                   +--- RING_DET   (to J16 header or ESP32 GPIO)
-
-U6 pin 8 (V+) = VIO,  pin 4 (V-) = GND,  [C32 100nF] bypass VIO to GND.
-U6B: tie pins 5 and 6 to GND, leave pin 7 (output) floating.
+ U6A pin 1 (open collector) = RING_DET: R70 10k to VIO, D22 + R71 1.5k from VIO (lit when low),
+ J16 pin 3. J16: shunt 1-2 = coin 4 on U1 P0, 2-3 = RING_DET on U1 P0 (R72 100k holds P0 high).
+ U6B: inputs (5, 6) to GND, output (7) open. U6 V+ = VIO, C32 100nF.
 ```
 
-| State | RING voltage | Sense point (R54/R55) | LM393 output (RING_DET) |
-|---|---|---|---|
-| Idle (battery) | -24 to -48 V | ~1.5 to 2.5 V (below 2.7 V threshold) | **LOW** |
-| RING grounded (seizure) | ~0 V | ~3.2 V (above threshold) | **HIGH** |
+The comparator's inputs have to stay inside its common-mode range, about 0 to VIO − 1.5 V
+(1.8 V at 3.3 V), so the divider puts RING_SNS between about 0.2 V and 0.8 V:
 
-The LM393's open-collector output with the 10 k pull-up gives a clean
-digital signal. The firmware watches RING_DET: a rising edge means the
-phone has grounded RING (coin deposit → ground-start seizure → provide
-dial tone).
+| Ring (to GND) | RING_SNS / AIN3 | RING_DET, D22 |
+|---|---|---|
+| not connected | 0.82 V | low, on |
+| 0 V (grounded) | 0.81 V | low, on |
+| about −12 V | 0.67 V | trips low as Ring rises past here |
+| about −19 V | 0.58 V | releases high as Ring falls past here |
+| −24 V | 0.51 V | high, off |
+| −48 V | 0.22 V | high, off |
+| −72 V | about −0.07 V | high, off |
 
-**Backup: ADS1115 AIN3.** The same R54/R55 divider point feeds AIN3
-through J13 (with the existing R52 10 k / C25 100 nF filter). The firmware
-can read the actual RING voltage for diagnostics, measure ground-start
-duration, or use the ADC as the sole detector if the LM393 is not
-populated. If the ADS1115 module is removed to save cost, the LM393
-handles detection on its own.
-
-- **Distinguish from normal off-hook:** RING ground = RING near 0 V but
-  SHK still low (no loop current). Normal off-hook = SHK high (loop
-  current through both wires). Firmware checks both.
+- RING_DET is **active low**, like the coin inputs, so with no comparator fitted, or no shunt
+  on J16, P0 idles high.
+- The 2 MΩ (two 1206 resistors, about half the line voltage each) loads the line by about
+  25 µA at −48 V.
+- An unconnected Ring reads the same as a grounded one: with the divider's 2 MΩ, there's no
+  current to tell them apart. A board that doesn't use ground start shows D22 lit.
+- Ringing, and reversed line polarity, also move Ring past the threshold. The firmware must
+  ignore RING_DET while ringing or reversed, and check SHK: Ring grounded with no loop current
+  is a seizure, and loop current is a normal off-hook.
+- The detector needs the line's idle Ring to be below about −20 V: measure the AG1171's idle
+  Ring against GND on the bench.
 
 ### 2c. Earth ground connection
 
@@ -168,37 +155,32 @@ its own ground.
 
 In the Analog Redial setup, the phone and board share the same ground
 (through the 5 V power supply), so "grounding RING" means connecting RING
-to the board's GND. This **simplifies** the detection — no ground
-potential difference to worry about.
-
-**Requirement:** the payphone's earth-ground terminal must connect to the
-coin board's GND. Add a screw terminal or spade lug pad near J2/J3 for
-this wire. On a WE payphone, the ground lug is inside the housing.
+to the board's GND. The payphone's ground wire goes to **J15 pin 2**.
 
 ---
 
-## 3. Bill of materials impact (v2)
+## 3. Parts (v2)
 
-| Ref | Part | Purpose | LCSC | Basic/Ext | Est. cost |
-|---|---|---|---|---|---|
-| K2 | G6S-2 relay, 5 V DPDT | TIP ground switch | — | hand solder | ~$1.50 |
-| Q7 | MMBT3904, SOT-23 | relay driver | C20526 | Basic | $0.02 |
-| D20 | 1N4148W, SOD-123 | flyback diode | C81598 | Basic | $0.02 |
-| D21 | green LED, 0805 | GS indicator | C2297 | Basic | $0.03 |
-| **U6** | **LM393, SOIC-8** | **RING comparator** | **C7955** | **Basic** | **$0.08** |
-| R54 | 470 k, 0805 | RING divider top | C17470 | Basic | $0.01 |
-| R55 | 10 k, 0805 | RING divider pull-up to VIO | C17414 | Basic | $0.01 |
-| R56 | 2.2 k, 0805 | threshold top | C17520 | Basic | $0.01 |
-| R57 | 10 k, 0805 | threshold bottom | C17414 | Basic | $0.01 |
-| R58 | 10 k, 0805 | output pull-up | C17414 | Basic | $0.01 |
-| C31 | 100 nF, 0805 | sense-point filter | C28233 | Basic | $0.01 |
-| C32 | 100 nF, 0805 | U6 bypass | C28233 | Basic | $0.01 |
-| J15 | 3-pin screw terminal, 5.08 mm | TIP / GND / RING | — | hand solder | $0.15 |
-| **Total** | | | | | **~$1.90** |
+| Ref | Part | Purpose | LCSC |
+|---|---|---|---|
+| K2 | Panasonic TX2-5V (G6S-2 footprint), 5 V DPDT | Tip ground switch | hand solder |
+| Q7 | MMBT3904, SOT-23 | relay driver | C20526 |
+| D20 | 1N4148W, SOD-123 | flyback diode | C81598 |
+| D21, D22 | green LED, 0805 | K2 on, Ring grounded | C2297 |
+| R60, R61, R62 | 1k, 100k, 1.5k | K2 driver | Basic |
+| U6 | LM393DR2G, SOIC-8 | Ring comparator | C7955 (Basic) |
+| R63, R64 | 1M, 1206 | Ring divider | C17927 |
+| R65, R72 | 100k, 0805 | divider offset; P0 pull-up | C149504 |
+| R66, R68 | 33k, 0805 | divider, threshold | C17633 |
+| R67 | 150k, 0805 | threshold | C17470 |
+| R69 | 1M, 0805 | hysteresis | C17514 |
+| R70 | 10k, 0805 | RING_DET pull-up | C17414 |
+| R71 | 1.5k, 0805 | D22 | C4310 |
+| C31, C32 | 100nF, 0805 | RING_SNS filter, U6 bypass | C28233 |
+| J15 | 3-pin screw terminal, 5.08 mm | Tip / GND / Ring | hand solder |
+| J16 | 1 x 3 pin header + shunt | P0 select | hand solder |
 
-U1 P7 drives K2 (via Q7). All new parts except K2 and J15 are JLCPCB Basic —
-no additional extended-part fee. The ADS1115 AIN3 provides analog backup
-for RING sensing but is optional.
+U6 is a JLCPCB Basic part, so the detector adds no Extended-part fee.
 
 ---
 
@@ -253,7 +235,7 @@ for coin switch closures (Nickel, Dime, Quarter inputs). The sequence:
 
 1. Customer lifts handset -> phone grounds RING (ground-start seizure)
 2. Firmware detects seizure, plays "deposit coin" prompt or dial tone
-3. Customer deposits coin -> coin switch closure detected on MCP23008 GPIO
+3. Customer deposits coin -> coin switch closure detected on TCA9534A (U1) pin
 4. Firmware plays dial tone (or second dial tone, depending on mode)
 5. Customer dials -> DTMF or pulse dialing proceeds normally
 
@@ -278,9 +260,7 @@ for coin switch closures (Nickel, Dime, Quarter inputs). The sequence:
   **No — K1 has no spare pole.** Both poles are used for polarity reversal
   (see [coin-board.md, Block B](coin-board.md#block-b-polarity-relay-and-the-coin-relay-connector)).
   K2 (added in v2) is the dedicated ground-start relay instead.
-- [ ] Which ADS1115 channel is free for RING sensing? Check current
-  allocation (AIN0 = HV monitor, AIN1 = 20 V monitor, AIN2 = ISENSE,
-  AIN3 = spare?).
+- [x] ~~Which ADS1115 channel is free for RING sensing?~~ AIN3 (J13 removed on v2).
 - [ ] Does the AG1171 behave correctly when TIP is externally grounded
   (incoming call signaling)? It may see a fault condition. Test on bench.
 - [ ] Can the existing SHK detection reliably distinguish "RING grounded"

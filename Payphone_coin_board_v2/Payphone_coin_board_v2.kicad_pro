@@ -50,13 +50,13 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "border_display_style": 0,
-          "border_hatch_pitch": 1.0,
+          "border_display_style": 1,
+          "border_hatch_pitch": 0.5,
           "corner_radius": 0.0,
           "corner_smoothing": 0,
-          "fill_mode": 0,
+          "fill_mode": 1,
           "hatch_gap": 1.5,
-          "hatch_orientation": 0.0,
+          "hatch_orientation": 45.0,
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
@@ -591,6 +591,24 @@
         "via_diameter": 0.8,
         "via_drill": 0.4,
         "wire_width": 24
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.8,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "PhoneLine",
+        "pcb_color": "rgba(0, 120, 255, 0.302)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 120, 255, 0.302)",
+        "track_width": 0.4,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -654,6 +672,18 @@
       {
         "netclass": "Power",
         "pattern": "GND"
+      },
+      {
+        "netclass": "PhoneLine",
+        "pattern": "/Tip"
+      },
+      {
+        "netclass": "PhoneLine",
+        "pattern": "/Ring"
+      },
+      {
+        "netclass": "PhoneLine",
+        "pattern": "/RING_MID"
       }
     ]
   },

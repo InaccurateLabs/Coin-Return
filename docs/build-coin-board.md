@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board](build-coin-board.md) · [Board reference](hardware-coin-board.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
 
 # Build the Coin Return board (v1), step by step
 
@@ -63,10 +63,7 @@ Check stock and price on each page before ordering.
 The phone's own plugs mate with J2 and J3 (a Molex KK 396 housing and crimps). If you build a
 cable instead, match the housing to the header you chose.
 
-**v2 differences:** the v2 board replaces the single 220 µF C1 with two smaller 120 µF / 200 V
-caps in parallel (Chemi-Con EPAG201ELL121MJ40S, 10 × 20 mm, 5 mm leads), and C5/C7/C14/C20
-change from SMD to through-hole radial (Nichicon UVR1H101MPD, 8 mm dia, 3.5 mm leads,
-[DigiKey](https://www.digikey.com/en/products/detail/nichicon/UVR1H101MPD/588848)).
+**Building a v2 board?** Use the [v2 build guide](build-coin-board-v2.md) instead.
 
 The surface-mount parts JLCPCB places (U1, U2, the MOSFETs, diodes, inductors, resistors and
 small capacitors) are listed in the
@@ -146,8 +143,7 @@ openings on the side where you'll bring the wires in.
 > reversed. If you fit it as drawn, the phone's plug won't reach: it hits the wall
 > instead of sliding over it. Turn the header 180° from the outline, so the wall faces
 > the board edge, and the plug slides on from outside. The pin order stays the same
-> (pin 1 is still pin 1). J2 is correct as drawn; only J3 is affected. This is fixed
-> on the v2 board.
+> (pin 1 is still pin 1). J2 is correct as drawn; only J3 is affected.
 
 ### Step 7: U4's socket, then U4 (optional)
 

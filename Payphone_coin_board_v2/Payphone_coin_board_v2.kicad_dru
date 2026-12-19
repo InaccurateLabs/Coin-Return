@@ -32,3 +32,11 @@
 (rule "HV pads within R28"
   (constraint clearance (min 0.6mm))
   (condition "A.memberOfFootprint('R28') && B.memberOfFootprint('R28')"))
+
+# Phone-line nets (J15 Tip/Ring, up to about 100 V peak while ringing) are in the PhoneLine
+# net class at 0.8 mm, the Analog Redial project target. K2's own pin spacing is set by the
+# relay (0.54 mm between pins 3, 4 and 5), so DRC checks those pads against 0.5 mm instead.
+
+(rule "Phone-line pads within K2"
+  (constraint clearance (min 0.5mm))
+  (condition "A.memberOfFootprint('K2') && B.memberOfFootprint('K2')"))

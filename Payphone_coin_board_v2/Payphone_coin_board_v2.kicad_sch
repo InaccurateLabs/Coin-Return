@@ -7589,7 +7589,7 @@
 		)
 		(uuid "283fa5a4-23c3-4726-8c94-e1b753aa9528")
 	)
-	(text "Debug LEDs (green, dim, need VIO >= 3 V):\nD8-D10 on while a coin switch is closed,\nD11-D13 while EN_HV / POL / FIRE are high,\nD21 while the ground-start relay K2 is on.\nVIO: U5 makes 3.3 V from +5V (always on-board)."
+	(text "Debug LEDs (green, dim, need VIO >= 3 V):\nD8-D10, D15 on while a coin switch is closed,\nD11-D13 while EN_HV / POL / FIRE are high,\nD21 while the ground-start relay K2 is on,\nD22 while Ring is grounded (U6 output low).\nVIO: U5 makes 3.3 V from +5V (always on-board)."
 		(exclude_from_sim no)
 		(at 63.246 82.042 0)
 		(effects
@@ -7640,7 +7640,7 @@
 		)
 		(uuid "365fd90c-1520-4399-b482-765ca5f12937")
 	)
-	(text "Cable entry. F1 protects the main board's 5 V. R42, R43 not fitted."
+	(text "Cable entry. F1 protects the main board's 5 V. R42, R43 not fitted.\nJ1/J6 pin order = Analog Redial v6.1/v7 J11: 1 +5V, 2 3.3V (not used), 3 SDA, 4 SCL, 5 GND.\nv6 J11 is the other way round: use a reversed cable on v6."
 		(exclude_from_sim no)
 		(at 16.256 21.59 0)
 		(effects
@@ -7701,7 +7701,7 @@
 		)
 		(uuid "63b3ffe8-b244-4f0a-8f9e-0cbd2cc52847")
 	)
-	(text "Coin 4 (U1 P7)"
+	(text "Coin 4 (U1 P0, through J16)"
 		(exclude_from_sim no)
 		(at 157.48 96.52 0)
 		(effects
@@ -7772,9 +7772,9 @@
 		)
 		(uuid "9b57bb17-1405-4573-b435-972e080bf772")
 	)
-	(text "RING ground-start comparator U6 (LM393, SOIC-8, LCSC C7955 Basic).\nDetects when the payphone grounds RING (coin deposit = line seizure).\n\nCircuit (place near the Ring label stub at ~95,253):\n  Ring ---[R54 470k]---+---[R55 10k]--- VIO\n                       |                      Idle: ~2.2 V\n                       +--- U6A pin 3 (IN+)   Grounded: ~3.2 V\n                       +---[C31 100nF]--- GND  (noise filter)\n\n  VIO ---[R56 2.2k]---+--- U6A pin 2 (IN-)   Threshold: ~2.7 V\n                      [R57 10k]\n                       |   GND\n\n  U6A pin 1 (OUT) ---+---[R58 10k]--- VIO (pull-up)\n                     +--- RING_DET label (run to J16 2-pin header or ESP32 GPIO)\n\n  U6 pin 8 (V+) = VIO, pin 4 (V-) = GND, [C32 100nF] bypass VIO-GND.\n  U6B: tie pins 5,6 to GND, leave pin 7 open.\n\nOutput: LOW = idle (RING at battery), HIGH = RING grounded (seizure).\nAlso feed the R54/R55 divider point to ADS1115 AIN3 via J13 for\nanalog backup and ground-start duration measurement."
+	(text "Ring-ground detector (ground start: the phone grounds Ring).\nRING_SNS: Ring through R63+R64 (2 M), R65 to VIO, R66 to GND. 0.81 V at 0 V, 0.22 V at -48 V.\nU6A trips at about -12 V on Ring (R67/R68), releases near -19 V (R69 hysteresis).\nRING_DET low = Ring grounded (D22 on). J16: 1-2 Coin 4 on P0, 2-3 RING_DET on P0."
 		(exclude_from_sim no)
-		(at 108.712 293.116 0)
+		(at 20.32 274.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7835,7 +7835,7 @@
 		)
 		(uuid "b50b1787-a03e-4a16-8625-d9b10adb80e9")
 	)
-	(text "Changes for V2:\nadd ground start relay\n\nslightly bigger holes for A-D board.\nfix silkscreen for HV area.\nMove coin switch terminal block pitch to 5mm or 5.08mm\nadd 3.3V regulator (U5, always used; JP2 removed/DNP).\nKeeping original Molex 0026604030/040 (KK 396 with friction lock ramp).\nC1: 2x 120uF/200V (Chemi-Con EPAG201ELL121MJ40S), 10mm dia, 5mm lead spacing.\n\n!! rotate 180 the large white connector for coin counting switches."
+	(text "Changes for V2:\nadd ground start relay K2 and ring-ground detector U6 (J15, J16)\nJ1/J6 pin order reversed to match Analog Redial v6.1/v7 J11\n\nslightly bigger holes for A-D board.\nfix silkscreen for HV area.\nMove coin switch terminal block pitch to 5mm or 5.08mm\nadd 3.3V regulator (U5, always used; JP2 removed/DNP).\nKeeping original Molex 0026604030/040 (KK 396 with friction lock ramp).\nC1: 2x 120uF/200V (Chemi-Con EPAG201ELL121MJ40S), 10mm dia, 5mm lead spacing.\n\n!! rotate 180 the large white connector for coin counting switches."
 		(exclude_from_sim no)
 		(at 213.106 103.632 0)
 		(effects
@@ -7866,7 +7866,7 @@
 		)
 		(uuid "cb150553-4412-4ade-91f0-2c10264a68a2")
 	)
-	(text "Ground-start relay K2 (V2). U1 P7 (net GS) drives it through Q7, as POL drives K1.\nPole 1 COM -> J15-1 (Tip), NO -> J15-2 (GND). Pole 2 spare. NC not used.\nContacts: 125 VAC / 110 VDC, keep J15 and its traces well clear of the logic.\n\nJ15 terminal block:\n  Pin 1  Tip   (GREEN wire)  K2 COM — grounded when K2 energizes\n  Pin 2  GND   (earth ground) K2 NO — wire to chassis/earth ground lug\n  Pin 3  Ring  (RED wire)    not through K2 — sense terminal for LM393 / ADS1115\nWhen K2 energizes, COM closes to NO, grounding TIP = incoming-call signal.\nRING on pin 3 feeds the comparator (U6 LM393) for outgoing ground-start detection.\nK1 has NO spare pole: both are used for polarity reversal.\nStandard pair-1 colors: TIP = green, RING = red."
+	(text "Ground-start relay K2 (V2). U1 P7 (net GS) drives it through Q7, as POL drives K1.\nPole 1: COM = J15-1 (Tip), NO = GND, so K2 grounds Tip while it's on. Pole 2 spare. NC not used.\n\nJ15 terminal block (wired in parallel with the line from Analog Redial to the phone):\n  Pin 1  Tip   (green)  the line's Tip; grounded when K2 is on\n  Pin 2  GND            board ground: the payphone's ground wire\n  Pin 3  Ring  (red)    the line's Ring; sensed by R63-R66 / U6 / AIN3"
 		(exclude_from_sim no)
 		(at 299.72 221.488 0)
 		(effects
@@ -7887,9 +7887,9 @@
 		)
 		(uuid "f7b675dc-1279-4978-b0fd-ab6ef9fa4490")
 	)
-	(text "J13: spare analog in (AIN3)\n0 to VIO, survives +-24 V"
+	(text "AIN3 = RING_SNS (Ring sense) through R52:\n0.8 V Ring grounded, 0.5 V at -24 V, 0.2 V at -48 V"
 		(exclude_from_sim no)
-		(at 91.694 263.652 0)
+		(at 91.44 270.51 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11439,16 +11439,6 @@
 		)
 		(uuid "4e17939d-93e5-40cd-955c-b2664ae349c3")
 	)
-	(label "GS_NO"
-		(at 251.46 234.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "51875bb4-1a73-460e-bb08-6361850a4ac0")
-	)
 	(label "POL"
 		(at 93.98 60.96 0)
 		(effects
@@ -11689,7 +11679,7 @@
 		)
 		(uuid "91190d94-5493-4456-9c6d-bfe038cfbd2d")
 	)
-	(label "Ring"
+	(label "RING_SNS"
 		(at 95.25 252.73 0)
 		(effects
 			(font
@@ -11738,16 +11728,6 @@
 			(justify left bottom)
 		)
 		(uuid "a87d6609-c70f-420d-9687-55f43226dfc2")
-	)
-	(label "GS_NO"
-		(at 276.86 234.95 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a91882e1-898c-40cf-9022-9604b9ad607a")
 	)
 	(label "HV_B1"
 		(at 186.69 156.21 270)
@@ -11949,7 +11929,7 @@
 		)
 		(uuid "e4f9f581-61cf-4d46-a4e0-3e0f0ee1c03c")
 	)
-	(label "COIN4"
+	(label "COIN4_SW"
 		(at 156.21 109.22 180)
 		(effects
 			(font
@@ -12319,7 +12299,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C16414"
 			(at 105.41 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -12914,7 +12894,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C346970"
 			(at 54.61 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -12935,83 +12915,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 31.75 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0f18f200-c86b-4f58-886d-f780485fc586")
-		(property "Reference" "#PWR0102"
-			(at 31.75 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIO"
-			(at 32.766 82.804 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 31.75 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 31.75 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d66ca9f0-bef9-49e8-9e3a-3fea589eddd2")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0102")
 					(unit 1)
 				)
 			)
@@ -14483,83 +14386,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 31.75 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "24fbbab6-e1e4-4a47-aa24-be2fc9997c44")
-		(property "Reference" "#FLG02"
-			(at 31.75 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 32.512 81.026 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 31.75 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 31.75 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9720be2e-743a-45e2-867f-1d8cbd84a308")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 179.07 105.41 90)
 		(unit 1)
@@ -14869,6 +14695,7 @@
 	(symbol
 		(lib_id "PCM_SL_Pin_Headers:PINHD_1x5_Male")
 		(at 19.05 58.42 180)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17261,7 +17088,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1uF 16V"
+		(property "Value" "1uF"
 			(at 27.21 109.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17295,6 +17122,17 @@
 			)
 		)
 		(property "Description" "LDO input capacitor (X7R)"
+			(at 29.21 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 29.21 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -20154,6 +19992,7 @@
 	(symbol
 		(lib_id "PCM_SL_Connectors:JST_05")
 		(at 26.67 58.42 180)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21940,7 +21779,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C346970"
 			(at 326.39 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -25905,7 +25744,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C346970"
 			(at 278.13 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -25953,7 +25792,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1uF 16V"
+		(property "Value" "1uF"
 			(at 57.69 109.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25987,6 +25826,17 @@
 			)
 		)
 		(property "Description" "LDO output capacitor (X7R)"
+			(at 59.69 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 59.69 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -28127,7 +27977,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C163516"
 			(at 38.1 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -30909,7 +30759,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C283990"
 			(at 181.61 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -31530,6 +31380,3163 @@
 				)
 			)
 		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 234.95 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f06f11ac-2452-4b2e-a87a-1bef87cc88f5")
+		(property "Reference" "#PWR314"
+			(at 251.46 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a5099349-7cfb-4970-b7f9-e1a6d7679784")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR314")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Ring"
+		(at 154.94 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "48f4e0f5-b801-4c4c-87b2-e8f16ea36e47")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 157.48 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "21e0d761-5598-45f6-80cd-d5780f0de4c4")
+		(property "Reference" "R63"
+			(at 157.48 246.634 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M 1206"
+			(at 157.48 251.714 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 157.48 244.348 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 158.75 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 157.48 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 157.48 242.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17927"
+			(at 157.48 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f4203876-d1c4-4607-8437-50b56650bc06")
+		)
+		(pin "1"
+			(uuid "43f30db7-c6f9-4cbd-9d8b-074360720fb0")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R63")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 160.02 248.92) (xy 162.56 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f25c9c95-66e3-437a-b4a0-2a930b7bb7a9")
+	)
+	(label "RING_MID"
+		(at 161.29 248.92 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6d9b6370-f2d9-4c30-b2e1-0c3abdf8ebc7")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 165.1 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "385c5849-22b9-4e36-b33e-d7627db0fde8")
+		(property "Reference" "R64"
+			(at 165.1 246.634 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M 1206"
+			(at 165.1 251.714 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 165.1 244.348 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 166.37 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 165.1 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 165.1 242.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17927"
+			(at 165.1 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3de73c1d-125c-4f73-9c47-d902f0133ae3")
+		)
+		(pin "1"
+			(uuid "ec09ab00-d69a-4bf1-ac44-01f99ee0506b")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R64")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 167.64 248.92) (xy 170.18 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d79fe47c-e65d-4bba-afa1-8367e9f57e98")
+	)
+	(wire
+		(pts
+			(xy 167.64 248.92) (xy 167.64 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4c7b9e5-5f0c-464f-bc27-0fb1b5b523ec")
+	)
+	(label "RING_SNS"
+		(at 167.64 261.62 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2f245375-6b59-44ce-8d03-a18a15ed164b")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 170.18 243.84 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7bfd22ab-5e1a-4a6e-97e9-20e6a1cbe4aa")
+		(property "Reference" "R65"
+			(at 171.704 243.205 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 171.704 245.745 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 170.18 239.268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 171.45 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 170.18 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 170.18 236.982 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C149504"
+			(at 170.18 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ab06153e-f94f-40af-b848-95f630180a11")
+		)
+		(pin "1"
+			(uuid "666d4258-7965-41ad-9a3f-d01f7140a566")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R65")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 170.18 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f9c32795-124a-4be7-9ea2-6ca9760718e8")
+		(property "Reference" "#PWR315"
+			(at 170.18 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 171.196 237.744 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 170.18 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7003e478-50fa-4c3c-b925-2d485a97ac23")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR315")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 170.18 246.38) (xy 170.18 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6402c001-d5f1-4141-9536-cbbc710aaa21")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 170.18 254 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eabea977-46a3-4926-86ce-ecb634198397")
+		(property "Reference" "R66"
+			(at 171.704 253.365 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "33k"
+			(at 171.704 255.905 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 170.18 249.428 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 171.45 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 170.18 242.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 170.18 247.142 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17633"
+			(at 170.18 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a6954b52-e204-4098-8d42-db7e8e0d05a5")
+		)
+		(pin "1"
+			(uuid "d94bd68d-b74d-48e5-a89d-578988bdad30")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R66")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 170.18 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f9b8804c-aa55-43c2-91ec-6f618f4c2a6e")
+		(property "Reference" "#PWR316"
+			(at 170.18 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 170.18 261.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 170.18 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d82b48c7-7f1a-471d-b99a-a20915c2ba52")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR316")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 170.18 248.92) (xy 170.18 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f0478eb-dece-4c3a-b4d9-ed43e38675e0")
+	)
+	(junction
+		(at 170.18 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "486d813e-7c1c-4837-8e48-8a9fa18f749a")
+	)
+	(wire
+		(pts
+			(xy 170.18 248.92) (xy 177.8 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27290ce1-52e4-446c-994d-8f4347278c06")
+	)
+
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 177.8 254 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9b3865c-c1bd-4bf0-a9be-5b08df755c06")
+		(property "Reference" "C31"
+			(at 179.832 253.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 179.832 255.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 177.8 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LDO input capacitor (X7R)"
+			(at 177.8 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
+			(at 177.8 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dede41b2-c4f9-4a5d-ad43-15a6e8552044")
+		)
+		(pin "2"
+			(uuid "59c45166-856f-4975-9c7c-d463dd5e6e35")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 177.8 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2a0a335e-f438-43b4-8090-2aa608f0e782")
+		(property "Reference" "#PWR317"
+			(at 177.8 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 261.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 177.8 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f25f3953-2ae2-4f1d-9716-e61756126f50")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR317")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 177.8 248.92) (xy 177.8 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11e776ba-dd79-49af-8430-29d6e0f701f2")
+	)
+	(junction
+		(at 177.8 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "788aa8e4-f046-4066-9dc8-83a912a1c570")
+	)
+	(wire
+		(pts
+			(xy 177.8 248.92) (xy 185.42 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56ed61ef-901f-4871-9e9e-6c6c27ba9438")
+	)
+
+	(symbol
+		(lib_id "Comparator:LM393")
+		(at 193.04 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d71f7af-aa59-4168-8a8b-306adf42866a")
+		(property "Reference" "U6"
+			(at 195.58 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM393"
+			(at 196.85 252.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 193.04 241.808 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm393.pdf"
+			(at 194.31 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual comparator, open collector"
+			(at 193.04 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7955"
+			(at 193.04 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "05684bf5-f5f5-49b2-9e99-94bbb512c8ed")
+		)
+		(pin "2"
+			(uuid "9524a0a7-5340-445e-8d5f-6aeb2dc1223b")
+		)
+		(pin "3"
+			(uuid "c12870a7-8246-4469-b41a-c7f977f9e155")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 185.42 243.84) (xy 182.88 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2d508f2-7e33-4b9e-a7fc-6c2be47bc248")
+	)
+	(wire
+		(pts
+			(xy 182.88 243.84) (xy 182.88 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "724b8d21-6dcc-4475-9c78-2ffca551cb6b")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 177.8 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fec27b32-7598-4141-be2a-d8ee4b93e04f")
+		(property "Reference" "R68"
+			(at 177.8 239.014 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "33k"
+			(at 177.8 244.094 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 177.8 236.728 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 179.07 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 177.8 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 177.8 234.442 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17633"
+			(at 177.8 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "07b9ea69-e6d5-4f72-ac8c-8da67f74182b")
+		)
+		(pin "1"
+			(uuid "c9aa8938-83ba-43c0-bedd-b8b82c620c7f")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R68")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 175.26 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cd58d3c2-1ac3-48f9-8515-1a5dc8017672")
+		(property "Reference" "#PWR318"
+			(at 175.26 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 175.26 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7dda57ec-0991-44a2-b82e-a6638238162b")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR318")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 180.34 241.3) (xy 182.88 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5511d636-2326-466b-bf8a-b026e5032b45")
+	)
+	(junction
+		(at 182.88 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d87cb885-dd3c-472a-9d35-8fbe3bac7fe1")
+	)
+	(wire
+		(pts
+			(xy 182.88 241.3) (xy 182.88 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "973ad2bf-8353-464a-8819-96bb692e86d5")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 177.8 233.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "34f789a6-1633-4e39-b050-5676042591fc")
+		(property "Reference" "R67"
+			(at 177.8 231.394 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "150k"
+			(at 177.8 236.474 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 177.8 229.108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 179.07 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 177.8 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 177.8 226.822 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17470"
+			(at 177.8 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "e5d0589d-27b8-4fe6-99b0-36abb100a256")
+		)
+		(pin "1"
+			(uuid "273440f2-3fd9-4f6c-b326-23cd0a95444d")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R67")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 175.26 233.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e749fe52-92dd-419a-9da8-cafb3564d1ed")
+		(property "Reference" "#PWR319"
+			(at 175.26 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 176.276 230.124 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 175.26 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1374e649-73a0-4393-9f4c-1de3ab304631")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR319")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 180.34 233.68) (xy 182.88 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69d029b1-c312-4b9d-90c0-8ef76b9e5ad2")
+	)
+	(junction
+		(at 182.88 233.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "42557aa6-85e1-4a51-ad13-2018e2a87687")
+	)
+	(wire
+		(pts
+			(xy 182.88 233.68) (xy 182.88 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45e11790-cffd-48da-b077-2f7306c5cbe5")
+	)
+	(wire
+		(pts
+			(xy 182.88 226.06) (xy 190.5 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53f4e268-e5d4-489e-b191-3dbc1fef20f9")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 193.04 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a8b9a510-f1cd-4114-a3d6-890c066c283d")
+		(property "Reference" "R69"
+			(at 193.04 223.774 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M"
+			(at 193.04 228.854 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 193.04 221.488 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 194.31 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 193.04 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 193.04 219.202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17514"
+			(at 193.04 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "bb4c23c0-a209-42a3-902c-5b3325d88098")
+		)
+		(pin "1"
+			(uuid "f4758d1c-adc2-49ae-be62-fb34fa7aba5a")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R69")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 195.58 226.06) (xy 203.2 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "247f885b-1222-4b0b-8c45-e14416565820")
+	)
+	(wire
+		(pts
+			(xy 203.2 226.06) (xy 203.2 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fe534ef-761a-492e-870c-768bb3f54660")
+	)
+	(wire
+		(pts
+			(xy 200.66 246.38) (xy 203.2 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fe76a44-e5fe-4acc-aeaa-df078a7b757b")
+	)
+	(junction
+		(at 203.2 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f3846b46-a15e-4bb3-87e8-350deba817ec")
+	)
+	(wire
+		(pts
+			(xy 203.2 246.38) (xy 208.28 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f2e03a6-bc0d-4d7a-b9b3-a62f2532a612")
+	)
+	(label "RING_DET"
+		(at 205.74 246.38 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "49333d22-f9cd-45b1-9bbb-78f1ba3b18ad")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 208.28 243.84 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "022aeb38-e73e-4573-b317-b39841c00b9b")
+		(property "Reference" "R70"
+			(at 209.804 243.205 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 209.804 245.745 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 208.28 239.268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 209.55 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 208.28 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 208.28 236.982 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 208.28 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3afcbed4-5991-4b50-a530-606ab5638d05")
+		)
+		(pin "1"
+			(uuid "9d9c5d9a-649b-40e0-b8e6-207ab77daf81")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R70")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 208.28 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "17c0babd-df9f-444c-ab83-7674656b4af9")
+		(property "Reference" "#PWR320"
+			(at 208.28 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 209.296 237.744 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 208.28 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 208.28 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7062cfd0-93ca-403a-bb0b-d2fda5fe123f")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR320")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 208.28 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dba83a3b-5ed5-4051-bc5e-02868d4ff0e3")
+	)
+	(wire
+		(pts
+			(xy 208.28 246.38) (xy 212.09 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2baedd23-e0ae-4627-a151-214139c6a7e6")
+	)
+
+	(symbol
+		(lib_id "Device:LED")
+		(at 215.9 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5cc470a6-7fba-40e2-865c-0622aa7dd8a4")
+		(property "Reference" "D22"
+			(at 215.9 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "green"
+			(at 215.9 250.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 215.9 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "K2 on"
+			(at 215.9 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 215.9 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "09710d97-ec55-4366-889c-ed54a68cdff3")
+		)
+		(pin "2"
+			(uuid "b8cd02ff-08b3-442b-870a-158fd4e1df23")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "D22")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 222.25 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6f339cf1-c66f-435c-97d4-81e8ffc9e1ae")
+		(property "Reference" "R71"
+			(at 222.25 244.094 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.5k"
+			(at 222.25 249.174 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 222.25 241.808 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 223.52 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 222.25 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 222.25 239.522 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4310"
+			(at 222.25 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "79397c30-6c8b-4a1c-889d-4a2bde79ca0a")
+		)
+		(pin "1"
+			(uuid "29f7a87b-f6fd-4136-85d5-7ae86201f659")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R71")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 224.79 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a6ee1708-8d20-475a-9c96-e92f835a8a4b")
+		(property "Reference" "#PWR321"
+			(at 224.79 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 225.806 242.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 224.79 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 224.79 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 224.79 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "66354abd-a899-434f-855d-2a19865e13b0")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR321")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Comparator:LM393")
+		(at 193.04 261.62 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5015a9e8-6eed-4a35-9619-49179934fa50")
+		(property "Reference" "U6"
+			(at 195.58 255.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM393"
+			(at 196.85 267.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 193.04 257.048 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm393.pdf"
+			(at 194.31 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual comparator, open collector"
+			(at 193.04 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7955"
+			(at 193.04 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "c586f83a-9a5b-4f33-8c6a-8880695d1022")
+		)
+		(pin "6"
+			(uuid "f01f6b00-fc18-4674-9101-485200c2bd4a")
+		)
+		(pin "7"
+			(uuid "3fb80684-b531-4154-a6bf-af8737e9d903")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "U6")
+					(unit 2)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 259.08 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2500edba-313d-4462-bc31-b6d66669dc37")
+		(property "Reference" "#PWR322"
+			(at 185.42 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 264.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 185.42 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "80767351-9ea4-4863-8941-d8eae7171cc6")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR322")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 264.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ca1eccd-94e7-45b4-b147-b06177d1915c")
+		(property "Reference" "#PWR323"
+			(at 185.42 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 185.42 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "36a40893-66a7-466c-b8c4-c85ab71a7282")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR323")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 200.66 261.62)
+		(uuid "44997456-7836-45e7-96a1-cb3f6e7ea094")
+	)
+
+	(symbol
+		(lib_id "Comparator:LM393")
+		(at 157.48 266.7 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f4f753f3-5772-4dd5-8aea-fed5a4123c45")
+		(property "Reference" "U6"
+			(at 160.02 265.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM393"
+			(at 160.02 267.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 157.48 262.128 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm393.pdf"
+			(at 158.75 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual comparator, open collector"
+			(at 157.48 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7955"
+			(at 157.48 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "2d319d6c-7e32-462c-8d4d-f55bda9228af")
+		)
+		(pin "8"
+			(uuid "c9eff620-475b-458b-8b9b-cd4890ba8b12")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "U6")
+					(unit 3)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 154.94 259.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "37457813-f4b0-4357-a6d1-6d3afec9cad0")
+		(property "Reference" "#PWR324"
+			(at 154.94 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 155.956 255.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 154.94 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "258ca376-7577-4110-807f-027bdafbf4b4")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR324")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 154.94 274.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "411d3c9c-5e87-4141-8de9-0fcafb0418b9")
+		(property "Reference" "#PWR325"
+			(at 154.94 280.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 154.94 279.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 154.94 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ab3ca909-77ee-44ea-bfe9-2d654c740533")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR325")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 142.24 266.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "76195568-c157-48fc-ad7e-25b333515a4b")
+		(property "Reference" "C32"
+			(at 144.272 265.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 144.272 268.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 142.24 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LDO input capacitor (X7R)"
+			(at 142.24 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
+			(at 142.24 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eac7cfed-87fb-4aaf-92ac-357f825d69a6")
+		)
+		(pin "2"
+			(uuid "baa12b41-8677-47b0-be03-fbab3d977267")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 142.24 264.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0a4d7e83-b005-44de-b8b1-269ac38a80b6")
+		(property "Reference" "#PWR326"
+			(at 142.24 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 143.256 260.604 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 142.24 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee892e0d-3be1-4992-a029-296affb39313")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR326")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 269.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2c529358-aef2-46dc-824c-e4eccd515f6e")
+		(property "Reference" "#PWR327"
+			(at 142.24 275.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 274.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 142.24 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aed23eb1-7daa-4ba5-888e-3bc6b1f825e0")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR327")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Connector:Conn_01x03_Pin")
+		(at 138.43 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ae2521c-3cb8-4c68-9d67-3f89037ddd96")
+		(property "Reference" "J16"
+			(at 138.43 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "P0 select"
+			(at 138.43 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 138.43 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ground start + line: 1 TIP (K2 COM), 2 GND (K2 NO), 3 RING (sense)"
+			(at 138.43 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc6d5ac0-ba7c-4cb6-ae1a-e5183256c76f")
+		)
+		(pin "2"
+			(uuid "3613f10b-b6e7-4ac2-901b-ab5cb7f7c23c")
+		)
+		(pin "3"
+			(uuid "3e8ebab0-a574-4862-8fee-cb7522414e4b")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "J16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "COIN4_SW"
+		(at 143.51 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9086df19-007a-4bb8-869f-9d2f7557c315")
+	)
+	(label "COIN4"
+		(at 143.51 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c476c75-ffcd-4f4e-b7f8-ac78b0f0f223")
+	)
+	(label "RING_DET"
+		(at 143.51 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7114c106-5924-452f-8c79-c20b2aabe9e5")
+	)
+
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:R_Small")
+		(at 130.81 121.92 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8ebc13ac-4823-47d9-9d1a-afbaa9be77ce")
+		(property "Reference" "R72"
+			(at 132.334 121.285 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 132.334 123.825 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 130.81 117.348 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 132.08 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 130.81 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-07856"
+			(at 130.81 115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C149504"
+			(at 130.81 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "e83514cf-14b6-427e-a166-260263c4a67f")
+		)
+		(pin "1"
+			(uuid "fb39894c-5235-48b9-8c5c-e0d528504737")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "R72")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:VCC")
+		(at 130.81 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b2e97237-0029-4db3-9d25-9bdf46b457e0")
+		(property "Reference" "#PWR328"
+			(at 130.81 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIO"
+			(at 131.826 115.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 130.81 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 130.81 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00b11d07-5257-4f20-b5a4-f9657f4093ce")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR328")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "COIN4"
+		(at 130.81 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "169ff6df-792c-44af-a33b-417d25bf7e3b")
 	)
 	(sheet_instances
 		(path "/"

@@ -5,9 +5,10 @@
 **Working on one payphone.** One coin board v1 is built, on a v6 main board, and runs the
 project's first phone, a GTE / Quadrum 120B style set: coins are counted from its coin
 switches, a message plays for each, and the coins are collected or returned by its coin relay
-(2026-11-14 and 15). No other phone has been tried. Coin board v2 (an on-board 3.3 V regulator
-and a ground-start relay on P7) is being drawn in `Payphone_coin_board_v2/`: it isn't finished,
-so don't build it (see [its README](Payphone_coin_board_v2/README.md)).
+(2026-11-14 and 15). No other phone has been tried. Coin board v2 (an on-board 3.3 V regulator,
+ground start, the cable pin order of Analog Redial v6.1/v7, every surface-mount part placed by
+JLCPCB) is designed but not built yet: see its [board reference](docs/hardware-coin-board-v2.md),
+[build guide](docs/build-coin-board-v2.md) and [README](Payphone_coin_board_v2/README.md).
 
 > ⚠️ **The coin board makes up to 119 V DC and stores it in a capacitor: it can injure or
 > kill.** Read [Safety first](docs/hardware-coin-board.md#safety-first-high-voltage) before
@@ -24,14 +25,16 @@ collects or returns the coins by firing the phone's coin relay.
 | [docs/payphone-firmware.md](docs/payphone-firmware.md) | the firmware: the Payphone tab (coin tones, coin required, messages, log) and the coin board's driver |
 | [docs/protel-7000.md](docs/protel-7000.md) | the second phone, a Protel 7000: its chassis, coin relay, diagnostic codes, and running it with or without its own board |
 
-Public version of the board reference: [docs/hardware-coin-board.md](docs/hardware-coin-board.md).
+Public board references: [v1](docs/hardware-coin-board.md) ([build](docs/build-coin-board.md)),
+[v2](docs/hardware-coin-board-v2.md) ([build](docs/build-coin-board-v2.md)).
 
 ## The pieces
 
 - **Main board:** any Analog Redial board for the Payphone tab (coin required, messages,
-  coin tones, the coin counter). The coin board plugs into v6's J11 I²C header.
-- **Coin Return board** (`Payphone_coin_board_v1/`): makes up to 119 V to fire the coin relay in
-  either direction, reads the 5 / 10 / 25 cent switches, and talks I²C. One v1 built and working.
+  coin tones, the coin counter). The coin board plugs into the J11 I²C header (v6 and later).
+- **Coin Return board** (`Payphone_coin_board_v1/`, `Payphone_coin_board_v2/`): makes up to 119 V
+  to fire the coin relay in either direction, reads the 5 / 10 / 25 cent switches, and talks I²C.
+  One v1 built and working. v2 adds ground start; its cable is straight to v6.1/v7, reversed to v6.
 - **HB-1301-B phone board** (`HB-1301-B_phone_board/`, [README](HB-1301-B_phone_board/README.md)): the
   first phone's original board, drawn in KiCad, and the 3D-printed bracket that mounts the coin
   board where it was (STEP, STL, 3MF and the Onshape link).

@@ -1,6 +1,9 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board](build-coin-board.md) · [Board reference](hardware-coin-board.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
 
-# Board reference: Coin Return
+# Board reference: Coin Return v1
+
+> **Coin Return v2** is designed but not built yet: its own 3.3 V regulator, ground start, and the
+> cable pin order of Analog Redial v6.1 and v7. See the [v2 board reference](hardware-coin-board-v2.md).
 
 > **Built and working with one payphone.** The design and fab files are published
 > ([KiCad project](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v1)).

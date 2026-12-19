@@ -1,33 +1,45 @@
-# Coin board v2 (in progress: do not use)
-
-> ⛔ **Not finished. Don't order or build this board.** The schematic has the new parts, but the
-> PCB isn't routed for them and nothing here has been built or tested. The files in `jlcpcb/`
-> are left over from v1 (their BOM and placement files still say v1): **don't send them to a
-> fab.** Build [coin board v1](../Payphone_coin_board_v1/) instead.
+# Coin board v2
 
 v2 is v1 with fixes for what the first board showed, plus ground start for coin-line phones.
+No v2 board has been built yet; [coin board v1](../Payphone_coin_board_v1/) is built and working.
+
+- Board reference: [docs/hardware-coin-board-v2.md](../docs/hardware-coin-board-v2.md)
+- Assembly and bring-up: [docs/build-coin-board-v2.md](../docs/build-coin-board-v2.md)
+
+> ⛔ **Don't order it yet.** The schematic is finished, but the PCB still needs Update PCB from
+> Schematic, placing and routing the ground-start detector (U6, R63-R72, C31, C32, D22, J16) and
+> rerouting J1/J6 for their new pin order. The fab files in `jlcpcb/` are still v1's and need
+> exporting again after that.
 
 ## What changes from v1
 
+- **Cable pin order (J1, J6): 1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**, the same as
+  Analog Redial v6.1 and v7's J11, so those take a straight cable. A v6 main board (1 GND ... 5 +5 V)
+  needs a reversed cable.
 - **Its own 3.3 V regulator** (U5, XC6206P332MR, with C29/C30). On v1 the logic runs from the
   main board's 3.3 V over the cable, and a bad crimp or a clone ESP32 module's small regulator
-  left it low, which upset the voltage readings and reset the I/O expander. VIO now always
-  comes from U5 (fed from +5 V after F1). JP2 is DNP; the host's 3.3 V on J6/J1 pin 4 is
-  present on the connector but not connected to anything.
-- **Ground start** for coin-first coin-line phones, which wait for the line to ground a lead
-  before they give dial tone: relay K2 (G6S-2 type, 5 V), driven by Q7 (MMBT3904) from the
-  expander's P7, with a flyback diode (D20), a green LED (D21) that lights while it's on, and
-  a 3-pin connector J15. Background and wiring: [ground-start.md](../docs/ground-start.md).
-  **No firmware for it yet.**
+  left it low. VIO now always comes from U5, fed from +5 V after F1; the host's 3.3 V pin isn't
+  connected.
+- **Ground start:** relay K2 (driven by Q7 from U1's P7, flyback diode D20, LED D21) grounds Tip.
+  A Ring detector (R63-R66 divider, U6 LM393 with hysteresis R67-R69, LED D22) pulls RING_DET
+  low while Ring is grounded, and the same divider feeds U4's AIN3. J15 is the terminal block:
+  1 Tip, 2 GND, 3 Ring. Background: [ground-start.md](../docs/ground-start.md). **No firmware for
+  ground start yet.**
+- **J16 picks U1's P0:** shunt on 1-2 = coin 4, 2-3 = RING_DET. R72 holds P0 high with no shunt.
 - **The storage capacitor** is two 120 µF / 200 V parts (C1 and C9) instead of one 220 µF.
-- The connector part numbers are written out in full (Molex 0026604030 / 0026604040), J10 is
-  labelled "2-coil Enable", and J12 has no value.
+- **JLCPCB places every surface-mount part** (U3, D3, F1, C5/C7/C14 and C29/C30 now have LCSC
+  numbers). Only through-hole parts are fitted by hand.
+- J13 (spare analog input), JP1 and C20 are removed. J12 is a 5.00 mm screw terminal.
+- **Phone-line net class:** J15's Tip and Ring (and the divider's midpoint, RING_MID) keep 0.8 mm
+  from other copper.
+- Still open: J3's footprint is the same as v1's, so the v1 errata (fit the header turned 180°
+  from its outline) still applies.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `Payphone_coin_board_v2.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | the KiCad project (PCB not routed for the new parts) |
+| `Payphone_coin_board_v2.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | the KiCad project |
+| `jlcpcb/` | fab files (still v1's until they are exported again) |
 | `Payphone_coin_board_v1_schematic.pdf` | **v1's** schematic, for comparison; there is no v2 PDF yet |
-| `jlcpcb/` | v1's fab files, not v2's: don't use |
 | `HV_Relay.kicad_sch` | an unused leftover sheet |

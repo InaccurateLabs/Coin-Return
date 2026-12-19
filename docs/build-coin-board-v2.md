@@ -25,7 +25,7 @@ outlines: the diodes, LEDs, the electrolytic capacitors, and the pin-1 dots on U
 
 | Choice | Options |
 |---|---|
-| **Main board cable** | J1 (JST XH 5-pin) or J6 (5-pin 2.54 mm header): the same five signals. On a **v6** main board the cable must be reversed; see [the cable](hardware-coin-board-v2.md#8-the-cable-to-the-main-board) |
+| **Main board cable** | J1 (right-angle JST XH 5-pin) or J6 (5-pin 2.54 mm header): the same five signals. Straight cable to a v6.1 or v7; reversed to one of the first five v6 boards. See [the cable](hardware-coin-board-v2.md#8-the-cable-to-the-main-board) |
 | **Relay connector** | J2 (Molex KK 396, for the phone's own cable) or J11 (screw terminal, 5.08 mm), not both |
 | **Coin switch connector** | J3 (Molex KK 396, for the phone's own cable) or J12 (screw terminal, 5.00 mm; adds the fourth coin input), not both |
 | **Relay type** | a high-voltage relay such as the HD550002C needs the J14 shunt and one of the J7-J9 settings; 12-24 V coils leave J14 empty. A two-coil relay also needs J10 and J11 |
@@ -44,7 +44,7 @@ one board. Check stock and price before ordering.
 | 1 | **K2** DPDT relay, 5 V coil (ground start only) | Panasonic TX2-5V | The same part as K1 |
 | 1 | **J2** Molex 0026604030, KK 396, 3-pin | [0026604030](https://www.digikey.com/en/products/detail/molex/0026604030/96502) | Coin relay cable. Or J11 |
 | 1 | **J3** Molex 0026604040, KK 396, 4-pin | [0026604040](https://www.digikey.com/en/products/detail/molex/0026604040/197447) | Coin switch cable. Or J12. Read the [J3 note](#step-3-connectors) before fitting |
-| 1 | **J1** JST B5B-XH-A, 5-pin, 2.50 mm | [B5B-XH-A](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B5B-XH-A-LF-SN/1530483) | Main board cable. Or J6 |
+| 1 | **J1** JST S5B-XH-A, 5-pin, 2.50 mm, right-angle | [S5B-XH-A](https://www.digikey.com/en/products/result?keywords=S5B-XH-A) | Main board cable, the same part as v6.1's J11. Or J6 |
 | 1 | **J11** 3-pin screw terminal, 5.08 mm (optional) | Phoenix MKDS 1,5/3-5,08, or [screw terminals](https://www.aliexpress.us/item/3256809025211496.html) | Relay cable instead of J2 |
 | 1 | **J15** 3-pin screw terminal, 5.08 mm (ground start only) | the same part as J11 | Tip, GND, Ring |
 | 1 | **J12** 5-pin screw terminal, 5.00 mm (optional) | MaiXu MX126-5.0-05P, or any 5.00 mm 5-pin terminal | Coin inputs instead of J3; adds coin 4 |
@@ -88,7 +88,7 @@ Solder the 1 × 10 socket. Leave the ADS1115 module out for now; the board works
 
 Fit the connectors you chose in [section 2](#2-choose-your-build):
 
-- **J1** (JST XH 5-pin), if you're not using J6
+- **J1** (right-angle JST XH 5-pin), if you're not using J6. Its opening faces the board edge
 - **J2** (relay, KK 396 3-pin) or **J11** (relay, screw terminal)
 - **J3** (coin switches, KK 396 4-pin) or **J12** (coin inputs, screw terminal)
 - **J15** (Tip, GND, Ring), for ground start
@@ -124,10 +124,11 @@ Plug the ADS1115 module into its socket with its pin labels matching the silkscr
    20 V rail to GND both read open, or a few kΩ (not near zero). HV to GND reads high, because
    of the bleed resistors.
 4. **Shunts:** only J16 (on 1-2). J14, J7-J9 and J10 are open.
-5. **The cable:** J1/J6 is numbered **1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND**. Check that +5 V
-   meets +5 V and GND meets GND at the main board's J11: straight to a v6.1 or v7, reversed to a
-   v6 ([details](hardware-coin-board-v2.md#8-the-cable-to-the-main-board)). Unpowered, measure
-   between the cable's ends to be sure.
+5. **The cable, +5 V side:** J1/J6 is numbered **1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND**. With
+   everything unpowered, use a meter to check that the main board's J11 +5 V pin connects to the
+   coin board's pin 1 (+5 V), and its GND to pin 5. That's a straight cable to a v6.1 (the boards
+   being made now) or v7, and a reversed one to the first five v6 boards
+   ([details](hardware-coin-board-v2.md#8-the-cable-to-the-main-board)).
 
 ## 7. First power-up and bring-up
 

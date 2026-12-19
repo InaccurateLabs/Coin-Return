@@ -27,8 +27,9 @@ The Coin Return board connects a payphone's coin mechanism to Analog Redial. It 
 4. **Talks to the main board over I²C**, on a 5-wire cable. The high voltage never goes down
    that cable: it exists only on the coin board and on the short wires to the coin relay.
 
-It plugs into Analog Redial's **J11** I²C accessory header with a straight cable on v6.1 and v7,
-or with a reversed cable on v6 (see [the cable](#8-the-cable-to-the-main-board)).
+It plugs into Analog Redial's **J11** I²C accessory header with a straight cable on v6.1 (the
+boards being made now) and v7. Before plugging in, check that the main board's +5 V pin meets the
+coin board's +5 V pin (see [the cable](#8-the-cable-to-the-main-board)).
 
 To build one, follow [Build the Coin Return board v2](build-coin-board-v2.md), which ends with
 the first power-up and bring-up.
@@ -37,7 +38,8 @@ the first power-up and bring-up.
 
 | | v1 | v2 |
 |---|---|---|
-| **Cable pin order (J1, J6)** | 1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V (matches v6's J11) | **1 +5 V, 2 3.3 V (not used), 3 SDA, 4 SCL, 5 GND** (matches v6.1 and v7's J11) |
+| **Cable pin order (J1, J6)** | 1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V (matches the first five v6 boards' J11) | **1 +5 V, 2 3.3 V (not used), 3 SDA, 4 SCL, 5 GND** (matches v6.1 and v7's J11) |
+| **J1** | vertical JST XH (B5B-XH-A) | **right-angle** JST XH (S5B-XH-A), like v6.1's J11 |
 | **Logic supply (VIO)** | taken from the main board over the cable | made on the board by **U5** (3.3 V regulator) from the 5 V input. The main board's 3.3 V pin isn't connected |
 | **HV capacitor** | C1, 220 µF 200 V, 18 mm | **C1 + C9**, two 120 µF 200 V, 10 mm, in parallel (240 µF) |
 | **Ground start** | none | **K2** relay grounds Tip (from U1 P7), **U6** (LM393) detects Ring grounded; both on **J15** (Tip, GND, Ring) |
@@ -146,7 +148,7 @@ The payphone has two separate cables for this board: a 4-wire one from the coin 
 
 | Ref | Part | Pins |
 |---|---|---|
-| **J1** | JST XH 5-pin, vertical (B5B-XH-A) | **1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**: the main board cable |
+| **J1** | JST XH 5-pin, right-angle (S5B-XH-A) | **1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**: the main board cable |
 | **J6** | 5-pin header, 2.54 mm | the same five signals, in parallel with J1: fit whichever suits your cable |
 | **J2** | Molex KK 396, 3-pin | **coin relay cable** (HD550002C): 1 green, 2 red (not connected), 3 white |
 | **J11** | 3-pin screw terminal, 5.08 mm | the coin relay instead of J2: 1 coil A, 2 common (two-coil relays only, see J10), 3 coil B |
@@ -321,11 +323,13 @@ voltage are the short ones from J2 or J11 to the relay.
 
 | Main board | J11 pin order | Cable |
 |---|---|---|
-| Analog Redial **v6.1, v7** | 1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND | **straight**: pin 1 to pin 1 |
-| Analog Redial **v6** | 1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V | **reversed**: pin 1 to pin 5, 2 to 4, 3 to 3, 4 to 2, 5 to 1 |
+| Analog Redial **v6.1** (the boards being made now; right-angle J11) and **v7** | 1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND | **straight**: pin 1 to pin 1 |
+| Analog Redial **v6**, the first five boards (vertical J11) | 1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V | **reversed**: pin 1 to pin 5, 2 to 4, 3 to 3, 4 to 2, 5 to 1 |
 
-> ⚠️ **A straight cable between a v6 board and a coin board v2 puts 5 V on the coin board's
-> ground**, and can damage both. Check the pin numbers at both ends before you plug in.
+> ⚠️ **Before you plug in, verify the +5 V side:** the wire on the main board's J11 +5 V pin must
+> land on the coin board's +5 V pin (J1/J6 pin 1), and GND on GND (pin 5). Check with a meter
+> on the unpowered cable. A cable the wrong way round puts 5 V on the coin board's ground and can
+> damage both boards. The v6 and v6.1 silkscreens both read "v6"; a right-angle J11 is a v6.1.
 
 JST XH headers are keyed, so the plug only goes in one way, and a ready-made cable joins either
 pin 1 to pin 1 ("same direction") or pin 1 to pin 5 ("reverse direction"). Pin numbers decide

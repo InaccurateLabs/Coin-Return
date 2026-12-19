@@ -11521,6 +11521,16 @@
 		)
 		(uuid "14697fd3-3e56-4ff4-8e6d-077be68aac29")
 	)
+	(label "QUARTER_IN"
+		(at 207.01 55.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1682cac3-fe48-4638-9930-268ea675a4b3")
+	)
 	(label "GATE3"
 		(at 314.96 163.83 0)
 		(effects
@@ -11530,16 +11540,6 @@
 			(justify left bottom)
 		)
 		(uuid "17b26ccc-b9f8-4e2f-9366-824bbd4ee427")
-	)
-	(label "DIME_IN"
-		(at 207.01 55.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1b1e1a64-a06d-4f94-9640-fac41d942eea")
 	)
 	(label "RETURN"
 		(at 294.64 156.21 0)
@@ -11621,6 +11621,16 @@
 		)
 		(uuid "383d9117-1fb2-48a1-bafb-6c002ad0a97a")
 	)
+	(label "DIME_IN"
+		(at 207.01 53.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3c12ef55-d539-4617-926e-2808db0af97a")
+	)
 	(label "HV_B2"
 		(at 166.37 158.75 0)
 		(effects
@@ -11660,16 +11670,6 @@
 			(justify left bottom)
 		)
 		(uuid "407957eb-9442-4ea0-afed-2c4d4bbd3405")
-	)
-	(label "NICKEL_IN"
-		(at 207.01 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "42a4fbea-11e2-4c52-b5d4-6dba55806af8")
 	)
 	(label "COIL_A"
 		(at 279.4 153.67 180)
@@ -12011,6 +12011,16 @@
 		)
 		(uuid "91190d94-5493-4456-9c6d-bfe038cfbd2d")
 	)
+	(label "NICKEL_IN"
+		(at 207.01 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "96c366c6-121f-41dc-ad5f-074b32336cde")
+	)
 	(label "RING_SNS"
 		(at 50.8 248.92 0)
 		(effects
@@ -12170,16 +12180,6 @@
 			(justify right bottom)
 		)
 		(uuid "c7286cb0-aba6-406f-9a81-79e02dd7022d")
-	)
-	(label "QUARTER_IN"
-		(at 207.01 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cb39fa58-cbdb-46ae-bddc-50327078f62d")
 	)
 	(label "Quarter"
 		(at 144.78 35.56 180)
@@ -12449,6 +12449,83 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "R70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 207.01 58.42 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "02e2f36f-4089-4d40-b423-9f09bdf4caae")
+		(property "Reference" "#PWR0200"
+			(at 207.01 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 201.93 58.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.27 -13.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at -1.27 -13.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at -1.27 -13.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "50e5d298-1a25-4fcb-8f46-ebeaa181a760")
+		)
+		(instances
+			(project "Payphone_coin_board_v2"
+				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
+					(reference "#PWR0200")
 					(unit 1)
 				)
 			)
@@ -21220,84 +21297,6 @@
 			(project "Payphone_coin_board_v2"
 				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
 					(reference "R60")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 207.01 50.8 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "64e65fa3-f6ea-48f9-8b4f-496d27b59301")
-		(property "Reference" "#PWR0200"
-			(at 207.01 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 207.01 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at -1.27 -21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at -1.27 -21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at -1.27 -21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7b2a50dd-68cf-4125-bc30-17773105ada5")
-		)
-		(instances
-			(project "Payphone_coin_board_v2"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "#PWR0200")
 					(unit 1)
 				)
 			)

@@ -6,10 +6,8 @@ No v2 board has been built yet; [coin board v1](../Payphone_coin_board_v1/) is b
 - Board reference: [docs/hardware-coin-board-v2.md](../docs/hardware-coin-board-v2.md)
 - Assembly and bring-up: [docs/build-coin-board-v2.md](../docs/build-coin-board-v2.md)
 
-> ⛔ **Don't order it yet.** The schematic is finished, but the PCB still needs placing and routing
-> of the ground-start detector (U6, R63-R72, C31, C32, D22, J16), J1/J6 rerouted for their new pin
-> order, and J1 swapped to the right-angle footprint (Update PCB from Schematic). The fab files in `jlcpcb/` are still v1's and need
-> exporting again after that.
+> ⛔ **Don't order it yet.** The PCB is routed and passes DRC, but the fab files in `jlcpcb/` are
+> still from 2026-12-08 (before the ground-start detector and the new J1/J6) and need exporting again.
 
 ## What changes from v1
 

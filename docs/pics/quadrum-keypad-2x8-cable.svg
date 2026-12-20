@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="640" fill="#ffffff"/>
+<text x="550" y="38" font-size="24" font-weight="bold" text-anchor="middle" fill="#222">Quadrum keypad (HD500030D) cable: 2 x 8, looking into the cable end</text>
+<text x="550" y="64" font-size="15" text-anchor="middle" fill="#555">The end that plugs into the phone's main board, key (tab) at the top.</text>
+<rect x="190" y="240" width="720" height="130" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<rect x="510" y="222" width="80" height="18" fill="#455a64"/>
+<text x="550" y="216" font-size="12" text-anchor="middle" fill="#455a64">key</text>
+<circle cx="235.0" cy="275" r="15" fill="#2471a3" stroke="#2471a3" stroke-width="2"/>
+<text x="235.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<line x1="235.0" y1="260" x2="235.0" y2="190" stroke="#2471a3" stroke-width="2"/>
+<text x="235.0" y="184" font-size="15" text-anchor="middle" fill="#2471a3" font-weight="bold">Handset red</text>
+<circle cx="325.0" cy="275" r="15" fill="#2471a3" stroke="#2471a3" stroke-width="2"/>
+<text x="325.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<line x1="325.0" y1="260" x2="325.0" y2="152" stroke="#2471a3" stroke-width="2"/>
+<text x="325.0" y="146" font-size="15" text-anchor="middle" fill="#2471a3" font-weight="bold">Handset black</text>
+<circle cx="415.0" cy="275" r="15" fill="#ffffff" stroke="#9aa0a6" stroke-width="2"/>
+<text x="415.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#9aa0a6">3</text>
+<circle cx="505.0" cy="275" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="505.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<line x1="505.0" y1="260" x2="505.0" y2="152" stroke="#b9770e" stroke-width="2"/>
+<text x="505.0" y="146" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL1  1 4 7 *</text>
+<circle cx="595.0" cy="275" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="595.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<line x1="595.0" y1="260" x2="595.0" y2="190" stroke="#b9770e" stroke-width="2"/>
+<text x="595.0" y="184" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL2  2 5 8 0</text>
+<circle cx="685.0" cy="275" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="685.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<line x1="685.0" y1="260" x2="685.0" y2="152" stroke="#b9770e" stroke-width="2"/>
+<text x="685.0" y="146" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">COL3  3 6 9 #</text>
+<circle cx="775.0" cy="275" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="775.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
+<line x1="775.0" y1="260" x2="775.0" y2="190" stroke="#b9770e" stroke-width="2"/>
+<text x="775.0" y="184" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW1  1 2 3</text>
+<circle cx="865.0" cy="275" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="865.0" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">8</text>
+<line x1="865.0" y1="260" x2="865.0" y2="152" stroke="#b9770e" stroke-width="2"/>
+<text x="865.0" y="146" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW2  4 5 6</text>
+<circle cx="235.0" cy="335" r="15" fill="#1e8449" stroke="#1e8449" stroke-width="2"/>
+<text x="235.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">9</text>
+<line x1="235.0" y1="350" x2="235.0" y2="410" stroke="#1e8449" stroke-width="2"/>
+<text x="235.0" y="426" font-size="15" text-anchor="middle" fill="#1e8449" font-weight="bold">Hook A (off-hook)</text>
+<circle cx="325.0" cy="335" r="15" fill="#1e8449" stroke="#1e8449" stroke-width="2"/>
+<text x="325.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">10</text>
+<line x1="325.0" y1="350" x2="325.0" y2="448" stroke="#1e8449" stroke-width="2"/>
+<text x="325.0" y="464" font-size="15" text-anchor="middle" fill="#1e8449" font-weight="bold">Hook A (off-hook)</text>
+<circle cx="415.0" cy="335" r="15" fill="#17a589" stroke="#17a589" stroke-width="2"/>
+<text x="415.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">11</text>
+<line x1="415.0" y1="350" x2="415.0" y2="410" stroke="#17a589" stroke-width="2"/>
+<text x="415.0" y="426" font-size="15" text-anchor="middle" fill="#17a589" font-weight="bold">Hook B (on-hook)</text>
+<circle cx="505.0" cy="335" r="15" fill="#17a589" stroke="#17a589" stroke-width="2"/>
+<text x="505.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">12</text>
+<line x1="505.0" y1="350" x2="505.0" y2="448" stroke="#17a589" stroke-width="2"/>
+<text x="505.0" y="464" font-size="15" text-anchor="middle" fill="#17a589" font-weight="bold">Hook B (on-hook)</text>
+<circle cx="595.0" cy="335" r="15" fill="#2471a3" stroke="#2471a3" stroke-width="2"/>
+<text x="595.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
+<line x1="595.0" y1="350" x2="595.0" y2="410" stroke="#2471a3" stroke-width="2"/>
+<text x="595.0" y="426" font-size="15" text-anchor="middle" fill="#2471a3" font-weight="bold">Handset yellow</text>
+<circle cx="685.0" cy="335" r="15" fill="#2471a3" stroke="#2471a3" stroke-width="2"/>
+<text x="685.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">14</text>
+<line x1="685.0" y1="350" x2="685.0" y2="448" stroke="#2471a3" stroke-width="2"/>
+<text x="685.0" y="464" font-size="15" text-anchor="middle" fill="#2471a3" font-weight="bold">Handset black</text>
+<circle cx="775.0" cy="335" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="775.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">15</text>
+<line x1="775.0" y1="350" x2="775.0" y2="410" stroke="#b9770e" stroke-width="2"/>
+<text x="775.0" y="426" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW4  * 0 #</text>
+<circle cx="865.0" cy="335" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="865.0" y="340" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">16</text>
+<line x1="865.0" y1="350" x2="865.0" y2="448" stroke="#b9770e" stroke-width="2"/>
+<text x="865.0" y="464" font-size="15" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW3  7 8 9</text>
+<circle cx="150" cy="505" r="7" fill="#2471a3"/><text x="166" y="510" font-size="14" fill="#333">Handset: red (1), black (2), yellow (13), black (14); which two are the microphone and which the earpiece is not measured yet</text>
+<circle cx="150" cy="526" r="7" fill="#1e8449"/><text x="166" y="531" font-size="14" fill="#333">Hookswitch A: 9-10 closed off-hook</text>
+<circle cx="150" cy="547" r="7" fill="#17a589"/><text x="166" y="552" font-size="14" fill="#333">Hookswitch B: 11-12 closed on-hook</text>
+<circle cx="150" cy="568" r="7" fill="#b9770e"/><text x="166" y="573" font-size="14" fill="#333">Keypad matrix: a key joins its row to its column (25-200 ohm when pressed)</text>
+<circle cx="150" cy="589" r="7" fill="#9aa0a6"/><text x="166" y="594" font-size="14" fill="#333">Nothing found on it</text>
+<text x="1050" y="628" font-size="13" text-anchor="end" fill="#777">Measured 2026-12-19</text>
+</svg>

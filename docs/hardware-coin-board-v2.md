@@ -3,7 +3,7 @@
 # Board reference: Coin Return v2
 
 > **Status:** v2 is [v1](hardware-coin-board.md) (built and working on one payphone) with the
-> changes listed [below](#whats-new-in-v2). No v2 board has been built yet. The design is in
+> changes listed [below](#whats-new-in-v2). The first v2 boards were ordered 2026-12-19; none has been built yet. The design is in
 > [`Payphone_coin_board_v2/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v2).
 > Values marked as measured come from the v1 board in a GTE / Quadrum phone. The rest come from
 > datasheets and arithmetic.

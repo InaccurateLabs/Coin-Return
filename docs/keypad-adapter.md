@@ -149,7 +149,12 @@ Sources and assumptions:
 The Quadrum payphone's keypad assembly (HD500030D) has a 16-pin, 2 x 8 connector on its board.
 Its cable's far end plugs into the phone's main board. Pin numbering, looking into that far-end
 connector with its key (the tab) at the top: **pins 1-8 along the top row, left to right; 9-16
-along the bottom row, left to right.**
+along the bottom row, left to right.** The main board's header, looked at from the front with its
+key slot at the top, is the mirror image: pin 1 at the top right.
+
+![Quadrum keypad cable, 2 x 8, looking into the cable end](pics/quadrum-keypad-2x8-cable.png)
+
+![Quadrum main board keypad header, looking at its pins](pics/quadrum-keypad-2x8-board.png)
 
 | Pin | Net | Measured |
 |---|---|---|
@@ -163,7 +168,8 @@ along the bottom row, left to right.**
 | 8 | ROW2 (4 5 6) | keys 4, 5, 6 |
 | 9, 10 | hookswitch: closed off-hook | |
 | 11, 12 | hookswitch: closed on-hook | |
-| 13, 14 | not measured yet | |
+| 13 | handset, yellow wire | |
+| 14 | handset, black wire (the second black) | |
 | 15 | ROW4 (\* 0 #) | keys \*, 0, # |
 | 16 | ROW3 (7 8 9) | keys 7, 8, 9 |
 
@@ -178,9 +184,10 @@ Every key measured: a pressed key joins its row to its column with 25-200 ohm be
 | \* | 4-15 | 0 | 5-15 | # | 6-15 |
 
 Still to measure on this keypad:
-1. The handset's other two wires, and the resistance of each pair (transmitter and receiver, as
-   for the Protel handset above), to tell which pair red and black belong to.
-2. Pins 3, 13 and 14: anything left (volume button, ground, shield).
+1. The handset's pairs: the resistance between each two of pins 1, 2, 13 and 14. The earpiece
+   reads about 150 ohm, the microphone more (the Protel handset's read 1.4 k); two pins with
+   nothing between them are in different pairs.
+2. Pin 3: anything on it (volume button, ground, shield).
 
 ## What to measure
 

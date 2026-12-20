@@ -159,7 +159,7 @@ key slot at the top, is the mirror image: pin 1 at the top right.
 | Pin | Net | Measured |
 |---|---|---|
 | 1 | handset, red wire | |
-| 2 | handset, black wire | |
+| 2 | handset, green wire | |
 | 3 | not measured yet | |
 | 4 | COL1 (1 4 7 \*) | keys 1, 4, 7, \* |
 | 5 | COL2 (2 5 8 0) | keys 2, 5, 8, 0 |
@@ -169,7 +169,7 @@ key slot at the top, is the mirror image: pin 1 at the top right.
 | 9, 10 | hookswitch: closed off-hook | |
 | 11, 12 | hookswitch: closed on-hook | |
 | 13 | handset, yellow wire | |
-| 14 | handset, black wire (the second black) | |
+| 14 | handset, black wire | |
 | 15 | ROW4 (\* 0 #) | keys \*, 0, # |
 | 16 | ROW3 (7 8 9) | keys 7, 8, 9 |
 
@@ -184,9 +184,9 @@ Every key measured: a pressed key joins its row to its column with 25-200 ohm be
 | \* | 4-15 | 0 | 5-15 | # | 6-15 |
 
 Still to measure on this keypad:
-1. The handset's pairs: the resistance between each two of pins 1, 2, 13 and 14. The earpiece
-   reads about 150 ohm, the microphone more (the Protel handset's read 1.4 k); two pins with
-   nothing between them are in different pairs.
+1. The handset's pairs. The colours match the Protel handset's, so red/green (1-2) is likely the
+   microphone and yellow/black (13-14) the earpiece. Check with a meter: the earpiece reads about
+   150 ohm, the microphone more (the Protel handset's read 1.4 k).
 2. Pin 3: anything on it (volume button, ground, shield).
 
 ## What to measure

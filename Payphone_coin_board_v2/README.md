@@ -1,13 +1,14 @@
 # Coin board v2
 
 v2 is v1 with fixes for what the first board showed, plus ground start for coin-line phones.
-No v2 board has been built yet; [coin board v1](../Payphone_coin_board_v1/) is built and working.
+The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been built or tested yet;
+[coin board v1](../Payphone_coin_board_v1/) is built and working.
 
 - Board reference: [docs/hardware-coin-board-v2.md](../docs/hardware-coin-board-v2.md)
 - Assembly and bring-up: [docs/build-coin-board-v2.md](../docs/build-coin-board-v2.md)
 
-> ⛔ **Don't order it yet.** The PCB is routed and passes DRC, but the fab files in `jlcpcb/` are
-> still from 2026-12-08 (before the ground-start detector and the new J1/J6) and need exporting again.
+> ⚠️ **Untested.** These are the files the first order was made from. Wait for the bring-up
+> results before ordering your own.
 
 ## What changes from v1
 
@@ -27,7 +28,8 @@ No v2 board has been built yet; [coin board v1](../Payphone_coin_board_v1/) is b
 - **J16 picks U1's P0:** shunt on 1-2 = coin 4, 2-3 = RING_DET. R72 holds P0 high with no shunt.
 - **The storage capacitor** is two 120 µF / 200 V parts (C1 and C9) instead of one 220 µF.
 - **JLCPCB places every surface-mount part** (U3, D3, F1, C5/C7/C14 and C29/C30 now have LCSC
-  numbers). Only through-hole parts are fitted by hand.
+  numbers), and solders the 2-pin headers (J7-J10, J14) and both relays (K1, K2). The other
+  connectors, C1, C9 and U4 are fitted by hand.
 - J13 (spare analog input), JP1 and C20 are removed. J12 is a 5.00 mm screw terminal.
 - **Phone-line net class:** J15's Tip and Ring (and the divider's midpoint, RING_MID) keep 0.8 mm
   from other copper.
@@ -39,6 +41,6 @@ No v2 board has been built yet; [coin board v1](../Payphone_coin_board_v1/) is b
 | File | What it is |
 |---|---|
 | `Payphone_coin_board_v2.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | the KiCad project |
-| `jlcpcb/` | fab files (still v1's until they are exported again) |
+| `jlcpcb/` | fab files: gerbers, and the BOM and placement files in `production_files/` |
 | `Payphone_coin_board_v1_schematic.pdf` | **v1's** schematic, for comparison; there is no v2 PDF yet |
 | `HV_Relay.kicad_sch` | an unused leftover sheet |

@@ -5,8 +5,8 @@
 > This page is for the **v2** board, and takes it from the JLCPCB order to a board that collects
 > and returns coins. How the board works, and every connector and jumper, are in the
 > [v2 board reference](hardware-coin-board-v2.md). Read its
-> [safety section](hardware-coin-board-v2.md#safety-first-high-voltage) first. No v2 board has
-> been built yet. The steps come from v1 (built and working) and the v2 design.
+> [safety section](hardware-coin-board-v2.md#safety-first-high-voltage) first. The first v2 boards
+> were ordered 2026-12-19 and haven't been built yet. The steps come from v1 (built and working) and the v2 design.
 
 > ⚠️ **This board makes up to 119 V DC and stores it in C1 and C9 (240 µF).** Build it with the
 > 5 V supply disconnected. Leave **J14 (the HV boost) without a shunt** until everything else
@@ -17,9 +17,12 @@
 Order the board from JLCPCB with assembly, using the files in
 [`Payphone_coin_board_v2/jlcpcb/production_files/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v2/jlcpcb/production_files):
 the gerber zip, the BOM and the placement (CPL) file. JLCPCB places **every surface-mount part**,
-including U3 (UC3843), D3 (SMBJ130A), F1 (fuse) and the 100 µF capacitors C5, C7 and C14. In
-JLCPCB's placement preview, check that the polarized parts sit the right way round on their
-outlines: the diodes, LEDs, the electrolytic capacitors, and the pin-1 dots on U1, U2, U3 and U6.
+including U3 (UC3843), D3 (SMBJ130A), F1 (fuse) and the 100 µF capacitors C5, C7 and C14. It also
+solders **the 2-pin headers (J7-J10, J14) and both relays (K1, K2)** by hand, at about $0.02 a
+joint. In JLCPCB's placement preview, check that the polarized parts sit the right way round on
+their outlines: the diodes, LEDs, the electrolytic capacitors, the pin-1 dots on U1, U2, U3 and
+U6, and the relays' marked end. The other connectors, C1, C9 and U4 aren't in the files: you fit
+those.
 
 ## 2. Choose your build
 
@@ -29,19 +32,17 @@ outlines: the diodes, LEDs, the electrolytic capacitors, and the pin-1 dots on U
 | **Relay connector** | J2 (Molex KK 396, for the phone's own cable) or J11 (screw terminal, 5.08 mm), not both |
 | **Coin switch connector** | J3 (Molex KK 396, for the phone's own cable) or J12 (screw terminal, 5.00 mm; adds the fourth coin input), not both |
 | **Relay type** | a high-voltage relay such as the HD550002C needs the J14 shunt and one of the J7-J9 settings; 12-24 V coils leave J14 empty. A two-coil relay also needs J10 and J11 |
-| **Ground start** | only for a phone that needs it: fit K2 and J15. Everything else on the board works without them |
+| **Ground start** | only for a phone that needs it: fit J15 (JLCPCB fits K2). Everything else on the board works without them |
 | **ADS1115 (U4)** | optional: it adds readings (HV, the 20 V rail, firing current, Ring voltage). Fit it in a socket so it can be swapped |
 
 ## 3. Parts to buy
 
-JLCPCB places the surface-mount parts. These are the through-hole parts you buy and solder, for
-one board. Check stock and price before ordering.
+JLCPCB fits the surface-mount parts, the 2-pin headers and both relays. These are the parts you
+buy and solder, for one board. Check stock and price before ordering.
 
 | Qty | Part | Example | Notes |
 |---:|---|---|---|
 | 2 | **C1, C9** 120 µF 200 V, 10 mm diameter, 5 mm lead spacing | Chemi-Con EPAG201ELL121MJ40S | Through-hole electrolytic, **polarized**. 100 µF 200 V of the same size also works |
-| 1 | **K1** DPDT relay, 5 V coil | [Panasonic TX2-5V](https://www.digikey.com/en/products/detail/panasonic-industry/TX2-5V/251803) | The Omron G6S-2 DC5 fits the same footprint |
-| 1 | **K2** DPDT relay, 5 V coil (ground start only) | Panasonic TX2-5V | The same part as K1 |
 | 1 | **J2** Molex 0026604030, KK 396, 3-pin | [0026604030](https://www.digikey.com/en/products/detail/molex/0026604030/96502) | Coin relay cable. Or J11 |
 | 1 | **J3** Molex 0026604040, KK 396, 4-pin | [0026604040](https://www.digikey.com/en/products/detail/molex/0026604040/197447) | Coin switch cable. Or J12. Read the [J3 note](#step-3-connectors) before fitting |
 | 1 | **J1** JST S5B-XH-A, 5-pin, 2.50 mm, right-angle | [S5B-XH-A](https://www.digikey.com/en/products/result?keywords=S5B-XH-A) | Main board cable, the same part as v6.1's J11. Or J6 |
@@ -50,7 +51,7 @@ one board. Check stock and price before ordering.
 | 1 | **J12** 5-pin screw terminal, 5.00 mm (optional) | MaiXu MX126-5.0-05P, or any 5.00 mm 5-pin terminal | Coin inputs instead of J3; adds coin 4 |
 | 1 | **U4** ADS1115 module (optional) | [ADS1115 module](https://www.aliexpress.us/item/3256806547330256.html) | A breakout with a 10-pin header |
 | 1 | **U4 socket**, 1 × 10 female header (optional) | [Sullins PPTC101LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC101LFBN-RC/810149) | |
-| | **J6, J7-J10, J14, J16** pin headers, 2.54 mm, and 2.54 mm shunts | generic | J6 is 5-pin, J16 3-pin, the rest 2-pin. One shunt for J16, one each for J14 and J7-J9 as needed |
+| | **J16** 3-pin and **J6** 5-pin headers, 2.54 mm, and 2.54 mm shunts | generic | J6 only if you're not using J1. One shunt for J16, one each for J14 and J7-J9 as needed |
 
 The phone's own plugs mate with J2 and J3. If you build a cable instead, match the housing to the
 header you chose.
@@ -66,8 +67,9 @@ header you chose.
 
 ## 5. Assembly
 
-Look the board over first. Every surface-mount part should be in place, with no solder bridges on
-U1 (TSSOP-16) or the SOIC-8 chips (U2, U3, U6).
+Look the board over first. Every surface-mount part, the 2-pin headers (J7-J10, J14) and the
+relays (K1, K2) should be in place, with no solder bridges on U1 (TSSOP-16) or the SOIC-8 chips
+(U2, U3, U6).
 
 Fit the through-hole parts lowest first and tallest last, so the board sits flat on the bench.
 For each part, place it, check that it's flat and the right way round, and solder one pin. Check
@@ -75,8 +77,8 @@ again, then solder the rest.
 
 ### Step 1: pin headers
 
-J7, J8, J9, J10 and J14 are 2-pin, J16 is 3-pin, and J6 is 5-pin (if you're using it rather than
-J1). Push each in from the top, solder one pin, check it's square, then the others.
+JLCPCB has fitted the 2-pin headers (J7-J10, J14). Fit J16 (3-pin) and, if you're using it rather
+than J1, J6 (5-pin). Push each in from the top, solder one pin, check it's square, then the others.
 
 Fit **one shunt, on J16 pins 1-2** (coin 4), and no other shunt yet.
 
@@ -100,18 +102,13 @@ Put the screw terminals' wire openings on the side where the wires come in.
 > plug hits the wall instead of sliding over it. The pins are the same either way, so pin 1 is
 > still pin 1. J2 is correct as drawn.
 
-### Step 4: K1 and K2
-
-Line up each relay's marked end (pin 1) with its outline. Check it sits flat, then solder it from
-the back. K2 is needed only for ground start.
-
-### Step 5: C1 and C9
+### Step 4: C1 and C9
 
 C1 and C9 are **polarized**. The **negative** side (the stripe down the can, and the shorter lead)
 goes to the pad marked **−**/GND. A capacitor fitted backwards and charged to 119 V can burst, so
 check both twice before soldering, then trim the leads.
 
-### Step 6: U4
+### Step 5: U4
 
 Plug the ADS1115 module into its socket with its pin labels matching the silkscreen.
 

@@ -156,25 +156,31 @@ along the bottom row, left to right.**
 | 1 | handset, red wire | |
 | 2 | handset, black wire | |
 | 3 | not measured yet | |
-| 4 | COL1 (1 4 7 \*) | key 4 closes 4-8 |
-| 5 | COL2 (2 5 8 0) | key 2 closes 5-7, key 5 closes 5-8 |
-| 6 | COL3 (3 6 9 #) | key 3 closes 6-7, key 6 closes 6-8 |
-| 7 | ROW1 (1 2 3) | keys 2 and 3 |
-| 8 | ROW2 (4 5 6) | keys 4, 5 and 6 |
+| 4 | COL1 (1 4 7 \*) | keys 1, 4, 7, \* |
+| 5 | COL2 (2 5 8 0) | keys 2, 5, 8, 0 |
+| 6 | COL3 (3 6 9 #) | keys 3, 6, 9, # |
+| 7 | ROW1 (1 2 3) | keys 1, 2, 3 |
+| 8 | ROW2 (4 5 6) | keys 4, 5, 6 |
 | 9, 10 | hookswitch: closed off-hook | |
 | 11, 12 | hookswitch: closed on-hook | |
-| 13-16 | not measured yet | |
+| 13, 14 | not measured yet | |
+| 15 | ROW4 (\* 0 #) | keys \*, 0, # |
+| 16 | ROW3 (7 8 9) | keys 7, 8, 9 |
 
-A pressed key reads 100-200 ohm (carbon pads on rubber keys): enough for any keypad decoder or
-DTMF chip. ROW1 and ROW2 follow from keys 2-6; ROW3 (7 8 9) and ROW4 (\* 0 #) are still to find,
-likely on pin 3 and 13-16. The handset's other two wires are also still to find, along with which
-pair is the transmitter and which the receiver.
+Every key measured: a pressed key joins its row to its column with 25-200 ohm between them
+(carbon pads on rubber keys), which any keypad decoder or DTMF chip reads as closed.
+
+| Key | Pins | Key | Pins | Key | Pins |
+|---|---|---|---|---|---|
+| 1 | 4-7 | 2 | 5-7 | 3 | 6-7 |
+| 4 | 4-8 | 5 | 5-8 | 6 | 6-8 |
+| 7 | 4-16 | 8 | 5-16 | 9 | 6-16 |
+| \* | 4-15 | 0 | 5-15 | # | 6-15 |
 
 Still to measure on this keypad:
-1. Keys 1, 7, 8, 9, \*, 0, #: ROW3 and ROW4's pins, and a check of COL1-COL3.
-2. The handset's other two wires, and the resistance of each pair (transmitter and receiver, as
-   for the Protel handset above).
-3. Pins 3 and 13-16: anything left (volume button, ground, shield).
+1. The handset's other two wires, and the resistance of each pair (transmitter and receiver, as
+   for the Protel handset above), to tell which pair red and black belong to.
+2. Pins 3, 13 and 14: anything left (volume button, ground, shield).
 
 ## What to measure
 

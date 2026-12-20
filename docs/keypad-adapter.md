@@ -144,6 +144,38 @@ Sources and assumptions:
 - **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
   to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
+### Quadrum HD500030D keypad (2 x 8)
+
+The Quadrum payphone's keypad assembly (HD500030D) has a 16-pin, 2 x 8 connector on its board.
+Its cable's far end plugs into the phone's main board. Pin numbering, looking into that far-end
+connector with its key (the tab) at the top: **pins 1-8 along the top row, left to right; 9-16
+along the bottom row, left to right.**
+
+| Pin | Net | Measured |
+|---|---|---|
+| 1 | handset, red wire | |
+| 2 | handset, black wire | |
+| 3 | not measured yet | |
+| 4 | COL1 (1 4 7 \*) | key 4 closes 4-8 |
+| 5 | COL2 (2 5 8 0) | key 2 closes 5-7, key 5 closes 5-8 |
+| 6 | COL3 (3 6 9 #) | key 3 closes 6-7, key 6 closes 6-8 |
+| 7 | ROW1 (1 2 3) | keys 2 and 3 |
+| 8 | ROW2 (4 5 6) | keys 4, 5 and 6 |
+| 9, 10 | hookswitch: closed off-hook | |
+| 11, 12 | hookswitch: closed on-hook | |
+| 13-16 | not measured yet | |
+
+A pressed key reads 100-200 ohm (carbon pads on rubber keys): enough for any keypad decoder or
+DTMF chip. ROW1 and ROW2 follow from keys 2-6; ROW3 (7 8 9) and ROW4 (\* 0 #) are still to find,
+likely on pin 3 and 13-16. The handset's other two wires are also still to find, along with which
+pair is the transmitter and which the receiver.
+
+Still to measure on this keypad:
+1. Keys 1, 7, 8, 9, \*, 0, #: ROW3 and ROW4's pins, and a check of COL1-COL3.
+2. The handset's other two wires, and the resistance of each pair (transmitter and receiver, as
+   for the Protel handset above).
+3. Pins 3 and 13-16: anything left (volume button, ground, shield).
+
 ## What to measure
 
 1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the matrix

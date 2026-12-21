@@ -57,8 +57,10 @@ appended to `payphone_cfg_t`.
   operator, clips, timer and so on work without a coin, even before dial tone; untick
   it and every code waits for a coin, except the ones ticked in the **Free** column of
   the Dial Codes tab (shown while payphone features are on; the calls to the other line
-  have no tick, as they always cost a coin). Dialing a call without enough credit goes back
-  to the message. Credit is cleared when the handset goes down. Left waiting longer
+  have no tick, as they always cost a coin). Dialing a call (or a paid code) without enough credit goes back
+  to the message, and the number is kept: when the coins cover it, the coin's message
+  plays, then 1 s of quiet, then the number is dialed as if just dialed. Dialing
+  anything during the message replaces it; hanging up forgets it. Credit is cleared when the handset goes down. Left waiting longer
   than the off-hook alert's delay (Settings → Phone), the line sounds the alert.
 - **Message after a coin.** Off by default. After the phrase, dial tone comes back after about 0.3 s. A coin's clip starts at once (no lead-in pause), and a coin
   that arrives while one is playing is queued (up to four), so two quarters in a row say the phrase twice,

@@ -33,6 +33,12 @@ The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been buil
 - J13 (spare analog input), JP1 and C20 are removed. J12 is a 5.00 mm screw terminal.
 - **Phone-line net class:** J15's Tip and Ring (and the divider's midpoint, RING_MID) keep 0.8 mm
   from other copper.
+- **Still open, for v3: a shorter, fatter C1/C9.** Chinsan VQ2E121MPI1620E (120 µF, 250 V, 16 mm
+  can, 7.5 mm lead spacing, about $1.45 each at Digikey, no 1,000-piece minimum) was checked
+  against v2's layout on 2026-12-22 and doesn't fit: v2's C1 and C9 are 10 mm cans on 5 mm
+  pitch with centres about 10.8 mm apart, and two 16 mm cans need about 17 mm, and would hit
+  Rfbt1, R59 and the board edge. On v3, use the `CP_Radial_D16.0mm_P7.50mm` footprint (or
+  whichever part is chosen) and re-space and move the neighbours. Check the can length against the datasheet.
 - Still open: J3's footprint is the same as v1's, so the v1 errata (fit the header turned 180°
   from its outline) still applies.
 - **Still open, J1/J6 order (fix in the next spin):** with the coin board's J1 facing the main

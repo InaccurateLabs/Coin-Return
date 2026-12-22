@@ -35,6 +35,12 @@ The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been buil
   from other copper.
 - Still open: J3's footprint is the same as v1's, so the v1 errata (fit the header turned 180°
   from its outline) still applies.
+- **Still open, J1/J6 order (fix in the next spin):** with the coin board's J1 facing the main
+  board's J11 (both boards right side up), GND is on the right of both openings, so the ribbon's
+  wires have to cross: a flat cable puts the main board's GND on the coin board's +5 V. Renumber
+  J1/J6 back to v1's order (**1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V**, GND on the left as seen
+  looking into J1's opening). Then one flat, uncrossed cable (pin 1 to pin 5) fits v6.1, v7 and
+  the first five v6 boards alike, since all of them have J11's GND pin in the same place.
 
 ## Files
 

@@ -42,10 +42,10 @@ buy and solder, for one board. Check stock and price before ordering.
 
 | Qty | Part | Example | Notes |
 |---:|---|---|---|
-| 2 | **C1, C9** 120 µF 200 V, 10 mm diameter, 5 mm lead spacing | Chemi-Con EPAG201ELL121MJ40S | Through-hole electrolytic, **polarized**. 100 µF 200 V of the same size also works |
+| 2 | **C1, C9** 120 µF 200 V, 10 mm diameter, about 41 mm tall, 5 mm lead spacing | [Chemi-Con EKXJ201ELL121MJ40S](https://www.digikey.com/en/products/detail/chemi-con/EKXJ201ELL121MJ40S/3528934) | Through-hole electrolytic, **polarized**. 100 µF 200 V of the same size also works |
 | 1 | **J2** Molex 0026604030, KK 396, 3-pin | [0026604030](https://www.digikey.com/en/products/detail/molex/0026604030/96502) | Coin relay cable. Or J11 |
 | 1 | **J3** Molex 0026604040, KK 396, 4-pin | [0026604040](https://www.digikey.com/en/products/detail/molex/0026604040/197447) | Coin switch cable. Or J12. Read the [J3 note](#step-3-connectors) before fitting |
-| 1 | **J1** JST S5B-XH-A, 5-pin, 2.50 mm, right-angle | [S5B-XH-A](https://www.digikey.com/en/products/result?keywords=S5B-XH-A) | Main board cable, the same part as v6.1's J11. Or J6 |
+| 1 | **J1** Adam Tech 25SH-B-05-TR, 5-pin, 2.50 mm, right-angle | [25SH-B-05-TR](https://www.digikey.com/en/products/detail/adam-tech/25SH-B-05-TR/9830638) | Main board cable (mates with a JST XHP-5 housing; JST's S5B-XH-A also fits the footprint). Or J6 |
 | 1 | **J11** 3-pin screw terminal, 5.08 mm (optional) | Phoenix MKDS 1,5/3-5,08, or [screw terminals](https://www.aliexpress.us/item/3256809025211496.html) | Relay cable instead of J2 |
 | 1 | **J15** 3-pin screw terminal, 5.08 mm (ground start only) | the same part as J11 | Tip, GND, Ring |
 | 1 | **J12** 5-pin screw terminal, 5.00 mm (optional) | MaiXu MX126-5.0-05P, or any 5.00 mm 5-pin terminal | Coin inputs instead of J3; adds coin 4 |

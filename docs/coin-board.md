@@ -230,7 +230,7 @@ UCx844/5 are limited to 50 % and wouldn't work.
 | L2 | Boost inductor (20V to SW2) | **220 uH**, SXN SMDRI127-221MT | shielded, 2.0 A Isat, 0.39 ohm |
 | Q6 | Switch (drain SW2, source to Rcs1) | **STN4NF20L** (SOT-223, 200 V, 1 A, 1.35 ohm; C7603336, the same part as Q3) | 0.45 A peak, about 0.15 A RMS: 30 mW on, and 3.2 nC of gate charge switches it in about 10 ns, so switching loss is a few mW. Turn-on is at zero current (DCM) |
 | D2 | Output diode (SW2 to HV) | **ES2D** (SMA, 200 V, 2 A ultrafast) | cathode toward C1. Average current is only tens of mA |
-| C1 | HV output capacitor | **2 × 120 uF / 200 V in parallel** (Chemi-Con EPAG201ELL121MJ40S) | 240 µF total, droop ~21 V. Or 2 × 100 uF / 200 V (200 µF, ~25 V droop). Shorter than the single 220 µF Nichicon (v1): 10 x 20 mm, 5 mm leads |
+| C1 | HV output capacitor | **2 × 120 uF / 200 V in parallel** (Chemi-Con EKXJ201ELL121MJ40S) | 240 µF total, droop ~21 V. Or 2 × 100 uF / 200 V (200 µF, ~25 V droop). Slimmer than the single 220 µF Nichicon (v1) but tall: 10 mm dia, about 41 mm seated, 5 mm leads |
 | C14 | Input decoupling on 20V | **100 uF / 50 V** | at L2 and Q6's source return: it carries stage 2's switching current, so it can't share C7 at stage 1 |
 | **Gate drive** | | | |
 | R54 | U3 OUT to Q6 gate | **100 ohm** | damps ringing and limits the current into Dz1: OUT swings to about 18.5 V, so Dz1 sees about 35 mA each on-time; switches Q6 in about 10 ns |
@@ -315,7 +315,7 @@ that's the failure D3 is there for.
 - **C1 droop:** a 100 mA, 50 ms pulse drops it about 21 V (240 µF); about 25 V with 2 × 100 µF.
 
 ```
-C1: 2 × 120 uF / 200 V in parallel (Chemi-Con EPAG201ELL121MJ40S)
+C1: 2 × 120 uF / 200 V in parallel (Chemi-Con EKXJ201ELL121MJ40S)
 
      HV
       |
@@ -330,9 +330,9 @@ C1: 2 × 120 uF / 200 V in parallel (Chemi-Con EPAG201ELL121MJ40S)
      GND
 ```
 
-Two 120 µF / 200 V caps in parallel: **240 µF at 200 V**, shorter than the
-single 220 µF / 200 V Nichicon on the v1 board (10 × 20 mm vs 18 × 26.5 mm,
-5 mm lead spacing vs 7.5 mm). No balancing resistors needed — parallel caps
+Two 120 µF / 200 V caps in parallel: **240 µF at 200 V**, narrower than the
+single 220 µF / 200 V Nichicon on the v1 board (10 mm vs 18 mm diameter, 5 mm
+lead spacing vs 7.5 mm), but taller (about 41 mm vs 26.5 mm). No balancing resistors needed — parallel caps
 share the same voltage. The bleed chain and D3 connect across the pair the
 same way as across a single cap. Two 100 µF / 200 V caps work too (200 µF,
 droop ~25 V instead of ~21 V).
@@ -805,7 +805,7 @@ LCSC number is in the Note field), so they're left off the JLCPCB BOM and CPL.
 
 | Ref | Function | Part |
 |---|---|---|
-| C1 | 220 uF / 200 V (v1); 2 x 120 uF / 200 V in parallel (v2) | **v1:** Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads. **v2:** Chemi-Con EPAG201ELL121MJ40S, 10 x 20 mm, 5 mm leads (240 µF total). Or 2 x 100 uF / 200 V (200 µF, droop ~25 V instead of ~21 V) |
+| C1 | 220 uF / 200 V (v1); 2 x 120 uF / 200 V in parallel (v2) | **v1:** Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads. **v2:** Chemi-Con EKXJ201ELL121MJ40S, 10 mm dia, about 41 mm seated, 5 mm leads (240 µF total). Or 2 x 100 uF / 200 V (200 µF, droop ~25 V instead of ~21 V) |
 | K1 | DPDT relay, 5 V coil | Panasonic TX2-5V (2 A, 220 VDC switching, 140 mW coil). The Omron G6S-2 DC5 fits the same footprint (`Relay_DPDT_Omron_G6S-2`) |
 | J2 | relay cable | Molex 0026604030, KK 396, 3-pin |
 | J3 | coin switch cable | Molex 0026604040, KK 396, 4-pin |

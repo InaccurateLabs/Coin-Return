@@ -39,7 +39,7 @@ the first power-up and bring-up.
 | | v1 | v2 |
 |---|---|---|
 | **Cable pin order (J1, J6)** | 1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V (matches the first five v6 boards' J11) | **1 +5 V, 2 3.3 V (not used), 3 SDA, 4 SCL, 5 GND** (matches v6.1 and v7's J11) |
-| **J1** | vertical JST XH (B5B-XH-A) | **right-angle** JST XH (S5B-XH-A), like v6.1's J11 |
+| **J1** | vertical JST XH (B5B-XH-A) | **right-angle** 2.50 mm XH-style header (Adam Tech 25SH-B-05-TR; JST S5B-XH-A as on v6.1's J11 also fits) |
 | **Logic supply (VIO)** | taken from the main board over the cable | made on the board by **U5** (3.3 V regulator) from the 5 V input. The main board's 3.3 V pin isn't connected |
 | **HV capacitor** | C1, 220 µF 200 V, 18 mm | **C1 + C9**, two 120 µF 200 V, 10 mm, in parallel (240 µF) |
 | **Ground start** | none | **K2** relay grounds Tip (from U1 P7), **U6** (LM393) detects Ring grounded; both on **J15** (Tip, GND, Ring) |
@@ -148,7 +148,7 @@ The payphone has two separate cables for this board: a 4-wire one from the coin 
 
 | Ref | Part | Pins |
 |---|---|---|
-| **J1** | JST XH 5-pin, right-angle (S5B-XH-A) | **1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**: the main board cable |
+| **J1** | XH-style 5-pin, right-angle (Adam Tech 25SH-B-05-TR, or JST S5B-XH-A) | **1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**: the main board cable |
 | **J6** | 5-pin header, 2.54 mm | the same five signals, in parallel with J1: fit whichever suits your cable |
 | **J2** | Molex KK 396, 3-pin | **coin relay cable** (HD550002C): 1 green, 2 red (not connected), 3 white |
 | **J11** | 3-pin screw terminal, 5.08 mm | the coin relay instead of J2: 1 coil A, 2 common (two-coil relays only, see J10), 3 coil B |

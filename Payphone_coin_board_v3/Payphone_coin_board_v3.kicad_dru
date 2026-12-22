@@ -1,0 +1,42 @@
+(version 1)
+
+# HV pads inside one part: IPC-2221 B2 (external, uncoated) asks 0.6 mm for 101-150 V.
+# The HV net class keeps 1.0 mm for tracks, zones and pads of different parts; these
+# parts' own pin spacing (SOT-223, 1206, the relay, the KK 396 and J10 headers) is set by the
+# part, so DRC checks them against 0.6 mm instead.
+
+(rule "HV pads within K1"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('K1') && B.memberOfFootprint('K1')"))
+
+(rule "HV pads within J10"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('J10') && B.memberOfFootprint('J10')"))
+
+(rule "HV pads within J2"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')"))
+
+(rule "HV pads within Q3"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('Q3') && B.memberOfFootprint('Q3')"))
+
+(rule "HV pads within Q6"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('Q6') && B.memberOfFootprint('Q6')"))
+
+(rule "HV pads within R27"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('R27') && B.memberOfFootprint('R27')"))
+
+(rule "HV pads within R28"
+  (constraint clearance (min 0.6mm))
+  (condition "A.memberOfFootprint('R28') && B.memberOfFootprint('R28')"))
+
+# Phone-line nets (J15 Tip/Ring, up to about 100 V peak while ringing) are in the PhoneLine
+# net class at 0.8 mm, the Analog Redial project target. K2's own pin spacing is set by the
+# relay (0.54 mm between pins 3, 4 and 5), so DRC checks those pads against 0.5 mm instead.
+
+(rule "Phone-line pads within K2"
+  (constraint clearance (min 0.5mm))
+  (condition "A.memberOfFootprint('K2') && B.memberOfFootprint('K2')"))

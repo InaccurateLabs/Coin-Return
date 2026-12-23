@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="590" fill="#ffffff"/>
+<text x="550" y="38" font-size="24" font-weight="bold" text-anchor="middle" fill="#222">2110V coinless board: 7-pin keypad connector</text>
+<text x="550" y="64" font-size="15" text-anchor="middle" fill="#555">Also J3 on the keypad adapter, pin for pin. Pins numbered left to right as in philtel.org's drawing; the pin 1 end of the real board is not checked.</text>
+<g transform="translate(0,-50)">
+<rect x="220" y="250" width="860" height="80" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<text x="220" y="244" font-size="12" fill="#455a64">keypad cable plugs in here</text>
+<circle cx="290" cy="290" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="290" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<line x1="290" y1="275" x2="290" y2="200" stroke="#b9770e" stroke-width="2"/>
+<text x="290" y="170" font-size="17" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW1</text>
+<text x="290" y="192" font-size="14" text-anchor="middle" fill="#b9770e">keys 1 2 3</text>
+<circle cx="410" cy="290" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="410" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<line x1="410" y1="275" x2="410" y2="200" stroke="#b9770e" stroke-width="2"/>
+<text x="410" y="170" font-size="17" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW2</text>
+<text x="410" y="192" font-size="14" text-anchor="middle" fill="#b9770e">keys 4 5 6</text>
+<circle cx="530" cy="290" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="530" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<line x1="530" y1="275" x2="530" y2="200" stroke="#b9770e" stroke-width="2"/>
+<text x="530" y="170" font-size="17" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW3</text>
+<text x="530" y="192" font-size="14" text-anchor="middle" fill="#b9770e">keys 7 8 9</text>
+<circle cx="650" cy="290" r="15" fill="#b9770e" stroke="#b9770e" stroke-width="2"/>
+<text x="650" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<line x1="650" y1="275" x2="650" y2="200" stroke="#b9770e" stroke-width="2"/>
+<text x="650" y="170" font-size="17" text-anchor="middle" fill="#b9770e" font-weight="bold">ROW4</text>
+<text x="650" y="192" font-size="14" text-anchor="middle" fill="#b9770e">keys * 0 #</text>
+<circle cx="770" cy="290" r="15" fill="#a04000" stroke="#a04000" stroke-width="2"/>
+<text x="770" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<line x1="770" y1="275" x2="770" y2="200" stroke="#a04000" stroke-width="2"/>
+<text x="770" y="170" font-size="17" text-anchor="middle" fill="#a04000" font-weight="bold">COL3</text>
+<text x="770" y="192" font-size="14" text-anchor="middle" fill="#a04000">keys 3 6 9 #</text>
+<circle cx="890" cy="290" r="15" fill="#a04000" stroke="#a04000" stroke-width="2"/>
+<text x="890" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<line x1="890" y1="275" x2="890" y2="200" stroke="#a04000" stroke-width="2"/>
+<text x="890" y="170" font-size="17" text-anchor="middle" fill="#a04000" font-weight="bold">COL2</text>
+<text x="890" y="192" font-size="14" text-anchor="middle" fill="#a04000">keys 2 5 8 0</text>
+<circle cx="1010" cy="290" r="15" fill="#a04000" stroke="#a04000" stroke-width="2"/>
+<text x="1010" y="295" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
+<line x1="1010" y1="275" x2="1010" y2="200" stroke="#a04000" stroke-width="2"/>
+<text x="1010" y="170" font-size="17" text-anchor="middle" fill="#a04000" font-weight="bold">COL1</text>
+<text x="1010" y="192" font-size="14" text-anchor="middle" fill="#a04000">keys 1 4 7 *</text>
+<text x="40" y="354" font-size="15" font-weight="bold" fill="#222">Which keypad pin feeds each one</text>
+<line x1="40" y1="369" x2="1060" y2="369" stroke="#cfd8dc" stroke-width="1"/>
+<text x="40" y="395" font-size="14" fill="#333">Protel keypad, DB-25 pin</text>
+<text x="290" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">11</text>
+<text x="410" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">12</text>
+<text x="530" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">25</text>
+<text x="650" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">23</text>
+<text x="770" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#a04000">13</text>
+<text x="890" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#a04000">10</text>
+<text x="1010" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#a04000">22</text>
+<line x1="40" y1="409" x2="1060" y2="409" stroke="#cfd8dc" stroke-width="1"/>
+<text x="40" y="435" font-size="14" fill="#333">Bell keypad, 8-pin pin</text>
+<text x="290" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">7</text>
+<text x="410" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">2</text>
+<text x="530" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">3</text>
+<text x="650" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">5</text>
+<text x="770" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#a04000">4</text>
+<text x="890" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#a04000">8</text>
+<text x="1010" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#a04000">6</text>
+<line x1="40" y1="449" x2="1060" y2="449" stroke="#cfd8dc" stroke-width="1"/>
+<text x="40" y="469" font-size="12" fill="#555">Protel ROW4 is pin 23 (measured 2026-12-10); philtel's wiring drawing shows 24 and leaves 23 unconnected. Bell pin 1 is not connected.</text>
+<circle cx="150" cy="520" r="7" fill="#b9770e"/><text x="166" y="525" font-size="14" fill="#333">Row: pressing a key joins its row to its column (ROW1 = 1 2 3, ROW2 = 4 5 6, ROW3 = 7 8 9, ROW4 = * 0 #)</text>
+<circle cx="150" cy="541" r="7" fill="#a04000"/><text x="166" y="546" font-size="14" fill="#333">Column (COL1 = 1 4 7 *, COL2 = 2 5 8 0, COL3 = 3 6 9 #)</text>
+</g>
+<text x="1050" y="578" font-size="13" text-anchor="end" fill="#777">From philtel.org (2023): not yet checked on a 2110V</text>
+</svg>

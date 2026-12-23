@@ -144,6 +144,18 @@ Sources and assumptions:
 - **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
   to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
+### 2110V keypad connector (7 pins)
+
+![2110V coinless board, 7-pin keypad connector](pics/2110v-keypad-7pin.png)
+
+The 2110V's keypad connector takes the same seven matrix wires as the Protel and Bell keypads,
+in its own order: rows 1-4 on pins 1-4, then COL3, COL2, COL1 on pins 5-7. The diagram also shows
+which Protel DB-25 pin and which Bell 8-pin pin feeds each one; they are the J1, J2 and J3 rows
+of the table above. The order is philtel's: it comes from the jumper he traced between a Bell
+keypad and a 2110V, and has not been checked on a 2110V here. The board's photo
+([2110V.md](2110V.md)) shows seven pins and two empty holes beyond the last one; which end is pin 1
+is not marked in it.
+
 ### Quadrum HD500030D keypad (2 x 8)
 
 The Quadrum payphone's keypad assembly (HD500030D) has a 16-pin, 2 x 8 connector on its board.

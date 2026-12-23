@@ -144,6 +144,14 @@ Sources and assumptions:
 - **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
   to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
+### 2110V board connectors
+
+![The 2110V board's connectors and where each goes on the keypad adapter](pics/2110v-board-connectors.png)
+
+The 2110V's own connectors ([2110V.md](2110V.md) has the details): the adapter's J3, J4, J7 and J8
+plug into its keypad, ringer, hookswitch and handset connectors. Dashed ones were read from the
+photo and G-Tel's listing, and have not been checked with a meter.
+
 ### 2110V keypad connector (7 pins)
 
 ![2110V coinless board, 7-pin keypad connector](pics/2110v-keypad-7pin.png)

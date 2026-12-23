@@ -13,9 +13,10 @@ The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been buil
 ## What changes from v1
 
 - **Cable pin order (J1, J6): 1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**, the same as
-  Analog Redial v6.1 (the boards being made now) and v7's J11, so those take a straight cable. J1 is
-  the right-angle S5B-XH-A, as on v6.1. The first five v6 boards (1 GND ... 5 +5 V) need a reversed
-  cable. Always check that +5 V meets +5 V before plugging in.
+  Analog Redial v6.1 (the boards being made now) and v7's J11, so pin 1 goes to pin 1. J1 is the
+  right-angle S5B-XH-A, as on v6.1. Because both boards' GND pins sit on the right looking into
+  the connector, a flat ribbon between them needs a half twist (see below). Always check that
+  +5 V meets +5 V before plugging in.
 - **Its own 3.3 V regulator** (U5, XC6206P332MR, with C29/C30). On v1 the logic runs from the
   main board's 3.3 V over the cable, and a bad crimp or a clone ESP32 module's small regulator
   left it low. VIO now always comes from U5, fed from +5 V after F1; the host's 3.3 V pin isn't
@@ -42,12 +43,14 @@ The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been buil
   re-space C1 and C9, and move the neighbours. Update the BOM and the docs' "about 41 mm" notes.
 - Still open: J3's footprint is the same as v1's, so the v1 errata (fit the header turned 180°
   from its outline) still applies.
-- **Still open, J1/J6 order (fix in the next spin):** with the coin board's J1 facing the main
-  board's J11 (both boards right side up), GND is on the right of both openings, so the ribbon's
-  wires have to cross: a flat cable puts the main board's GND on the coin board's +5 V. Renumber
-  J1/J6 back to v1's order (**1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V**, GND on the left as seen
-  looking into J1's opening). Then one flat, uncrossed cable (pin 1 to pin 5) fits v6.1, v7 and
-  the first five v6 boards alike, since all of them have J11's GND pin in the same place.
+- **Still open, J1/J6 order (fix in the next spin):** with the two boards facing each other, a flat
+  ribbon with no twist joins the right side of one connector (looking into its opening) to the
+  left side of the other. v2's J1 and v6.1/v7's J11 both have GND (pin 5) on the right, so a
+  pin 1 to pin 1 cable needs a half twist in the ribbon (the colours then match end to end, but
+  the ribbon has to be twisted). Renumber J1/J6 as v1's **1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V**
+  and keep the footprint's rotation: GND is then pin 1, on the left looking into J1, and a
+  reversed (pin 1 to pin 5) ribbon runs flat and untwisted from v6.1 or v7. Checked against the
+  footprints and rotations on 2026-12-22.
 
 ## Files
 

@@ -15,7 +15,8 @@
 
 ## Other open items carried over from v2
 
-- J1/J6 pin order: go back to v1's order (1 GND ... 5 +5 V) so a flat, uncrossed cable fits; see
+- J1/J6 pin order: go back to v1's order (1 GND ... 5 +5 V), keeping the footprint rotation, so a
+  reversed (pin 1 to pin 5) cable lies flat with no twist; see
   [v2's README](../Payphone_coin_board_v2/README.md).
 - J1 part: the BOM lists the Adam Tech 25SH-B-05-TR, not yet checked against the footprint.
 - J3's footprint errata from v1 still applies.

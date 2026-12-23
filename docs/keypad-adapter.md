@@ -1,6 +1,6 @@
 # Keypad adapter board
 
-**Status: v1 schematic and placed (unrouted) PCB, not ordered.** The Protel connector's handset,
+**Status: v1 is routed and ordered (JLCPCB files in the KiCad folder); not built or tested yet.** The Protel connector's handset,
 hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still
 have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project:
 [`Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
@@ -100,8 +100,7 @@ safe picks; for more volume, the 22 mm Mallory at 90 dB, or a real bell on C1.
 
 ![Keypad adapter v1 placement](pics/keypad-adapter-v1-placement.png)
 
-To do on the PCB: Update PCB from Schematic (adds J9 and C1's footprint), route it (two layers; J9, C1 and their tracks carry the line, so keep 0.8 mm from everything else: the PhoneLine net class does this; 0.25 mm tracks for the keypad, 0.4 mm for the handset and
-hookswitch, which carry the loop current), and correct the keypad pin mapping once measured.
+The picture above is the routed v1 board as ordered. J9, C1 and their tracks carry the line, so they keep 0.8 mm from everything else (the PhoneLine net class); the keypad tracks are 0.25 mm and the handset and hookswitch tracks 0.4 mm, since they carry the loop current. Still to do: check the keypad pin mapping with a meter, and fix whatever the first boards show in a v2.
 
 ## Pinouts
 

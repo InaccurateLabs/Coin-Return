@@ -1,7 +1,7 @@
 # Keypad adapter v1 (not finished: do not use)
 
-> ⛔ **Schematic and placed parts only: the PCB isn't routed, and it hasn't been ordered or
-> built.** The keypad pins come from philtel.org and haven't been checked on a real phone yet.
+> ⛔ **Routed and ordered, but not built or tested yet.** The keypad pins come from philtel.org
+> and haven't been checked on a real phone yet.
 
 For a smart payphone (a Protel 7000, for example) whose own controller has to come out so the
 coin board can run the coins: this board connects the phone's keypad (DB-25), hookswitch and

@@ -1,7 +1,8 @@
 **Home** · [Phones & relays](docs/phones.md) · [Hardware v1](docs/hardware-coin-board.md) · [Hardware v2](docs/hardware-coin-board-v2.md) · [Build v2](docs/build-coin-board-v2.md) · [Firmware](docs/payphone-firmware.md)
 
-<h1 align="center">Coin Return</h1>
-<!-- Logo: pick one from docs/assets/logo-options/ and put it here -->
+<h1 align="center">
+  <img src="docs/assets/logo.svg" alt="Coin Return" width="480">
+</h1>
 
 <p align="center">
   <b>Put real coins back into a real payphone.</b><br>
@@ -42,10 +43,9 @@ What the board does:
 It is open source (MIT license): the KiCad hardware, the firmware and these docs are all here,
 and meant to be modified for the phone you have.
 
-![Coin board v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
+![The Coin Return v1 board](docs/pics/coin-board-v1.jpg)
 
-*Coin board v1 mounted in a GTE / Quadrum payphone on a 3D-printed bracket
-(`HB-1301-B_phone_board/Mounting_bracket/`).*
+*Coin Return v1: the high-voltage supply, polarity relay and coin switch inputs.*
 
 <p align="center">
   <img src="docs/assets/video-placeholder.svg" alt="Video of the coin board working: coming soon" width="480"><br>
@@ -70,6 +70,11 @@ and meant to be modified for the phone you have.
 
 It is designed for **standard coin switches** and a **coin relay**, as found in many single-slot
 payphones.
+
+Here is v1 in the first phone, a GTE / Quadrum, on a 3D-printed bracket
+(`HB-1301-B_phone_board/Mounting_bracket/`), wired to the phone's coin switches and coin relay:
+
+![Coin board v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
 
 **Coin switches:** plain contacts that close for a moment as a coin passes. The board reads
 direct coin switches like these, one per coin value.

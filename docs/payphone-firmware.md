@@ -5,7 +5,7 @@ board works on any Analog Redial board. Items marked **[verify]** are from memor
 need checking against a real phone. The coin board and the whole tab run the
 project's first payphone (GTE / Quadrum style, coin board v1 on a v6 board, since
 2026-11-15); coin tones have not been heard from a real phone yet. What each phone
-model needs is collected in [the payphone types](../README.md#payphone-types).
+model needs is collected in [the payphone types](phones.md#payphone-types).
 
 The tab has three panes, `?sub=settings` (the default; `sub=all` shows every card),
 `log` and `bringup`, each building only its own cards.
@@ -42,7 +42,7 @@ nobody has tried.
 The table is `components/payphone/payphone_types.c` (plain data, host-tested by
 `test/host/test_payphone_types.c`): `HOUSINGS[]`, `INSIDES[]` and `KNOWN[]`, the
 measured phones. The categories and what each needs are in
-[the payphone types](../README.md#payphone-types). The choice is stored as two bytes
+[the payphone types](phones.md#payphone-types). The choice is stored as two bytes
 appended to `payphone_cfg_t`.
 
 ## The tab

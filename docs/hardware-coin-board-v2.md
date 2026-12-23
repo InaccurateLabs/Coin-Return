@@ -331,10 +331,12 @@ voltage are the short ones from J2 or J11 to the relay.
 > on the unpowered cable. A cable the wrong way round puts 5 V on the coin board's ground and can
 > damage both boards. The v6 and v6.1 silkscreens both read "v6"; a right-angle J11 is a v6.1.
 
-On a flat ribbon, both kinds of cable cross their wires: with the two boards right side up and
-the coin board's J1 facing the main board's J11, GND is on the right of both openings, so a wire
-that leaves the main board's GND arrives at the coin board's +5 V unless the cable crosses over.
-A flat, uncrossed ribbon does not work with v2 on any of these main boards.
+**A flat ribbon needs a half twist with v2.** Looking into the opening of J1 and of v6.1/v7's J11,
+GND (pin 5) is on the right of both. With the boards facing each other, an untwisted ribbon joins
+the right side of one connector to the left side of the other, so a pin 1 to pin 1 cable would
+put the main board's GND on the coin board's +5 V unless you give the ribbon a half twist (the
+wire colours then match at both ends). A coin board with GND on pin 1, like v1, takes a reversed
+cable (pin 1 to pin 5) that lies flat.
 
 JST XH headers are keyed, so the plug only goes in one way, and a ready-made cable joins either
 pin 1 to pin 1 ("same direction") or pin 1 to pin 5 ("reverse direction"). Pin numbers decide

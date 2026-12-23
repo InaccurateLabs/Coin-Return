@@ -25,6 +25,8 @@ collects or returns the coins by firing the phone's coin relay.
 | [docs/payphone-firmware.md](docs/payphone-firmware.md) | the firmware: the Payphone tab (coin tones, coin required, messages, log) and the coin board's driver |
 | [docs/protel-7000.md](docs/protel-7000.md) | the second phone, a Protel 7000: its chassis, coin relay, diagnostic codes, and running it with or without its own board |
 
+Bought an assembled v1? Start with [wiring and bring-up](docs/coin-board-v1-assembled.md).
+
 Public board references: [v1](docs/hardware-coin-board.md) ([build](docs/build-coin-board.md)),
 [v2](docs/hardware-coin-board-v2.md) ([build](docs/build-coin-board-v2.md)).
 

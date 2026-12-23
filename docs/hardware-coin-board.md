@@ -121,7 +121,7 @@ The payphone has two separate cables for this board: a 4-wire one from the coin 
 
 | Ref | Part | Pins |
 |---|---|---|
-| **J6** | 5-pin header, 2.54 mm | **1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V**: the same pin numbers as v6's J11, so the cable is wired pin 1 to pin 1 |
+| **J6** | 5-pin header, 2.54 mm | **1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V**: the same pin numbers as the first five v6 boards' J11 (straight cable). **v6.1 and v7 number J11 the other way round and need a reversed cable** ([section 7](#7-the-cable-to-the-main-board)) |
 | **J1** | JST XH 5-pin | the same five signals, in parallel with J6: fit whichever suits your cable |
 | **J2** | Molex KK 396, 3-pin | **coin relay cable** (HD550002C): 1 green, 2 red (not connected), 3 white |
 | **J11** | 3-pin screw terminal, 5.08 mm | the coin relay instead of J2: 1 coil A, 2 common (two-coil relays only, see J10), 3 coil B |
@@ -246,6 +246,20 @@ fires.
 
 The cable carries only 5 V, VIO, GND, SDA and SCL. The only wires with high voltage are the
 short ones from J2 or J11 to the relay.
+
+> **Which way round:** coin board v1 is numbered like the first five v6 boards (vertical J11):
+> a **straight** cable. Analog Redial **v6.1 and v7** (right-angle J11) number it the other way
+> round: a **reversed** cable (1 to 5, 2 to 4, 3 to 3). A cable the wrong way round puts 5 V on
+> the coin board's ground. Before you plug in, check that +5 V meets +5 V (J1/J6 pin 5) and GND
+> meets GND (pin 1).
+
+| Coin board v1 J1/J6 | Signal | v6 J11 (first five) | v6.1 / v7 J11 |
+|---|---|---|---|
+| 1 | GND | 1 | 5 |
+| 2 | SCL | 2 | 4 |
+| 3 | SDA | 3 | 3 |
+| 4 | VIO | 4 | 2 |
+| 5 | +5 V | 5 | 1 |
 
 - **Up to about 1 m** works at the firmware's 100 kHz I²C speed.
 - **Twist SDA and SCL each with a ground wire,** or use shielded pairs, so the cable doesn't

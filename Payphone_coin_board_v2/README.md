@@ -12,11 +12,12 @@ The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been buil
 
 ## What changes from v1
 
-- **Cable pin order (J1, J6): 1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**, the same as
-  Analog Redial v6.1 (the boards being made now) and v7's J11, so pin 1 goes to pin 1. J1 is the
-  right-angle S5B-XH-A, as on v6.1. Because both boards' GND pins sit on the right looking into
-  the connector, a flat ribbon between them needs a half twist (see below). Always check that
-  +5 V meets +5 V before plugging in.
+- **Cable pin order:** J6 (the 2.54 mm header) is **1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL,
+  5 GND**, the same as Analog Redial v6.1's and v7's J11. J1 is fitted as a **vertical** JST XH
+  (B5B-XH-A) turned 180° on the same pads, so its pin 1 is the GND pad: **J1 is 1 GND, 2 SCL, 3 SDA,
+  4 3.3 V (not connected), 5 +5 V**, v1's order. A flat ribbon from J1 to a v6.1 or v7 J11 is then a
+  **reversed** cable (pin 1 to pin 5) with no twist. Always check that +5 V meets +5 V before
+  plugging in.
 - **Its own 3.3 V regulator** (U5, XC6206P332MR, with C29/C30). On v1 the logic runs from the
   main board's 3.3 V over the cable, and a bad crimp or a clone ESP32 module's small regulator
   left it low. VIO now always comes from U5, fed from +5 V after F1; the host's 3.3 V pin isn't
@@ -43,14 +44,14 @@ The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been buil
   re-space C1 and C9, and move the neighbours. Update the BOM and the docs' "about 41 mm" notes.
 - Still open: J3's footprint is the same as v1's, so the v1 errata (fit the header turned 180°
   from its outline) still applies.
-- **Still open, J1/J6 order (fix in the next spin):** with the two boards facing each other, a flat
-  ribbon with no twist joins the right side of one connector (looking into its opening) to the
-  left side of the other. v2's J1 and v6.1/v7's J11 both have GND (pin 5) on the right, so a
-  pin 1 to pin 1 cable needs a half twist in the ribbon (the colours then match end to end, but
-  the ribbon has to be twisted). Renumber J1/J6 as v1's **1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V**
-  and keep the footprint's rotation: GND is then pin 1, on the left looking into J1, and a
-  reversed (pin 1 to pin 5) ribbon runs flat and untwisted from v6.1 or v7. Checked against the
-  footprints and rotations on 2026-12-22.
+- **J1 on the ordered boards:** the copper and the silkscreen are the right-angle S5B-XH-A's. The
+  fitted part is a vertical B5B-XH-A turned 180° (2026-12-23), so the board's square pad 1 (the
+  +5 V end) takes the connector's pin 5, and the connector's pin 1 goes on the GND pad. The KiCad
+  files show it that way (footprint rotated, J1's pins renumbered, same copper). Why: with the boards
+  facing each other, a flat ribbon joins the right side of one connector to the left side of the
+  other, and GND was on the right of both, so a pin 1 to pin 1 cable needed a half twist. Checked
+  against the footprints and rotations on 2026-12-22. The v2 fab files in `jlcpcb/` are still the
+  ones ordered. J6 keeps its +5 V on pin 1, so J1 and J6 are numbered opposite ways: use one.
 
 ## Files
 

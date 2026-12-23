@@ -27,7 +27,7 @@ The Coin Return board connects a payphone's coin mechanism to Analog Redial. It 
 4. **Talks to the main board over I²C**, on a 5-wire cable. The high voltage never goes down
    that cable: it exists only on the coin board and on the short wires to the coin relay.
 
-It plugs into Analog Redial's **J11** I²C accessory header with a straight cable on v6.1 (the
+It plugs into Analog Redial's **J11** I²C accessory header with a cable on v6.1 (the
 boards being made now) and v7. Before plugging in, check that the main board's +5 V pin meets the
 coin board's +5 V pin (see [the cable](#8-the-cable-to-the-main-board)).
 
@@ -38,8 +38,8 @@ the first power-up and bring-up.
 
 | | v1 | v2 |
 |---|---|---|
-| **Cable pin order (J1, J6)** | 1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V (matches the first five v6 boards' J11) | **1 +5 V, 2 3.3 V (not used), 3 SDA, 4 SCL, 5 GND** (matches v6.1 and v7's J11) |
-| **J1** | vertical JST XH (B5B-XH-A) | **right-angle** 2.50 mm XH-style header (Adam Tech 25SH-B-05-TR; JST S5B-XH-A as on v6.1's J11 also fits) |
+| **Cable pin order (J1, J6)** | 1 GND, 2 SCL, 3 SDA, 4 VIO, 5 +5 V (matches the first five v6 boards' J11) | **J1** (vertical, fitted turned 180°): 1 GND, 2 SCL, 3 SDA, 4 3.3 V (not used), 5 +5 V, like v1. **J6**: 1 +5 V, 2 3.3 V (not used), 3 SDA, 4 SCL, 5 GND (v6.1 and v7's J11 order) |
+| **J1** | vertical JST XH (B5B-XH-A) | same part, **fitted turned 180°** so its pin 1 is the GND pad (the pads are the right-angle S5B-XH-A's, same positions and sizes) |
 | **Logic supply (VIO)** | taken from the main board over the cable | made on the board by **U5** (3.3 V regulator) from the 5 V input. The main board's 3.3 V pin isn't connected |
 | **HV capacitor** | C1, 220 µF 200 V, 18 mm | **C1 + C9**, two 120 µF 200 V, 10 mm, in parallel (240 µF) |
 | **Ground start** | none | **K2** relay grounds Tip (from U1 P7), **U6** (LM393) detects Ring grounded; both on **J15** (Tip, GND, Ring) |
@@ -109,11 +109,11 @@ using this board or following this page. See the note in the repository's
 
 ```
  Analog Redial (J11)                   COIN BOARD v2
- +5V  --- J1/J6.1 --> F1 --> [stage 1: 5 V -> 20 V] --> [stage 2: 20 V -> HV] --> C1 + C9 (52-119 V)
+ +5V  --- J1.5 / J6.1 --> F1 --> [stage 1: 5 V -> 20 V] --> [stage 2: 20 V -> HV] --> C1 + C9 (52-119 V)
                          +-> U5 3.3 V regulator = VIO      ^ J14, J7-J9                  |
- SDA  --- J1/J6.3 --+                                                                    |
- SCL  --- J1/J6.4 --+--> U1 TCA9534A (0x39): EN_HV, POL --> K1 polarity relay <---------+
- GND  --- J1/J6.5   |                        FIRE --> Q3 firing switch --> R26 --> GND
+ SDA  --- J1.3 / J6.3 --+                                                                    |
+ SCL  --- J1.2 / J6.4 --+--> U1 TCA9534A (0x39): EN_HV, POL --> K1 polarity relay <---------+
+ GND  --- J1.1 / J6.5 |                        FIRE --> Q3 firing switch --> R26 --> GND
                     |                        quarter, dime, nickel <-- J3 / J12
                     |                        P0 <-- J16 <-- coin 4 (J12) or U6 Ring detector
                     |                        P7 (GS) --> Q7 --> K2: Tip to GND (J15)
@@ -148,8 +148,8 @@ The payphone has two separate cables for this board: a 4-wire one from the coin 
 
 | Ref | Part | Pins |
 |---|---|---|
-| **J1** | XH-style 5-pin, right-angle (Adam Tech 25SH-B-05-TR, or JST S5B-XH-A) | **1 +5 V, 2 3.3 V (not connected), 3 SDA, 4 SCL, 5 GND**: the main board cable |
-| **J6** | 5-pin header, 2.54 mm | the same five signals, in parallel with J1: fit whichever suits your cable |
+| **J1** | JST XH 5-pin, vertical (B5B-XH-A), fitted turned 180° | **1 GND, 2 SCL, 3 SDA, 4 3.3 V (not connected), 5 +5 V**: the main board cable. The board's square pad 1 is the +5 V end, which takes the connector's pin 5 |
+| **J6** | 5-pin header, 2.54 mm | the same five signals in parallel with J1, but numbered the other way: **1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND**. Fit J1 or J6, not both |
 | **J2** | Molex KK 396, 3-pin | **coin relay cable** (HD550002C): 1 green, 2 red (not connected), 3 white |
 | **J11** | 3-pin screw terminal, 5.08 mm | the coin relay instead of J2: 1 coil A, 2 common (two-coil relays only, see J10), 3 coil B |
 | **J3** | Molex KK 396, 4-pin | **coin switch cable**: 1 blue nickel, 2 red dime, 3 white quarter, 4 green common |
@@ -194,8 +194,8 @@ only to use the board with a host that has none.
 
 **VIO is made on the board.** U5 makes 3.3 V from the 5 V input, after F1, and U1, U4, U6 and the
 LEDs run from it. On v1 the logic ran from the main board's 3.3 V over the cable, and a poor crimp
-or a clone ESP32 module's small regulator could pull it low. The main board's 3.3 V pin (J1/J6
-pin 2) is on the connector but not connected to anything. The I²C lines work at 3.3 V, which
+or a clone ESP32 module's small regulator could pull it low. The main board's 3.3 V pin (J1 pin 4,
+J6 pin 2) is on the connector but not connected to anything. The I²C lines work at 3.3 V, which
 suits Analog Redial and any other 3.3 V host. A 5 V-only host needs a level shifter.
 
 ## 4. The high-voltage supply
@@ -321,22 +321,21 @@ Ring voltage is in the `ain3_mv` field of `http://<board>/api/payphone`.
 The cable carries only 5 V, 3.3 V (unused here), GND, SDA and SCL. The only wires with high
 voltage are the short ones from J2 or J11 to the relay.
 
-| Main board | J11 pin order | Cable |
-|---|---|---|
-| Analog Redial **v6.1** (the boards being made now; right-angle J11) and **v7** | 1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND | **straight**: pin 1 to pin 1 |
-| Analog Redial **v6**, the first five boards (vertical J11) | 1 GND, 2 SCL, 3 SDA, 4 3.3 V, 5 +5 V | **reversed**: pin 1 to pin 5, 2 to 4, 3 to 3, 4 to 2, 5 to 1 |
+| Main board | J11 pin order | Cable to J1 (vertical, turned 180°) | Cable to J6 |
+|---|---|---|---|
+| Analog Redial **v6.1** (the boards being made now; right-angle J11) and **v7** | 1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND | **reversed**: pin 1 to pin 5, 2 to 4, 3 to 3, 4 to 2, 5 to 1 | straight: pin 1 to pin 1 |
 
-> ⚠️ **Before you plug in, verify the +5 V side:** the wire on the main board's J11 +5 V pin must
-> land on the coin board's +5 V pin (J1/J6 pin 1), and GND on GND (pin 5). Check with a meter
-> on the unpowered cable. A cable the wrong way round puts 5 V on the coin board's ground and can
-> damage both boards. The v6 and v6.1 silkscreens both read "v6"; a right-angle J11 is a v6.1.
+> ⚠️ **Before you plug in, verify the +5 V side:** the main board's J11 +5 V wire must land on the
+> coin board's +5 V pin (**J1 pin 5**, or J6 pin 1), and GND on GND (J1 pin 1, or J6 pin 5). Check
+> with a meter on the unpowered cable. **A straight (pin 1 to pin 1) cable on J1 puts 5 V on the
+> coin board's ground** and can damage both boards, so don't reuse a cable made for the earlier
+> numbering. The v6 and v6.1 silkscreens both read "v6"; a right-angle J11 is a v6.1.
 
-**A flat ribbon needs a half twist with v2.** Looking into the opening of J1 and of v6.1/v7's J11,
-GND (pin 5) is on the right of both. With the boards facing each other, an untwisted ribbon joins
-the right side of one connector to the left side of the other, so a pin 1 to pin 1 cable would
-put the main board's GND on the coin board's +5 V unless you give the ribbon a half twist (the
-wire colours then match at both ends). A coin board with GND on pin 1, like v1, takes a reversed
-cable (pin 1 to pin 5) that lies flat.
+**Why J1 is turned 180°.** Looking into the opening of the old right-angle J1 and of v6.1/v7's
+J11, GND (pin 5) was on the right of both. With the boards facing each other, an untwisted ribbon
+joins the right side of one connector to the left side of the other, so a pin 1 to pin 1 cable
+needed a half twist. Turning J1 so its pin 1 is GND makes the cable a reversed one (pin 1 to
+pin 5) that lies flat with no twist, as on coin board v1.
 
 JST XH headers are keyed, so the plug only goes in one way, and a ready-made cable joins either
 pin 1 to pin 1 ("same direction") or pin 1 to pin 5 ("reverse direction"). Pin numbers decide

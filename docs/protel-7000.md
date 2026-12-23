@@ -2,7 +2,7 @@
 
 A smart (COCOT) payphone on a Protel model 7000 electronic chassis, bought 2026-12. It's on
 line 1 of the bench fixture board ("electrical", J8). Anything not measured yet is marked
-**[verify]**. The summary rows for this phone are in [../README.md](../README.md#payphone-types).
+**[verify]**. The summary rows for this phone are in [../README.md](phones.md#payphone-types).
 
 ![Inside the phone: Protel chassis on the left, coin relay and coin switches on the right](pics/protel7000_inside.jpg)
 

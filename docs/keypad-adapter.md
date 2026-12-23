@@ -68,6 +68,8 @@ the coil, Ring: the capacitor passes the 20-30 Hz ringing and blocks the DC loop
 bell only rings and doesn't hold the line. The capacitor must be non-polarised and rated 250 V or
 more.
 
+**v1's silkscreen reads "0.47uF" on C1, but fit 1 µF** (the schematic value text was never changed before the order). For v2, change the value text to 1uF, or leave the value off the silkscreen.
+
 **C1's value:** 0.47 µF is the traditional value (a Western Electric 500's network uses about
 0.45 µF), sized for a phone company line's 75-90 V ringing. Analog Redial rings at about 60 V, so
 the board uses **1 µF**: the capacitor sets most of the ringing current, and 1 µF passes about

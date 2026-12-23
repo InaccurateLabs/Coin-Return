@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="920" viewBox="0 0 1100 920" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="920" fill="#ffffff"/>
+<text x="550" y="38" font-size="24" font-weight="bold" text-anchor="middle" fill="#222">2110V coinless board (Joiwo R84-2110-00): connectors</text>
+<text x="550" y="64" font-size="15" text-anchor="middle" fill="#555">The board as in the photo (parts side up, keypad connector at the bottom edge), and where each connector goes on the keypad adapter.</text>
+<rect x="300" y="120" width="500" height="500" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<ellipse cx="430" cy="180" rx="9" ry="16" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<ellipse cx="690" cy="180" rx="9" ry="16" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<ellipse cx="380" cy="530" rx="9" ry="16" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<ellipse cx="700" cy="530" rx="9" ry="16" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<rect x="490" y="310" width="50" height="130" rx="3" fill="#cfd8dc" stroke="#9aa0a6" stroke-width="1"/>
+<text x="515.0" y="379.0" font-size="11" text-anchor="middle" fill="#607d8b">UTC1062A</text>
+<rect x="500" y="450" width="130" height="34" rx="3" fill="#cfd8dc" stroke="#9aa0a6" stroke-width="1"/>
+<text x="565.0" y="471.0" font-size="11" text-anchor="middle" fill="#607d8b">W91434</text>
+<rect x="450" y="180" width="110" height="24" rx="3" fill="#cfd8dc" stroke="#9aa0a6" stroke-width="1"/>
+<text x="505.0" y="196.0" font-size="11" text-anchor="middle" fill="#607d8b">74HC393</text>
+<rect x="450" y="145" width="110" height="24" rx="3" fill="#cfd8dc" stroke="#9aa0a6" stroke-width="1"/>
+<text x="505.0" y="161.0" font-size="11" text-anchor="middle" fill="#607d8b">CD40..</text>
+<rect x="738" y="250" width="80" height="90" rx="4" fill="#ffffff" stroke="#c0392b" stroke-width="2.5"/>
+<text x="778" y="300" font-size="12" text-anchor="middle" fill="#c0392b">RJ11</text>
+<rect x="750" y="410" width="62" height="70" rx="4" fill="#ffffff" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="770" cy="430" r="5" fill="#c0392b"/>
+<circle cx="770" cy="460" r="5" fill="#c0392b"/>
+<line x1="818" y1="295" x2="850" y2="295" stroke="#c0392b" stroke-width="2"/>
+<line x1="812" y1="445" x2="850" y2="445" stroke="#c0392b" stroke-width="2"/>
+<text x="850" y="278" font-size="16" font-weight="bold" text-anchor="start" fill="#c0392b">LINE: RJ11</text>
+<text x="850" y="298" font-size="14" text-anchor="start" fill="#444">to an Analog Redial line jack</text>
+<text x="850" y="420" font-size="16" font-weight="bold" text-anchor="start" fill="#c0392b">LINE: 2-way screw terminal</text>
+<text x="850" y="440" font-size="14" text-anchor="start" fill="#444">in parallel with the RJ11</text>
+<text x="850" y="458" font-size="14" text-anchor="start" fill="#444">(bridge rectifier on the board, so</text>
+<text x="850" y="476" font-size="14" text-anchor="start" fill="#444">probably either way round)</text>
+<rect x="752" y="116" width="34" height="22" rx="4" fill="#ffffff" stroke="#17a589" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="762" cy="127" r="5" fill="#17a589"/>
+<circle cx="776" cy="127" r="5" fill="#17a589"/>
+<line x1="786" y1="127" x2="850" y2="180" stroke="#17a589" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="850" y="168" font-size="16" font-weight="bold" text-anchor="start" fill="#17a589">RINGER output, 2-pin</text>
+<text x="850" y="188" font-size="14" text-anchor="start" fill="#444">adapter J4; drives the 2110V</text>
+<text x="850" y="206" font-size="14" text-anchor="start" fill="#444">ringer board. Function inferred</text>
+<text x="850" y="224" font-size="14" text-anchor="start" fill="#444">from G-Tel's listing</text>
+<rect x="330" y="116" width="34" height="22" rx="4" fill="#ffffff" stroke="#7d3c98" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="340" cy="127" r="5" fill="#7d3c98"/>
+<circle cx="354" cy="127" r="5" fill="#7d3c98"/>
+<line x1="330" y1="127" x2="252" y2="140" stroke="#7d3c98" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="244" y="124" font-size="16" font-weight="bold" text-anchor="end" fill="#7d3c98">VOLUME, 2-pin</text>
+<text x="244" y="144" font-size="14" text-anchor="end" fill="#444">Protel V1 (DB-25 pin 5)?</text>
+<text x="244" y="162" font-size="14" text-anchor="end" fill="#444">inferred, not checked</text>
+<rect x="320" y="205" width="52" height="28" rx="4" fill="#ffffff" stroke="#9aa0a6" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="334" cy="219" r="4" fill="#9aa0a6"/>
+<circle cx="346" cy="219" r="4" fill="#9aa0a6"/>
+<circle cx="358" cy="219" r="4" fill="#9aa0a6"/>
+<line x1="320" y1="219" x2="252" y2="232" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="244" y="216" font-size="16" font-weight="bold" text-anchor="end" fill="#455a64">RX-SW, 3 switches</text>
+<text x="244" y="236" font-size="14" text-anchor="end" fill="#444">earpiece volume (G-Tel)</text>
+<rect x="288" y="280" width="62" height="190" rx="4" fill="#ffffff" stroke="#2471a3" stroke-width="2.5"/>
+<circle cx="310" cy="305" r="5" fill="#2471a3"/>
+<circle cx="310" cy="305" r="5" fill="#2471a3"/>
+<circle cx="310" cy="305" r="5" fill="#2471a3"/>
+<circle cx="310" cy="305" r="5" fill="#2471a3"/>
+<circle cx="310" cy="305" r="9" fill="#ffffff" stroke="#2471a3" stroke-width="2"/><line x1="304" y1="305" x2="316" y2="305" stroke="#2471a3" stroke-width="2"/>
+<circle cx="310" cy="350" r="9" fill="#ffffff" stroke="#2471a3" stroke-width="2"/><line x1="304" y1="350" x2="316" y2="350" stroke="#2471a3" stroke-width="2"/>
+<circle cx="310" cy="395" r="9" fill="#ffffff" stroke="#2471a3" stroke-width="2"/><line x1="304" y1="395" x2="316" y2="395" stroke="#2471a3" stroke-width="2"/>
+<circle cx="310" cy="440" r="9" fill="#ffffff" stroke="#2471a3" stroke-width="2"/><line x1="304" y1="440" x2="316" y2="440" stroke="#2471a3" stroke-width="2"/>
+<line x1="288" y1="375" x2="252" y2="375" stroke="#2471a3" stroke-width="2"/>
+<text x="244" y="342" font-size="16" font-weight="bold" text-anchor="end" fill="#2471a3">HANDSET, 4 screw terminals</text>
+<text x="244" y="362" font-size="14" text-anchor="end" fill="#444">adapter J8: R1 yellow, R2 black,</text>
+<text x="244" y="380" font-size="14" text-anchor="end" fill="#444">T1 red, T2 green (receiver pair,</text>
+<text x="244" y="398" font-size="14" text-anchor="end" fill="#444">transmitter pair). The TX- terminal</text>
+<text x="244" y="416" font-size="14" text-anchor="end" fill="#444">is the board's ground (philtel)</text>
+<rect x="314" y="488" width="22" height="34" rx="4" fill="#ffffff" stroke="#9aa0a6" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="314" y1="505" x2="252" y2="515" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="244" y="500" font-size="16" font-weight="bold" text-anchor="end" fill="#455a64">3-pin jumper by the handset</text>
+<text x="244" y="520" font-size="14" text-anchor="end" fill="#444">microphone level (G-Tel) [verify]</text>
+<rect x="314" y="545" width="52" height="28" rx="4" fill="#ffffff" stroke="#9aa0a6" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="328" cy="559" r="4" fill="#9aa0a6"/>
+<circle cx="340" cy="559" r="4" fill="#9aa0a6"/>
+<circle cx="352" cy="559" r="4" fill="#9aa0a6"/>
+<line x1="314" y1="559" x2="252" y2="575" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="244" y="560" font-size="16" font-weight="bold" text-anchor="end" fill="#455a64">lower DIP, 3 switches</text>
+<text x="244" y="580" font-size="14" text-anchor="end" fill="#444">microphone volume (G-Tel)</text>
+<rect x="496" y="558" width="114" height="40" rx="4" fill="#ffffff" stroke="#b9770e" stroke-width="2.5"/>
+<circle cx="510.0" cy="578" r="5" fill="#b9770e"/>
+<circle cx="524.4" cy="578" r="5" fill="#b9770e"/>
+<circle cx="538.8" cy="578" r="5" fill="#b9770e"/>
+<circle cx="553.2" cy="578" r="5" fill="#b9770e"/>
+<circle cx="567.6" cy="578" r="5" fill="#b9770e"/>
+<circle cx="582.0" cy="578" r="5" fill="#b9770e"/>
+<circle cx="596.4" cy="578" r="5" fill="#b9770e"/>
+<line x1="553" y1="598" x2="560" y2="684" stroke="#b9770e" stroke-width="2"/>
+<text x="560" y="704" font-size="16" font-weight="bold" text-anchor="middle" fill="#b9770e">KEYPAD, 7-pin</text>
+<text x="560" y="724" font-size="14" text-anchor="middle" fill="#444">adapter J3, pin for pin</text>
+<text x="560" y="742" font-size="14" text-anchor="middle" fill="#444">pins 1-4 ROW1-4, 5-7 COL3-1</text>
+<text x="560" y="760" font-size="14" text-anchor="middle" fill="#444">(pin 1 end not checked)</text>
+<rect x="665" y="562" width="34" height="30" rx="4" fill="#ffffff" stroke="#1e8449" stroke-width="2.5"/>
+<circle cx="675" cy="577" r="5" fill="#1e8449"/>
+<circle cx="689" cy="577" r="5" fill="#1e8449"/>
+<line x1="682" y1="592" x2="800" y2="684" stroke="#1e8449" stroke-width="2"/>
+<text x="800" y="704" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e8449">HOOKSWITCH, 2-pin</text>
+<text x="800" y="724" font-size="14" text-anchor="middle" fill="#444">adapter J7: H1, H2</text>
+<text x="800" y="742" font-size="14" text-anchor="middle" fill="#444">(Protel DB-25 pins 8, 20)</text>
+<rect x="410" y="570" width="18" height="22" rx="4" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="438" y="570" width="18" height="22" rx="4" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="466" y="570" width="18" height="22" rx="4" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="438" y1="594" x2="340" y2="684" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="340" y="704" font-size="16" font-weight="bold" text-anchor="middle" fill="#455a64">A-KEY, M1-M3 pads</text>
+<text x="340" y="724" font-size="14" text-anchor="middle" fill="#444">one-touch and memory keys</text>
+<text x="340" y="742" font-size="14" text-anchor="middle" fill="#444">(G-Tel's listing): not used</text>
+<circle cx="60" cy="810" r="7" fill="#c0392b"/><text x="76" y="815" font-size="14" fill="#333">Phone line (24-56 V DC, more while ringing)</text>
+<circle cx="60" cy="831" r="7" fill="#2471a3"/><text x="76" y="836" font-size="14" fill="#333">Handset: receiver and transmitter pairs</text>
+<circle cx="60" cy="852" r="7" fill="#b9770e"/><text x="76" y="857" font-size="14" fill="#333">Keypad matrix (see the 7-pin pinout diagram)</text>
+<circle cx="600" cy="810" r="7" fill="#1e8449"/><text x="616" y="815" font-size="14" fill="#333">Hookswitch</text>
+<circle cx="600" cy="831" r="7" fill="#7d3c98"/><text x="616" y="836" font-size="14" fill="#333">Volume (inferred)</text>
+<circle cx="600" cy="852" r="7" fill="#17a589"/><text x="616" y="857" font-size="14" fill="#333">Ringer output (inferred)</text>
+<rect x="53" y="873" width="14" height="14" rx="2" fill="#ffffff" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="3 2"/><text x="76" y="885" font-size="14" fill="#333">Dashed outline: read from the photo and G-Tel's listing, not checked with a meter</text>
+<text x="1050" y="908" font-size="13" text-anchor="end" fill="#777">Layout from the photo in 2110V.md; keypad pins from philtel.org (2023)</text>
+</svg>

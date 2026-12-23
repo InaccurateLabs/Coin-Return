@@ -10,8 +10,8 @@ returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones 
 
 ## What it does
 
-- **Talks I²C** to the main board (address 0x39, TCA9534A expander U1) over a cable to v6's
-  J11 accessory header.
+- **Talks I²C** to the main board (address 0x39, TCA9534A expander U1) over a cable to the
+  J11 accessory header: straight to the first five v6 boards, **reversed to v6.1 and v7**.
 - **Makes the relay voltage in two stages:** 5 V to 20 V (U2, MC34063), then 20 V up to
   52-119 V (U3, UC3843), set by a shunt on the HV header. The voltage is stored in C1.
 - **Fires the coin relay** either way: K1 picks the polarity (collect or return) and Q3
@@ -31,6 +31,8 @@ returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones 
 
 ## Docs
 
+- [Assembled board: wiring and bring-up](../docs/coin-board-v1-assembled.md): for a board
+  that arrives built, including the cable to Analog Redial v6, v6.1 and v7
 - [Build guide](../docs/build-coin-board.md): parts to order, step by step, with photos
 - [Board reference](../docs/hardware-coin-board.md): connectors, settings, safety
 - [Design, wiring and parts](../docs/coin-board.md): how it works, pin by pin, and what the

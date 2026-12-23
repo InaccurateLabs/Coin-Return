@@ -188,7 +188,10 @@ tested and ready to run.
 ### Step 1: I²C and idle readings (no relay, no shunts)
 
 1. **Leave J14, J7-J9 and J10 without shunts.** Don't connect the relay yet.
-2. Connect the 5-wire cable to the main board's J11 (or J6 to a header).
+2. Connect the 5-wire cable to the main board's J11 (or J6 to a header). **Straight cable for
+   the first five v6 boards, reversed for v6.1 and v7**
+   ([pinout](hardware-coin-board.md#7-the-cable-to-the-main-board)): check with a meter that
+   +5 V meets +5 V (pin 5 here) and GND meets GND (pin 1 here) before powering up.
 3. Power the board from a current-limited 5 V supply. **Nothing should get warm.**
 4. On the Payphone tab → Settings, turn on the Payphone features, pick the phone on the
    **Phone type** card, and tick **"A coin board is installed"**.

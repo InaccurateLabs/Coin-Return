@@ -90,9 +90,9 @@ In this phone's photos both brown wires end at **A** and **E**, and nothing runs
 - [x] Take the brown wire off **E**. Measure from it to terminal **A**: this is the pickup alone. Measured: **22.5 Ω**.
 - [x] Measure **A** to **E**: the electromagnet alone. Measured: **96 Ω**.
 - [x] Find the right finger for the brown wire: the bottom one of the five, with the **two black wires**, next to the red one. It reads near 0 Ω to the **Y** finger (yellow wire) with the dial at rest, and opens in pulses as the dial returns.
-- [ ] That finger reads **open to the case**.
-- [ ] Connect the freed brown wire to that finger's screw.
-- [ ] Measure the case to **L1**, **L2 / Y** and the **BK post**: all open. The case must never be part of the phone circuit, because ringing puts about 90 V peak on the line.
+- [x] That finger reads **open to the case**.
+- [x] Connect the freed brown wire to that finger's screw.
+- [x] Measure the case to **L1**, **L2 / Y** and the **BK post**: all open. The case must never be part of the phone circuit, because ringing puts about 90 V peak on the line.
 - [ ] Route the new wires clear of the case and the coin path.
 - [x] Plug in, lift the handset, dial 211 and drop a coin: the bell is in the recording (a nickel rings at 1184 Hz), though too quiet to notice in the receiver.
 

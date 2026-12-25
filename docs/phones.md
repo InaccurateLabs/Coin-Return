@@ -22,7 +22,7 @@ Payphones differ in how they report coins and how their coin relay is driven. Th
 |---|---|---|
 | Quadrum / GTE 120B style (smart-phone housings; they differ in where the coin return lever is) | 1980s-2000s | coin board, no coin board, smart, coinless |
 | Western Electric / AT&T single-slot (1C, 1D, 2C) | 1965-1990s | coin-line, no coin board, smart (retrofits: Protel 4000/8000, Elcotel 5501), coin board, coinless |
-| Western Electric 3-slot (coins ring bells and a gong, no tones) | 1920s-1960s | coinless |
+| Western Electric 3-slot (coins ring a bell and a gong, no tones) | 1920s-1960s | its own bell and gong, heard on the line |
 | Nortel Millennium | 1990s-2000s | smart, no coin board, coinless |
 | Other, or not sure | | any; "not sure" sets nothing and shows every card |
 

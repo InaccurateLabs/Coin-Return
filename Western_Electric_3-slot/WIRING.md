@@ -29,7 +29,7 @@ Do steps 1 to 4 with no phone line connected.
 
 ### 2. Check the wiring (meter on continuity, front half off)
 
-- [ ] Loose red lug to hookswitch **Y**: beeps.
+- [x] Loose red lug to hookswitch **Y**: beeps.
 - [ ] Coil **L1** to hookswitch **R**: beeps.
 - [ ] Coil **GN** to hookswitch **GN**: beeps.
 - [ ] Hookswitch **BBX** to **BB**: beeps.
@@ -40,13 +40,13 @@ Do steps 1 to 4 with no phone line connected.
 ### 3. Check the coil and capacitor
 
 - [ ] Coil: L1 to R, R to GN, and GN to C each show a low resistance. None is open.
-- [ ] Capacitor: lift the green wire off **C**, short the capacitor's two leads together for a second, then measure it on the capacitance range. Write the value here: ______ (probably about 2 µF; no published value found for the 452B).
+- [x] Capacitor: lift the green wire off **C**, short the capacitor's two leads together for a second, then measure it on the capacitance range. Measured: **5 µF** (no published value found for the 452B; an old leaky capacitor can read high, so do the ohms check below too).
 - [ ] Capacitor on the highest ohms range: the reading climbs toward open. A steady low reading means it's shorted: replace it.
 - [ ] Put the green wire back on **C**.
 
 ### 4. Make connection 3
 
-- [ ] Put the loose red lug on either **L2 / Y** screw.
+- [x] Put the loose red lug on either **L2 / Y** screw.
 - [ ] Front half still off: add two temporary clip leads that stand in for the dial, **SL to the BK post** and **BB to W**.
 - [ ] Measure **L1 to L2**: open with the handset hung up. Lifted, it reads a resistance that jumps around when you blow into or tap the microphone.
 - [ ] If it reads open when hung up and not a dead short when lifted, go on.
@@ -55,7 +55,7 @@ Do steps 1 to 4 with no phone line connected.
 
 - [ ] Unplug the cord from Analog Redial. Wire the cord's middle pair (usually red and green) to **L1** and **L2 / Y**. Polarity doesn't matter.
 - [ ] Plug it in with the handset hung up. The board shows the line on hook.
-- [ ] Lift the handset: the board shows off hook, and you hear dial tone.
+- [x] Lift the handset: the board shows off hook, and you hear dial tone. (Silent until a 1 was dialed: see the table below.)
 - [ ] Talk: you hear yourself faintly in the receiver.
 
 Don't touch the terminals while the line is plugged in: ringing puts about 90 V peak on them.
@@ -74,6 +74,7 @@ Don't touch the terminals while the line is plugged in: ringing puts about 90 V 
 | Never goes off hook | Red lug to Y, then the Y to SL hookswitch contact, then the microphone (a dead one breaks the loop: short its red and black to test) |
 | Worked with clip leads, dead with the front on | The spring fingers for SL (upper Y) and BKX, or the dial pulse contact: clean them |
 | Off hook, but silent | GN to BBX contact, BB to W through the dial, the receiver |
+| Silent until you turn the dial | A dirty dial contact. Turning it wipes the contact: exercise the dial, then clean the BB to W contact and the pulse contact between SL and BKX |
 | Always off hook | L1 and L2 shorted, or a lug touching the case |
 | Dial tone, but dialing does nothing | Dial pulse contact between the front's Y and BKX |
 | Weak or hollow sound | Capacitor, or a tired carbon microphone (tap it) |

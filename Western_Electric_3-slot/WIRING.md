@@ -86,11 +86,13 @@ The coins strike a bell and a gong in the front half. A pickup next to them (the
 
 In this phone's photos both brown wires end at **A** and **E**, and nothing runs from there to the **R** and **BKX** fingers, so the pickup looks disconnected. Unplug the phone line for all of this.
 
-- [ ] Terminal **E** to finger **R**: open means the wire is missing (red-white in the original).
-- [ ] Take the brown wire off **E**. Measure from it to terminal **A**: this is the pickup alone. Write the value here: ______
+- [x] Add the missing wire from terminal **E** to finger **R** (red-white in the original, orange-white here).
+- [x] Take the brown wire off **E**. Measure from it to terminal **A**: this is the pickup alone. Measured: **22.5 Ω**.
 - [ ] Measure **A** to **E**: the electromagnet alone. Write the value here: ______
-- [ ] If neither is open, connect with clip leads: the freed brown wire to finger **BKX**, and terminal **E** to finger **R**.
-- [ ] Clip leads can't reach with the front fitted: use thin insulated wire under the finger screws, clear of the case and the coin path.
+- [ ] Find the right finger for the brown wire: the bottom one of the five, with the **two black wires**, next to the red one. It isn't a screw that connects to the case. Two checks: it reads near 0 Ω to the **Y** finger (yellow wire) with the dial at rest, opening in pulses as the dial returns, and it reads **open to the case**.
+- [ ] Connect the freed brown wire to that finger's screw.
+- [ ] Measure the case to **L1**, **L2 / Y** and the **BK post**: all open. The case must never be part of the phone circuit, because ringing puts about 90 V peak on the line.
+- [ ] Route the new wires clear of the case and the coin path.
 - [ ] Plug in, lift the handset, dial 211 and drop a coin: the bell should be in the receiver and in the recording.
 
 ## Later: ringer

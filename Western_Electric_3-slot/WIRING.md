@@ -1,0 +1,99 @@
+# Western Electric 3-slot payphone: wiring and bring-up
+
+The goal is to get the phone working as a plain rotary phone on an Analog Redial line, then add a ringer, then a coin relay.
+
+![Wiring diagram](wiring-diagram.png)
+
+The phone has a 101A induction coil and a 452B capacitor in place of the external subscriber set. The wiring was traced from photos and matches the standard Western Electric 302 circuit, so confirm it with a meter as you go.
+
+## The coil's terminals
+
+As mounted, the coil is upside down. Looking at the phone:
+
+| Position | Terminal | Wire there now | Goes to |
+|---|---|---|---|
+| Top left | C | green | capacitor |
+| Top right | GN | orange cloth | hookswitch GN |
+| Lower left (two joined screws) | L1 | slate | hookswitch R; **the spare screw takes the phone line** |
+| Lower right | R | red and white | handset (microphone and receiver) |
+| Bottom (two joined screws) | L2 / Y | nothing | **the loose red lug and the other side of the phone line** |
+
+## Checklist
+
+Do steps 1 to 4 with no phone line connected.
+
+### 1. Before changing anything
+
+- [ ] Photograph the wiring.
+- [ ] Check that no bare lug or loose strand touches the metal case.
+
+### 2. Check the wiring (meter on continuity, front half off)
+
+- [ ] Loose red lug to hookswitch **Y**: beeps.
+- [ ] Coil **L1** to hookswitch **R**: beeps.
+- [ ] Coil **GN** to hookswitch **GN**: beeps.
+- [ ] Hookswitch **BBX** to **BB**: beeps.
+- [ ] **BK post** (the bracket screw with green, yellow and black) to the front half's **BKX** finger, front fitted or using the slate wire's far end: beeps.
+- [ ] **Y** to **SL**: open with the handset hung up, beeps with it lifted.
+- [ ] **GN** to **BBX**: open with the handset hung up, beeps with it lifted.
+
+### 3. Check the coil and capacitor
+
+- [ ] Coil: L1 to R, R to GN, and GN to C each show a low resistance. None is open.
+- [ ] Capacitor: lift the green wire off **C**, short the capacitor's two leads together for a second, then measure it on the capacitance range. Write the value here: ______ (probably about 2 µF; no published value found for the 452B).
+- [ ] Capacitor on the highest ohms range: the reading climbs toward open. A steady low reading means it's shorted: replace it.
+- [ ] Put the green wire back on **C**.
+
+### 4. Make connection 3
+
+- [ ] Put the loose red lug on either **L2 / Y** screw.
+- [ ] Front half still off: add two temporary clip leads that stand in for the dial, **SL to the BK post** and **BB to W**.
+- [ ] Measure **L1 to L2**: open with the handset hung up. Lifted, it reads a resistance that jumps around when you blow into or tap the microphone.
+- [ ] If it reads open when hung up and not a dead short when lifted, go on.
+
+### 5. Connect the phone line (connections 1 and 2)
+
+- [ ] Unplug the cord from Analog Redial. Wire the cord's middle pair (usually red and green) to **L1** and **L2 / Y**. Polarity doesn't matter.
+- [ ] Plug it in with the handset hung up. The board shows the line on hook.
+- [ ] Lift the handset: the board shows off hook, and you hear dial tone.
+- [ ] Talk: you hear yourself faintly in the receiver.
+
+Don't touch the terminals while the line is plugged in: ringing puts about 90 V peak on them.
+
+### 6. Fit the front half and dial
+
+- [ ] Unplug the line, remove both clip leads, and fit the front half so its fingers meet the springs.
+- [ ] Plug in and lift the handset: dial tone again.
+- [ ] Dial a digit: the dial tone stops and the board reads the right digit. Try 1, 5 and 0.
+- [ ] Drop a coin: you should hear the bell or gong in the receiver.
+
+### If something doesn't work
+
+| Symptom | Look at |
+|---|---|
+| Never goes off hook | Red lug to Y, then the Y to SL hookswitch contact, then the microphone (a dead one breaks the loop: short its red and black to test) |
+| Worked with clip leads, dead with the front on | The spring fingers for SL (upper Y) and BKX, or the dial pulse contact: clean them |
+| Off hook, but silent | GN to BBX contact, BB to W through the dial, the receiver |
+| Always off hook | L1 and L2 shorted, or a lug touching the case |
+| Dial tone, but dialing does nothing | Dial pulse contact between the front's Y and BKX |
+| Weak or hollow sound | Capacitor, or a tired carbon microphone (tap it) |
+
+## Later: ringer
+
+- [ ] Connect a ringer in series with a 1 µF, 250 V or higher film capacitor, from **L1** to **L2 / Y**. It stays across the line, ahead of the hookswitch.
+- [ ] Mount it in the coin box compartment, which leaves the coin relay's place free.
+
+## Later: coin relay
+
+- [ ] Find a 233-type coin relay, ideally with its hopper and trigger.
+- [ ] Wire its coil to the Coin Return board only, not to the phone line. The older two-coil Western Electric relays need at least 60 to 70 V DC and at most 110 V. Positive collects and negative refunds, as wired in the original phone.
+- [ ] Leave the relay's dial-shorting contacts (1 and 2) unconnected, or the dial won't work until a coin drops.
+- [ ] The hopper trigger contact closes when a coin is waiting, so it can serve as a coin-present input.
+
+## Sources
+
+- [101A coil terminal markings](https://www.oldphoneshop.com/products/western-electric-101a-induction-coil.html)
+- [230-type coin collector wiring](https://telephonecollectors.info/index.php/browse/technical-library/western-electric-1/coin-collectors/14781-coin-collectors-230-type) and [302 subset wiring](https://telephonecollectors.info/index.php/browse/technical-library/western-electric-1/subscriber-s-sets/2155-subscriber-s-sets-302subset-tl)
+- [Coin relay voltages](https://mvtelonline.appspot.com/items/Articles/6261499903344640)
+- [A 233G with its network and ringer in the coin box](https://thompdale.com/payphone/payphone.htm)
+- [Northern Electric 233 with its relay refitted and the ringer moved to the coin box](https://www.islandregister.com/phones/ne233.html)

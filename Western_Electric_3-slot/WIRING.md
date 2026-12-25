@@ -64,7 +64,7 @@ Don't touch the terminals while the line is plugged in: ringing puts about 90 V 
 
 - [ ] Unplug the line, remove both clip leads, and fit the front half so its fingers meet the springs.
 - [ ] Plug in and lift the handset: dial tone again.
-- [ ] Dial a digit: the dial tone stops and the board reads the right digit. Try 1, 5 and 0.
+- [x] Dial: the dial tone stops and the board reads the right digits (321 rang the other line, 211 recorded).
 - [ ] Drop a coin: you should hear the bell or gong in the receiver.
 
 ### If something doesn't work
@@ -75,9 +75,23 @@ Don't touch the terminals while the line is plugged in: ringing puts about 90 V 
 | Worked with clip leads, dead with the front on | The spring fingers for SL (upper Y) and BKX, or the dial pulse contact: clean them |
 | Off hook, but silent | GN to BBX contact, BB to W through the dial, the receiver |
 | Silent until you turn the dial | A dirty dial contact. Turning it wipes the contact: exercise the dial, then clean the BB to W contact and the pulse contact between SL and BKX |
+| No dial tone after cleaning the hookswitch | A contact blade got bent: ease it back until Y to SL closes with the handset lifted |
 | Always off hook | L1 and L2 shorted, or a lug touching the case |
 | Dial tone, but dialing does nothing | Dial pulse contact between the front's Y and BKX |
 | Weak or hollow sound | Capacitor, or a tired carbon microphone (tap it) |
+
+## Coin sound pickup
+
+The coins strike a bell and a gong in the front half. A pickup next to them (the brass button with two brown wires) should put that sound on the line. In Western Electric's circuit it runs in series with the coin chute's electromagnet: finger **R**, terminal **E**, electromagnet, terminal **A**, pickup, finger **BKX**. That is how the diagram above draws it.
+
+In this phone's photos both brown wires end at **A** and **E**, and nothing runs from there to the **R** and **BKX** fingers, so the pickup looks disconnected. Unplug the phone line for all of this.
+
+- [ ] Terminal **E** to finger **R**: open means the wire is missing (red-white in the original).
+- [ ] Take the brown wire off **E**. Measure from it to terminal **A**: this is the pickup alone. Write the value here: ______
+- [ ] Measure **A** to **E**: the electromagnet alone. Write the value here: ______
+- [ ] If neither is open, connect with clip leads: the freed brown wire to finger **BKX**, and terminal **E** to finger **R**.
+- [ ] Clip leads can't reach with the front fitted: use thin insulated wire under the finger screws, clear of the case and the coin path.
+- [ ] Plug in, lift the handset, dial 211 and drop a coin: the bell should be in the receiver and in the recording.
 
 ## Later: ringer
 

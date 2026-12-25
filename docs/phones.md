@@ -1,16 +1,10 @@
 # Phones and coin relays: what works with Coin Return
 
-[Back to the main page](../README.md). This page is the detail behind it: which phones the coin
-board can run, how each kind of phone reports coins and works its relay, and what has been
-measured on the phones tried so far.
+[Back to the main page](../README.md). This page is the detail behind it: which phones the coin board can run, how each kind of phone reports coins and works its relay, and what has been measured on the phones tried so far.
 
 ## Payphone types
 
-Payphones differ in how they report coins and how their coin relay is driven. The housing
-says little: a Quadrum is only a case, and the same case held many different boards. What
-matters is **what handles the coins**, and the Payphone tab's **Phone type** card asks for
-both, in that order (`firmware/components/payphone/payphone_types.c`, see
-[payphone-firmware.md](payphone-firmware.md#phone-type)).
+Payphones differ in how they report coins and how their coin relay is driven. The housing says little: a Quadrum is only a case, and the same case held many different boards. What matters is **what handles the coins**, and the Payphone tab's **Phone type** card asks for both, in that order (`firmware/components/payphone/payphone_types.c`, see [payphone-firmware.md](payphone-firmware.md#phone-type)).
 
 **What handles the coins** (the categories the firmware uses):
 
@@ -32,21 +26,13 @@ both, in that order (`firmware/components/payphone/payphone_types.c`, see
 | Nortel Millennium | 1990s-2000s | smart, no coin board, coinless |
 | Other, or not sure | | any; "not sure" sets nothing and shows every card |
 
-Single-slot board names (from telesfor.org): first digit 1 wall, 2 flush, 3 electronic; letter
-A coin first, C coin first or dial tone first, D dial tone first, E postpay; last digit 1 rotary,
-2 Touch-Tone, 3 manual. So a 1D2 is a wall-mounted, dial-tone-first, Touch-Tone phone.
+Single-slot board names (from telesfor.org): first digit 1 wall, 2 flush, 3 electronic; letter A coin first, C coin first or dial tone first, D dial tone first, E postpay; last digit 1 rotary, 2 Touch-Tone, 3 manual. So a 1D2 is a wall-mounted, dial-tone-first, Touch-Tone phone.
 
-Only the coin board choice, on the first phone, has been tried. The menu labels every other
-choice "untested" until a phone has been shown to work with it, and the Coin tones card carries
-the same label: no real phone's coin tones have been heard yet.
+Only the coin board choice, on the first phone, has been tried. The menu labels every other choice "untested" until a phone has been shown to work with it, and the Coin tones card carries the same label: no real phone's coin tones have been heard yet.
 
 ## Measured phones
 
-One section per phone that has been measured. A measured phone is also a `KNOWN[]` entry in
-`firmware/components/payphone/payphone_types.c`, so choosing it on the Payphone tab fills in
-the coin board's pulse and swap (when the entry has a swap). To add a phone, add a section here
-(and a `KNOWN[]` entry), mark anything not measured **[verify]**, and say in the last row where
-the numbers came from.
+One section per phone that has been measured. A measured phone is also a `KNOWN[]` entry in `firmware/components/payphone/payphone_types.c`, so choosing it on the Payphone tab fills in the coin board's pulse and swap (when the entry has a swap). To add a phone, add a section here (and a `KNOWN[]` entry), mark anything not measured **[verify]**, and say in the last row where the numbers came from.
 
 ### GTE / Quadrum 120B style (the project's first phone)
 
@@ -82,38 +68,24 @@ the numbers came from.
 
 Notes on the settings:
 
-- **HV** is set by shunts, not by firmware: [coin-board.md](coin-board.md#part-1-design)
-  Part 1, section 6 has the table. Without J14 it stays at about 19 V, for 12-24 V coils.
-- **Pulse** and **Swap** are on the Payphone tab's coin board card. Swap reverses which
-  way Collect and Return drive the relay.
+- **HV** is set by shunts, not by firmware: [coin-board.md](coin-board.md#part-1-design) Part 1, section 6 has the table. Without J14 it stays at about 19 V, for 12-24 V coils.
+- **Pulse** and **Swap** are on the Payphone tab's coin board card. Swap reverses which way Collect and Return drive the relay.
 - **Coin 4** is the cents value of the fourth coin input (0 = only logged).
 
 ### What the first phone taught
 
-- **The relay latches its flap down.** After a fire the white flap stays down, and the relay
-  can't fire again while it is (its own contact is open): the firmware reports "no current
-  (latched down?)". The next coin entering the chute pushes it back up. A stiff coin lever that
-  wouldn't return caused the stuck-down states on the bench, and sent every coin straight to
-  the box: it needed taking out and oiling.
-- **Bench voltage isn't phone voltage.** The relay moved at 60 V on the bench, alone; in the
-  phone, with its levers attached, it needs 87 V.
-- **Too many coins jam the hopper** when released together, hence the coin limit (8 by
-  default) on the Payphone tab.
-- **The coin return lever** ("coin release") only widens the coin path to free a jam; it
-  doesn't return the hopper's coins.
+- **The relay latches its flap down.** After a fire the white flap stays down, and the relay can't fire again while it is (its own contact is open): the firmware reports "no current (latched down?)". The next coin entering the chute pushes it back up. A stiff coin lever that wouldn't return caused the stuck-down states on the bench, and sent every coin straight to the box: it needed taking out and oiling.
+- **Bench voltage isn't phone voltage.** The relay moved at 60 V on the bench, alone; in the phone, with its levers attached, it needs 87 V.
+- **Too many coins jam the hopper** when released together, hence the coin limit (8 by default) on the Payphone tab.
+- **The coin return lever** ("coin release") only widens the coin path to free a jam; it doesn't return the hopper's coins.
 - **A reversed J3 plug** counts nickels but not dimes or quarters.
-- **Marginal 3.3 V on the cable** (a bad crimp, or a clone module's small regulator) gives
-  odd ADC readings and resets; coin board v2 has its own regulator for this.
+- **Marginal 3.3 V on the cable** (a bad crimp, or a clone module's small regulator) gives odd ADC readings and resets; coin board v2 has its own regulator for this.
 
 ### The second phone: Protel 7000
 
-A smart (COCOT) phone on a Protel model 7000 chassis, with a two-coil QTI coin relay. Everything
-about it is on its own page, [protel-7000.md](protel-7000.md): photos, connectors, the
-relay, the chassis's diagnostic codes, initialising, bypassing the chassis, and adding a ringer.
+A smart (COCOT) phone on a Protel model 7000 chassis, with a two-coil QTI coin relay. Everything about it is on its own page, [protel-7000.md](protel-7000.md): photos, connectors, the relay, the chassis's diagnostic codes, initialising, bypassing the chassis, and adding a ringer.
 
 ### Still to find out for the first phone
 
-- Whether the HB-1301-B board is smart (counts coins itself) or dumb (central-office
-  controlled), and whether the phone sends coin tones on the line. It is bypassed now, so this
-  only matters for someone running the phone on its own board.
+- Whether the HB-1301-B board is smart (counts coins itself) or dumb (central-office controlled), and whether the phone sends coin tones on the line. It is bypassed now, so this only matters for someone running the phone on its own board.
 

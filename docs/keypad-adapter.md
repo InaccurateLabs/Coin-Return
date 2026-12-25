@@ -1,16 +1,10 @@
 # Keypad adapter board
 
-**Status: v1 is routed and ordered (JLCPCB files in the KiCad folder); not built or tested yet.** The Protel connector's handset,
-hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still
-have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project:
-[`Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
+**Status: v1 is routed and ordered (JLCPCB files in the KiCad folder); not built or tested yet.** The Protel connector's handset, hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project: [`Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
 
 ## Why
 
-A smart payphone's controller (the Protel 7000's chassis, for example) handles the keypad, the
-hookswitch, the handset and the ringer as well as the coins. To let the coin board run the coins
-([protel-7000.md](protel-7000.md)), the controller comes out, and something else has to be the
-telephone. Instead of designing that telephone circuit, this board uses an off-the-shelf one:
+A smart payphone's controller (the Protel 7000's chassis, for example) handles the keypad, the hookswitch, the handset and the ringer as well as the coins. To let the coin board run the coins ([protel-7000.md](protel-7000.md)), the controller comes out, and something else has to be the telephone. Instead of designing that telephone circuit, this board uses an off-the-shelf one:
 
 ```
  Protel keypad (DB-25) --+                                  coin switches + coin relay
@@ -20,23 +14,11 @@ telephone. Instead of designing that telephone circuit, this board uses an off-t
                                                  hookswitch)
 ```
 
-- **2110V coinless phone board** ([2110V.md](2110V.md): what's on it, its connectors and settings; G-Tel 90-02103-00, $28.95; "Limited availability, product is in
-  End of Life", 14 in stock 2026-12-07: buy two). A complete line-powered telephone: speech
-  circuit, touch-tone dialler, ringer output. 3.75 x 3.75 in. Connections: a **7-pin keypad
-  connector**, a 2-wire hookswitch, handset screw terminals or a 4-pin modular handset jack, line
-  on screw terminals or RJ11, a ringer connector, a volume connector, a 3-position handset
-  microphone volume jumper. G-Tel lists it for 2110V, 2110V2 and Bell-style coinless phones;
-  philtel.org runs one with a Protel keypad through a hand-wired DB-25 adapter, which this board
-  replaces.
-- **Line requirements (G-Tel):** 24-56 V DC, loop current 22-90 mA, loop start. Analog Redial
-  gives about 34 V on-hook and about 25 mA: inside the range, near its low end for current.
-- **Ringer:** G-Tel sells a matching "2110V Electronic Ringer" ($6). philtel's ringer board
-  plugs into the 2110V with a 2-pin cable (DuPont on the 2110V, 2.54 mm JST on the ringer).
+- **2110V coinless phone board** ([2110V.md](2110V.md): what's on it, its connectors and settings; G-Tel 90-02103-00, $28.95; "Limited availability, product is in End of Life", 14 in stock 2026-12-07: buy two). A complete line-powered telephone: speech circuit, touch-tone dialler, ringer output. 3.75 x 3.75 in. Connections: a **7-pin keypad connector**, a 2-wire hookswitch, handset screw terminals or a 4-pin modular handset jack, line on screw terminals or RJ11, a ringer connector, a volume connector, a 3-position handset microphone volume jumper. G-Tel lists it for 2110V, 2110V2 and Bell-style coinless phones; philtel.org runs one with a Protel keypad through a hand-wired DB-25 adapter, which this board replaces.
+- **Line requirements (G-Tel):** 24-56 V DC, loop current 22-90 mA, loop start. Analog Redial gives about 34 V on-hook and about 25 mA: inside the range, near its low end for current.
+- **Ringer:** G-Tel sells a matching "2110V Electronic Ringer" ($6). philtel's ringer board plugs into the 2110V with a 2-pin cable (DuPont on the 2110V, 2.54 mm JST on the ringer).
 
-**Not chosen:** G-Tel's GTE/Quadrum conversion kit (PP-Kit, $189: its own keypad assembly with a
-phone board and a piezo ringer). It works the same way, with a new keypad instead of the phone's
-own. An earlier plan, a speech circuit and an I²C keypad scanner of our own, is parked: the 2110V
-does the same for $29.
+**Not chosen:** G-Tel's GTE/Quadrum conversion kit (PP-Kit, $189: its own keypad assembly with a phone board and a piezo ringer). It works the same way, with a new keypad instead of the phone's own. An earlier plan, a speech circuit and an I²C keypad scanner of our own, is parked: the 2110V does the same for $29.
 
 ## The board (v1)
 
@@ -55,29 +37,13 @@ does the same for $29.
 | J9 | 4-position screw terminal, 5.00 mm | **optional, for a mechanical bell:** 1 Tip and 2 Ring from the line (in parallel with the 2110V's line terminals), 3 and 4 the bell coil |
 | H1-H4 | M3 holes | mounting behind the keypad |
 
-Board 84 x 56 mm, two layers. The line itself goes to the 2110V's own terminals; the only
-phone-line copper here is the optional bell circuit, J9 and C1 (nets LINE_TIP, LINE_RING,
-BELL_COIL), which carries the ringing: up to about 90 V RMS on a real line, about 60 V RMS from
-Analog Redial. Those nets are in the PhoneLine net class (0.8 mm clearance, 0.4 mm tracks).
-Without a bell, leave J9 and C1 off. **Plug in one keypad at a time:** J1 and J2 share the matrix
-wires.
+Board 84 x 56 mm, two layers. The line itself goes to the 2110V's own terminals; the only phone-line copper here is the optional bell circuit, J9 and C1 (nets LINE_TIP, LINE_RING, BELL_COIL), which carries the ringing: up to about 90 V RMS on a real line, about 60 V RMS from Analog Redial. Those nets are in the PhoneLine net class (0.8 mm clearance, 0.4 mm tracks). Without a bell, leave J9 and C1 off. **Plug in one keypad at a time:** J1 and J2 share the matrix wires.
 
-**Wiring a mechanical bell:** run two wires from the line (the 2110V's tip and ring terminals) to
-J9 1 (Tip) and 2 (Ring), and the bell coil's two wires to J9 3 and 4. The circuit is then Tip, C1,
-the coil, Ring: the capacitor passes the 20-30 Hz ringing and blocks the DC loop current, so the
-bell only rings and doesn't hold the line. The capacitor must be non-polarised and rated 250 V or
-more.
+**Wiring a mechanical bell:** run two wires from the line (the 2110V's tip and ring terminals) to J9 1 (Tip) and 2 (Ring), and the bell coil's two wires to J9 3 and 4. The circuit is then Tip, C1, the coil, Ring: the capacitor passes the 20-30 Hz ringing and blocks the DC loop current, so the bell only rings and doesn't hold the line. The capacitor must be non-polarised and rated 250 V or more.
 
 **v1's silkscreen reads "0.47uF" on C1, but fit 1 µF** (the schematic value text was never changed before the order). For v2, change the value text to 1uF, or leave the value off the silkscreen.
 
-**C1's value:** 0.47 µF is the traditional value (a Western Electric 500's network uses about
-0.45 µF), sized for a phone company line's 75-90 V ringing. Analog Redial rings at about 60 V, so
-the board uses **1 µF**: the capacitor sets most of the ringing current, and 1 µF passes about
-twice what 0.47 µF does, so the bell is noticeably louder. If the bell is still quiet, set the
-ring frequency first (Settings → Diagnostics → Ring frequency test), then try **2.2 µF**. A bigger
-capacitor doesn't harm the bell, but it loads the line's ring generator more, so don't go bigger
-than you need. All three values come in 250 V film with 15 mm lead spacing, which fits C1's
-footprint.
+**C1's value:** 0.47 µF is the traditional value (a Western Electric 500's network uses about 0.45 µF), sized for a phone company line's 75-90 V ringing. Analog Redial rings at about 60 V, so the board uses **1 µF**: the capacitor sets most of the ringing current, and 1 µF passes about twice what 0.47 µF does, so the bell is noticeably louder. If the bell is still quiet, set the ring frequency first (Settings → Diagnostics → Ring frequency test), then try **2.2 µF**. A bigger capacitor doesn't harm the bell, but it loads the line's ring generator more, so don't go bigger than you need. All three values come in 250 V film with 15 mm lead spacing, which fits C1's footprint.
 
 ## BOM (DigiKey, prices 2026-12)
 
@@ -93,12 +59,7 @@ footprint.
 
 Total: about **$2.55** at unit quantities, plus the pin headers (about $1) and the PCB; the optional bell parts (C1, J9) add about $1.50.
 
-**On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real
-2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm
-externally-driven piezo transducer for BZ1; the 2110V's ringer output drives it, and its output
-type (DC pulse vs tone) still has to be measured — that's why the docs say **[verify]** for
-active vs passive. The TDK PS1240P02BT (0-30 V drive range) and the Murata PKM13E are both
-safe picks; for more volume, the 22 mm Mallory at 90 dB, or a real bell on C1.
+**On the buzzer:** DigiKey doesn't carry a drop-in "phone electronic ringer" module — the real 2110V ringer is G-Tel's $6 piezo board (plugs into J6). The on-board alternative is any 12 mm externally-driven piezo transducer for BZ1; the 2110V's ringer output drives it, and its output type (DC pulse vs tone) still has to be measured — that's why the docs say **[verify]** for active vs passive. The TDK PS1240P02BT (0-30 V drive range) and the Murata PKM13E are both safe picks; for more volume, the 22 mm Mallory at 90 dB, or a real bell on C1.
 
 ![Keypad adapter v1 placement](pics/keypad-adapter-v1-placement.png)
 
@@ -108,13 +69,9 @@ The picture above is the routed v1 board as ordered. J9, C1 and their tracks car
 
 ![Protel keypad assembly DB-25 pinout](pics/protel-keypad-db25.png)
 
-The Protel keypad assembly's DB-25 is male; the pin numbers are moulded on it. Pins 1-4 are empty,
-which shows philtel.org's drawing is of the connector's face: its seven keypad pins are at the
-other end, 10-13 and 22-25.
+The Protel keypad assembly's DB-25 is male; the pin numbers are moulded on it. Pins 1-4 are empty, which shows philtel.org's drawing is of the connector's face: its seven keypad pins are at the other end, 10-13 and 22-25.
 
-The keypad is a plain switch matrix: pressing a key joins its row to its column.
-ROW1 = 1 2 3, ROW2 = 4 5 6, ROW3 = 7 8 9, ROW4 = \* 0 #;
-COL1 = 1 4 7 \*, COL2 = 2 5 8 0, COL3 = 3 6 9 #.
+The keypad is a plain switch matrix: pressing a key joins its row to its column. ROW1 = 1 2 3, ROW2 = 4 5 6, ROW3 = 7 8 9, ROW4 = \* 0 #; COL1 = 1 4 7 \*, COL2 = 2 5 8 0, COL3 = 3 6 9 #.
 
 | Net | Protel DB-25 (J1) | Bell 8-pin (J2) | 2110V (J3, J7, J8) | Source |
 |---|---|---|---|---|
@@ -134,44 +91,27 @@ COL1 = 1 4 7 \*, COL2 = 2 5 8 0, COL3 = 3 6 9 #.
 | V1 | 5 | | (J5 only) | connector label; use not known, likely the volume button |
 | empty | 1-4 | 1 | | |
 
-Handset readings: red-green (transmitter) 1.4 k, black-yellow (receiver) 159 ohm, nothing between
-the pairs. 159 ohm is a dynamic receiver. 1.4 k is too high for a carbon or dynamic microphone:
-probably an amplified electret ("carbon-equivalent") that takes its power from the line. Read it
-both ways round: an amplified element reads differently with the meter leads swapped.
+Handset readings: red-green (transmitter) 1.4 k, black-yellow (receiver) 159 ohm, nothing between the pairs. 159 ohm is a dynamic receiver. 1.4 k is too high for a carbon or dynamic microphone: probably an amplified electret ("carbon-equivalent") that takes its power from the line. Read it both ways round: an amplified element reads differently with the meter leads swapped.
 
 Sources and assumptions:
-- **Protel DB-25 keypad pins:** philtel.org's drawing, numbered by its position on the connector.
-  ROW4 is on pin 23 (confirmed; philtel's wiring drawing shows 24, its pinout drawing 23).
-- **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left
-  to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
+- **Protel DB-25 keypad pins:** philtel.org's drawing, numbered by its position on the connector. ROW4 is on pin 23 (confirmed; philtel's wiring drawing shows 24, its pinout drawing 23).
+- **Bell 8-pin and 2110V 7-pin:** from philtel's keypad-to-2110V jumper drawing, numbered left to right as drawn (viewed from the bottom). Which end is pin 1 on the real parts: not known.
 
 ### 2110V board connectors
 
 ![The 2110V board's connectors and where each goes on the keypad adapter](pics/2110v-board-connectors.png)
 
-The 2110V's own connectors ([2110V.md](2110V.md) has the details): the adapter's J3, J4, J7 and J8
-plug into its keypad, ringer, hookswitch and handset connectors. Dashed ones were read from the
-photo and G-Tel's listing, and have not been checked with a meter.
+The 2110V's own connectors ([2110V.md](2110V.md) has the details): the adapter's J3, J4, J7 and J8 plug into its keypad, ringer, hookswitch and handset connectors. Dashed ones were read from the photo and G-Tel's listing, and have not been checked with a meter.
 
 ### 2110V keypad connector (7 pins)
 
 ![2110V coinless board, 7-pin keypad connector](pics/2110v-keypad-7pin.png)
 
-The 2110V's keypad connector takes the same seven matrix wires as the Protel and Bell keypads,
-in its own order: rows 1-4 on pins 1-4, then COL3, COL2, COL1 on pins 5-7. The diagram also shows
-which Protel DB-25 pin and which Bell 8-pin pin feeds each one; they are the J1, J2 and J3 rows
-of the table above. The order is philtel's: it comes from the jumper he traced between a Bell
-keypad and a 2110V, and has not been checked on a 2110V here. The board's photo
-([2110V.md](2110V.md)) shows seven pins and two empty holes beyond the last one; which end is pin 1
-is not marked in it.
+The 2110V's keypad connector takes the same seven matrix wires as the Protel and Bell keypads, in its own order: rows 1-4 on pins 1-4, then COL3, COL2, COL1 on pins 5-7. The diagram also shows which Protel DB-25 pin and which Bell 8-pin pin feeds each one; they are the J1, J2 and J3 rows of the table above. The order is philtel's: it comes from the jumper he traced between a Bell keypad and a 2110V, and has not been checked on a 2110V here. The board's photo ([2110V.md](2110V.md)) shows seven pins and two empty holes beyond the last one; which end is pin 1 is not marked in it.
 
 ### Quadrum HD500030D keypad (2 x 8)
 
-The Quadrum payphone's keypad assembly (HD500030D) has a 16-pin, 2 x 8 connector on its board.
-Its cable's far end plugs into the phone's main board. Pin numbering, looking into that far-end
-connector with its key (the tab) at the top: **pins 1-8 along the top row, left to right; 9-16
-along the bottom row, left to right.** The main board's header, looked at from the front with its
-key slot at the top, is the mirror image: pin 1 at the top right.
+The Quadrum payphone's keypad assembly (HD500030D) has a 16-pin, 2 x 8 connector on its board. Its cable's far end plugs into the phone's main board. Pin numbering, looking into that far-end connector with its key (the tab) at the top: **pins 1-8 along the top row, left to right; 9-16 along the bottom row, left to right.** The main board's header, looked at from the front with its key slot at the top, is the mirror image: pin 1 at the top right.
 
 ![Quadrum keypad cable, 2 x 8, looking into the cable end](pics/quadrum-keypad-2x8-cable.png)
 
@@ -194,8 +134,7 @@ key slot at the top, is the mirror image: pin 1 at the top right.
 | 15 | ROW4 (\* 0 #) | keys \*, 0, # |
 | 16 | ROW3 (7 8 9) | keys 7, 8, 9 |
 
-Every key measured: a pressed key joins its row to its column with 25-200 ohm between them
-(carbon pads on rubber keys), which any keypad decoder or DTMF chip reads as closed.
+Every key measured: a pressed key joins its row to its column with 25-200 ohm between them (carbon pads on rubber keys), which any keypad decoder or DTMF chip reads as closed.
 
 | Key | Pins | Key | Pins | Key | Pins |
 |---|---|---|---|---|---|
@@ -205,28 +144,19 @@ Every key measured: a pressed key joins its row to its column with 25-200 ohm be
 | \* | 4-15 | 0 | 5-15 | # | 6-15 |
 
 Still to measure on this keypad:
-1. The handset's pairs. The colours match the Protel handset's, so red/green (1-2) is likely the
-   microphone and yellow/black (13-14) the earpiece. Check with a meter: the earpiece reads about
-   150 ohm, the microphone more (the Protel handset's read 1.4 k).
+1. The handset's pairs. The colours match the Protel handset's, so red/green (1-2) is likely the microphone and yellow/black (13-14) the earpiece. Check with a meter: the earpiece reads about 150 ohm, the microphone more (the Protel handset's read 1.4 k).
 2. Pin 3: anything on it (volume button, ground, shield).
 
 ## What to measure
 
-1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the matrix
-   pins (ROW4 on 23 is already confirmed).
-2. **Transmitter both ways round** (red-green, then green-red): a different reading means an
-   amplified element with a polarity, so T1/T2 must go the right way round on the 2110V. philtel
-   found the 2110V's TX- terminal is its ground: green (T2) is likely TX-.
+1. **Keypad:** for each key, which two DB-25 pins close (meter on continuity). Confirms the matrix pins (ROW4 on 23 is already confirmed).
+2. **Transmitter both ways round** (red-green, then green-red): a different reading means an amplified element with a polarity, so T1/T2 must go the right way round on the 2110V. philtel found the 2110V's TX- terminal is its ground: green (T2) is likely TX-.
 3. **V1 (pin 5):** which pin it closes to when the volume button is pressed.
-4. **The 2110V when it arrives:** its keypad connector's pin 1, its handset terminal labels, its
-   ringer output (a voltage for an active buzzer, or a tone for a bare piezo), and its volume
-   connector.
+4. **The 2110V when it arrives:** its keypad connector's pin 1, its handset terminal labels, its ringer output (a voltage for an active buzzer, or a tone for a bare piezo), and its volume connector.
 
 ## v2: a standalone telephone board (planned)
 
-Chosen 2026-12-07: our own line-powered telephone board instead of the 2110V. It works on any
-phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life
-part with ones in production. The coin board stays as it is, on I²C.
+Chosen 2026-12-07: our own line-powered telephone board instead of the 2110V. It works on any phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life part with ones in production. The coin board stays as it is, on I²C.
 
 | Job | Part | Notes |
 |---|---|---|
@@ -238,10 +168,7 @@ part with ones in production. The coin board stays as it is, on I²C.
 | Ringer | powered by the ring voltage: capacitor, bridge, zener, piezo (or a ringer IC) | works on-hook, with nothing else powered |
 | Programming | UPDI pads; later perhaps over the line (an audio bootloader, as [TinyAudioBoot](https://github.com/telavivmakers/TinyAudioBoot) does for the ATtiny85, but with slower FSK to suit a phone line) | |
 
-Still to check: the handset's microphone. The TEA1062 takes a dynamic, magnetic or piezo
-microphone (symmetric input) or an electret (with bias). The Protel handset's 1.4 k reading
-suggests an amplified carbon-replacement element, which may need bias from VCC or a swap for a
-plain electret capsule.
+Still to check: the handset's microphone. The TEA1062 takes a dynamic, magnetic or piezo microphone (symmetric input) or an electret (with bias). The Protel handset's 1.4 k reading suggests an amplified carbon-replacement element, which may need bias from VCC or a swap for a plain electret capsule.
 
 ## Our own phone circuit instead of the 2110V?
 
@@ -256,28 +183,16 @@ Possible, but it's most of a telephone: the 2110V does all of this for $29.
 | Dialling | the keypad as touch tones: a dialler chip (most keypad-input ones are obsolete), a small microcontroller making the tones, or the keys sent to Analog Redial over I²C (no tones on the line, but firmware work) |
 | Ringer | a ring detector and buzzer, or Analog Redial switching a buzzer over I²C |
 
-The audio side (levels, sidetone, hum) is where the time goes: expect several rounds of
-prototypes. The I²C route fits Analog Redial best (one cable with the coin board, no tones to make),
-but it only works on an Analog Redial line. Worth doing later, once the 2110V version works and
-the 2110V runs out.
+The audio side (levels, sidetone, hum) is where the time goes: expect several rounds of prototypes. The I²C route fits Analog Redial best (one cable with the coin board, no tones to make), but it only works on an Analog Redial line. Worth doing later, once the 2110V version works and the 2110V runs out.
 
 ## Log
 
-- **2026-12-07 (later):** the Protel connector's labels give the handset (T1 7 red, T2 19 green,
-  R1 9 yellow, R2 21 black), hookswitch (H1 8, H2 20) and V1 (5); pins 1-4 empty, so philtel's
-  keypad pins are 10-13 and 22-25. Handset: transmitter 1.4 k, receiver 159 ohm. Board updated:
-  keypad pins moved, J7 (hookswitch) and J8 (handset) added; ERC clean, PCB matches the
-  schematic.
-- **2026-12-07:** v1 drawn: schematic (ERC clean), PCB with footprints placed, nets assigned and
-  board outline, not routed (DRC: only the DB-25 silkscreen crossing the board edge, as expected
-  for a connector that overhangs it).
+- **2026-12-07 (later):** the Protel connector's labels give the handset (T1 7 red, T2 19 green, R1 9 yellow, R2 21 black), hookswitch (H1 8, H2 20) and V1 (5); pins 1-4 empty, so philtel's keypad pins are 10-13 and 22-25. Handset: transmitter 1.4 k, receiver 159 ohm. Board updated: keypad pins moved, J7 (hookswitch) and J8 (handset) added; ERC clean, PCB matches the schematic.
+- **2026-12-07:** v1 drawn: schematic (ERC clean), PCB with footprints placed, nets assigned and board outline, not routed (DRC: only the DB-25 silkscreen crossing the board edge, as expected for a connector that overhangs it).
 
 ## Sources
 
-- [philtel.org: Use a Protel keypad with the 2110V coinless board](https://philtel.org/2023/05/22/protel-keypad-2110v.html)
-  (keypad drawings)
-- [philtel.org: Installing a coinless payphone board](https://philtel.org/2022/10/13/installing-a-coinless-payphone-board.html)
-  (the 2110V in a GTE-style housing, its ringer board, grounding the handset's green/TX- wire
-  to the housing to stop a buzz)
+- [philtel.org: Use a Protel keypad with the 2110V coinless board](https://philtel.org/2023/05/22/protel-keypad-2110v.html) (keypad drawings)
+- [philtel.org: Installing a coinless payphone board](https://philtel.org/2022/10/13/installing-a-coinless-payphone-board.html) (the 2110V in a GTE-style housing, its ringer board, grounding the handset's green/TX- wire to the housing to stop a buzz)
 - [G-Tel: 2110V printed circuit board](https://payphone.com/Armored-Phone-Circuit-Board.html)
 - [G-Tel: payphone conversion kit](https://payphone.com/Pay-Phone/Payphone-Conversion-Kit.html)

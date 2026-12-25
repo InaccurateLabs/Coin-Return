@@ -1,12 +1,8 @@
 # HB-1301-B phone board (GTE / Quadrum payphone)
 
-The **HB-1301-B** is the original main board in the project's first payphone, a GTE /
-Quadrum 120B style set (40-pin DIP, two CP Clare reed relays, a 310 V gas tube; date code
-week 51, 1997). It is bypassed now: the phone's coin switches and coin relay are wired to
-the Coin Return board instead (see the [project README](../README.md)).
+The **HB-1301-B** is the original main board in the project's first payphone, a GTE / Quadrum 120B style set (40-pin DIP, two CP Clare reed relays, a 310 V gas tube; date code week 51, 1997). It is bypassed now: the phone's coin switches and coin relay are wired to the Coin Return board instead (see the [project README](../README.md)).
 
-This folder holds what was made from the HB-1301-B so the coin board could be mounted in
-the phone: a dimensional copy of the board, and the 3D-printed bracket that fits it.
+This folder holds what was made from the HB-1301-B so the coin board could be mounted in the phone: a dimensional copy of the board, and the 3D-printed bracket that fits it.
 
 | Item | What it is for |
 |---|---|
@@ -27,6 +23,4 @@ the phone: a dimensional copy of the board, and the 3D-printed bracket that fits
 
 ## Still to find out
 
-- Whether the HB-1301-B is smart (counts coins itself) or dumb (central-office controlled),
-  and whether the phone sends coin tones on the line. It only matters for someone running
-  the phone on its own board.
+- Whether the HB-1301-B is smart (counts coins itself) or dumb (central-office controlled), and whether the phone sends coin tones on the line. It only matters for someone running the phone on its own board.

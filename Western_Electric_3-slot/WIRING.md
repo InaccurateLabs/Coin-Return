@@ -94,7 +94,7 @@ In this phone's photos both brown wires end at **A** and **E**, and nothing runs
 - [ ] Connect the freed brown wire to that finger's screw.
 - [ ] Measure the case to **L1**, **L2 / Y** and the **BK post**: all open. The case must never be part of the phone circuit, because ringing puts about 90 V peak on the line.
 - [ ] Route the new wires clear of the case and the coin path.
-- [ ] Plug in, lift the handset, dial 211 and drop a coin: the bell should be in the receiver and in the recording.
+- [x] Plug in, lift the handset, dial 211 and drop a coin: the bell is in the recording (a nickel rings at 1184 Hz), though too quiet to notice in the receiver.
 
 ## Later: ringer
 

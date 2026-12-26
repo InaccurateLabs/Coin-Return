@@ -1,4 +1,4 @@
-**Home** · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Phones & relays](docs/phones.md) · [Hardware v1](docs/hardware-coin-board.md) · [Build v1](docs/build-coin-board.md) · [Hardware v2](docs/hardware-coin-board-v2.md) · [Build v2](docs/build-coin-board-v2.md) · [Firmware](docs/payphone-firmware.md)
+**Coin Return** · [Phones & relays](docs/phones.md) · [v1 reference](docs/hardware-coin-board.md) · [Build v1](docs/build-coin-board.md) · [Assembled v1](docs/coin-board-v1-assembled.md) · [v2 reference](docs/hardware-coin-board-v2.md) · [Build v2](docs/build-coin-board-v2.md) · [Firmware](docs/payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
 <h1 align="center">
   <img src="docs/assets/logo.svg" alt="Coin Return" width="480">
@@ -11,9 +11,9 @@
 <p align="center">
   <a href="#what-is-this">What it is</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#what-it-works-with">What it works with</a> ·
-  <a href="#boards-and-status">Boards</a> ·
-  <a href="#build-one">Build one</a> ·
+  <a href="#which-board">Which board</a> ·
+  <a href="#which-payphones">Which payphones</a> ·
+  <a href="#get-one-working">Get one working</a> ·
   <a href="#documentation">Docs</a>
 </p>
 
@@ -23,19 +23,14 @@
 
 Coin Return is a small circuit board that gives a coin payphone its coins back. It plugs into an [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) board, and together they run a real payphone: lift the handset, hear a message asking for coins, drop them in, and the board counts each one. When the call connects the coins are **collected** into the coin box, and when you hang up first they are **returned** to the chute, just as they were on the street.
 
-What the board does:
+- **Reads the phone's coin switches:** nickel, dime and quarter, plus a spare fourth input.
+- **Fires the phone's coin relay** in either direction. It makes the high voltage itself from 5 V: about 19 V for 12-24 V relays, or 52 to 119 V for high-voltage ones, set by jumpers.
+- **Checks its own work:** an optional ADS1115 module measures the high voltage and the coil current, so the firmware knows the relay really fired.
+- **Is controlled over I²C.** Dial tone, messages, credit and the calls themselves stay on the Analog Redial board. Any other 3.3 V I²C controller can drive it too, with your own software.
 
-- **Reads the phone's coin switches:** nickel, dime and quarter, plus a spare fourth input. Each has its own LED.
-- **Fires the coin relay in either direction.** It makes the high voltage itself from 5 V: about 19 V for 12-24 V relays, up to 119 V for high-voltage ones, set by jumpers.
-- **Is controlled over I²C** by Analog Redial or any other 3.3 V I²C controller. Dial tone, messages, credit and the call itself stay on the main board.
-- **Works with loop-start phones today (v1).** The next version, v2, adds **ground start** as an option, for coin-first phones ([details](#boards-and-status)).
-- **Checks its own work:** an optional ADS1115 measures the high voltage and the coil current, so the firmware knows the relay really fired.
+![The Coin Return v1 board, with its connectors labelled](docs/pics/Coin_Return_v1_annotated.jpg)
 
-It is open source (MIT license): the KiCad hardware, the firmware and these docs are all here, and meant to be modified for the phone you have.
-
-![The Coin Return v1 board](docs/pics/coin-board-v1.jpg)
-
-*Coin Return v1: the high-voltage supply, polarity relay and coin switch inputs.*
+*Coin Return v1. The coin switches plug in at the top (J3), the coin relay on the right (J2), and Analog Redial on the left (J1).*
 
 <p align="center">
   <a href="https://youtu.be/cJAOSn4Oe7c"><img src="https://img.youtube.com/vi/cJAOSn4Oe7c/maxresdefault.jpg" alt="Watch Coin Return running a payphone, on YouTube" width="480"></a><br>
@@ -46,76 +41,82 @@ It is open source (MIT license): the KiCad hardware, the firmware and these docs
 
 ![Coin Return block diagram](docs/pics/coin-return-overview.png)
 
-1. The phone's **coin switches** close as each coin drops past them. The Coin Return board reads them and Analog Redial adds up the credit.
-2. A two-stage boost converter makes the high voltage from the main board's 5 V, and stores it in a capacitor.
-3. To **collect** or **return**, the main board tells the Coin Return board over I²C to send a short pulse of high voltage through the coin relay, in one direction or the other.
-4. The high voltage never leaves the Coin Return board except on the short wires to the relay. The cable to the main board carries only 5 V, ground and I²C.
+1. Each coin closes one of the phone's **coin switches** as it drops. The Coin Return board reads them and Analog Redial adds up the credit. The coins wait in the phone's hopper.
+2. To **collect** or **return** them, Analog Redial tells the board over I²C. The board boosts 5 V to the relay's voltage and stores it in a capacitor.
+3. It sends a short pulse of that voltage through the **coin relay**, in one direction to collect or the other to return, and switches the high voltage off again.
 
-## What it works with
+The high voltage stays on the board and the short wires to the relay. The cable to Analog Redial carries only 5 V, 3.3 V, ground and I²C.
 
-It is designed for **standard coin switches** and a **coin relay**, as found in many single-slot payphones.
+## Which board?
 
-Here is v1 in the first phone, a GTE / Quadrum, on a 3D-printed bracket (`HB-1301-B_phone_board/Mounting_bracket/`), wired to the phone's coin switches and coin relay:
+| Board | Status | Use it for |
+|---|---|---|
+| **v1** | **Built and working** on one phone, a GTE / Quadrum 120B style | **The one to build today.** Loop-start phones |
+| **v2** | Next version: ordered, not built or tested yet | Loop-start phones, plus **ground start** as an option |
+| **v3** | In design, do not use | v2 with shorter, wider high-voltage capacitors |
 
-![Coin Return v1 mounted in the Quadrum payphone](docs/pics/coin_board_mounted.jpeg)
+**Loop start or ground start?** It depends on how the phone asks for dial tone:
 
-**Coin switches:** plain contacts that close for a moment as a coin passes. The board reads direct coin switches like these, one per coin value.
+- **Loop start (v1 is enough):** you lift the handset and get dial tone, like a home phone. The GTE / Quadrum phone works this way, and so does a dial-tone-first phone.
+- **Ground start (needs v2):** a **coin-first** phone, whose card says to deposit a coin before listening for dial tone, asks for it by grounding one wire of the line. v2 can detect that, on its own terminal block (J15). Leave J15 empty and v2 runs a loop-start phone just as v1 does. The Analog Redial firmware for ground start isn't written yet. More: [ground start](docs/ground-start.md).
 
-![A payphone coin switch: three contact leaves, each pushed by an orange actuator](docs/pics/coin-switches.jpg)
+**You also need an Analog Redial board**, [v6](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/hardware-smd6.md) or later, which has the J11 connector Coin Return plugs into. Don't have one? [Start with Analog Redial](https://github.com/InaccurateLabs/Analog-Redial#readme).
 
-**Coin relays:** the electromagnet that swings the flap under the coin hopper, to the coin box or the return chute. Which one the phone has decides the voltage:
+## Which payphones?
 
-| Relay | Type | Runs at | Found in |
-|---|---|---|---|
-| <img src="docs/pics/coin-relay-quadrum.jpg" width="220" alt="HD550002C coin relay in a Quadrum payphone"> | **HD550002C** (QTI): one polarized coil, collect or return by reversing the polarity | **87 V** in the phone (the Coin Return board's J14 + J7 setting) | GTE / Quadrum 120B style. **Working** |
-| <img src="docs/pics/coin-relay-dual-solenoid.jpg" width="220" alt="Dual-solenoid coin relay"> | **Dual solenoid**: two coils, one to collect and one to return | **TBD** (Protel's manual says 48 V) | Protel 7000. Not tried yet |
+Coin Return works with phones that have **plain coin switches** and a **coin relay**, as many single-slot payphones do. Only the first phone, the GTE / Quadrum, has been tried so far.
 
-More relays and phones will be added as they are measured. What each kind of phone needs, and the measured settings, are on [Phones & relays](docs/phones.md).
-
-Phones that count the coins themselves (Elcotel, Protel, Intellicall and other "smart" COCOT phones) can't use the Coin Return board while their own controller is fitted: remove or bypass it first.
-
-## Boards and status
-
-| Board | Status |
+| v1 in the GTE / Quadrum phone | Its coin switches |
 |---|---|
-| **v1** ([hardware](docs/hardware-coin-board.md), [build](docs/build-coin-board.md)) | **Working: the one to build.** It counts coins, collects and returns them on a GTE / Quadrum 120B style phone with an Analog Redial v6. No other phone has been tried. Loop start only |
-| **v2** ([hardware](docs/hardware-coin-board-v2.md), [build](docs/build-coin-board-v2.md), [README](Payphone_coin_board_v2/README.md)) | **Next version, not built or tested yet.** Everything v1 does, plus ground start as an option, an on-board 3.3 V regulator, and every surface-mount part placed by JLCPCB |
-| **v3** ([README](Payphone_coin_board_v3/README.md)) | In design, do not use. v2 with shorter, wider high-voltage capacitors |
+| <img src="docs/pics/coin_board_mounted.jpeg" width="400" alt="Coin Return v1 mounted in the Quadrum payphone"> | <img src="docs/pics/coin-switches.jpg" width="400" alt="A payphone coin switch: three contact leaves, each pushed by an orange actuator"> |
+| On a [3D-printed bracket](https://github.com/InaccurateLabs/Coin-Return/blob/main/HB-1301-B_phone_board/README.md) | Three contacts, each pushed by an orange finger as a coin passes |
 
-**Which one does my phone need?** It depends on how the phone asks for dial tone:
+**Coin switches** are contacts that close for a moment as a coin passes, one for each kind of coin.
 
-- **Loop start: v1 is enough.** You lift the handset and get dial tone, like a home phone. The GTE / Quadrum phone works this way, and so does a coin phone converted to dial-tone-first.
-- **Ground start: this needs v2.** A **coin-first** phone (its card says to deposit a coin before listening for dial tone) asks for dial tone by grounding one wire of the line. v2 has a detector for that and a relay that grounds the other wire, on their own terminal block (J15). It is optional: leave J15 unconnected and v2 runs a loop-start phone just as v1 does. The Analog Redial firmware for ground start isn't written yet. Background: [ground start](docs/ground-start.md).
+**The coin relay** is the electromagnet that swings the flap under the hopper, toward the coin box or the return chute. It decides the voltage to set:
 
-Bought an assembled Coin Return v1? Start with [wiring and bring-up](docs/coin-board-v1-assembled.md).
+| Relay | Type | Voltage | Found in |
+|---|---|---|---|
+| <img src="docs/pics/coin-relay-quadrum.jpg" width="220" alt="HD550002C coin relay in a Quadrum payphone"> | **HD550002C** (QTI): one coil, with the polarity choosing collect or return | **87 V** (J14 + J7) | GTE / Quadrum 120B style. **Working** |
+| <img src="docs/pics/coin-relay-dual-solenoid.jpg" width="220" alt="Dual-solenoid coin relay"> | **Dual solenoid**: one coil to collect, one to return | Not measured (Protel's manual says 48 V) | Protel 7000. Not tried yet |
 
-**Main board:** any [Analog Redial board](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/board.md) for the Payphone tab (coin required, messages, the coin counter). The Coin Return board plugs into the **J11** I²C header on [v6](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/hardware-smd6.md) and later.
+**"Smart" payphones** (Protel, Elcotel, Intellicall and other COCOT phones) count the coins with their own controller. Coin Return can't run the coins until that controller is removed or bypassed.
 
-## Build one
+[Phones & relays](docs/phones.md) has the measured settings, and what each kind of phone needs.
 
-1. **Get a board:** order **v1**. Its KiCad and JLCPCB fab files are in [`Payphone_coin_board_v1/`](Payphone_coin_board_v1/). v2's are in [`Payphone_coin_board_v2/`](Payphone_coin_board_v2/), but wait until it has been built and tested before ordering it. (The folders keep the name the project started with.)
-2. **Build it:** [Build Coin Return v1](docs/build-coin-board.md) ([v2's guide](docs/build-coin-board-v2.md) is ready for when it is). It ends with the first power-up.
-3. **Wire it to your phone:** [Phones & relays](docs/phones.md) says what each phone needs, and the board's coin switch and relay connectors are in the hardware reference.
-4. **Set it up:** the Payphone tab in Analog Redial's web UI ([how to set it up](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/setup.md#10-payphones), [firmware notes](docs/payphone-firmware.md)). Don't have a main board yet? [Start with Analog Redial](https://github.com/InaccurateLabs/Analog-Redial#readme).
+## Get one working
+
+**With an assembled v1 board:** follow [wiring and bring-up](docs/coin-board-v1-assembled.md). There's nothing to solder.
+
+**Building your own:**
+
+1. **Order the v1 board** from JLCPCB, using the files in [`Payphone_coin_board_v1/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v1/) ([how to order](docs/hardware-coin-board.md#8-ordering-and-building)). The folders keep the name the project started with.
+2. **Solder and test it** with the [v1 build guide](docs/build-coin-board.md): the parts to buy, each step with photos, and the first power-up.
+3. **Connect your phone.** [Phones & relays](docs/phones.md) says what each one needs.
+4. **Set it up** on the Payphone tab of Analog Redial's web page ([setup guide](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/setup.md#10-payphones)).
 
 ## Documentation
 
-| Doc | Covers |
-|---|---|
-| [docs/phones.md](docs/phones.md) | which phones and relays work, how each reports coins, the phones measured so far |
-| [docs/hardware-coin-board-v2.md](docs/hardware-coin-board-v2.md), [docs/hardware-coin-board.md](docs/hardware-coin-board.md) | the boards: safety, connectors, settings, parts |
-| [docs/build-coin-board-v2.md](docs/build-coin-board-v2.md), [docs/build-coin-board.md](docs/build-coin-board.md) | step-by-step builds |
-| [docs/coin-board.md](docs/coin-board.md) | how the board works: output stage wiring pin by pin, parts and PCB layout |
-| [docs/payphone-firmware.md](docs/payphone-firmware.md) | the Payphone tab (coin tones, coin required, messages, log) and the Coin Return board's driver |
-| [docs/protel-7000.md](docs/protel-7000.md) | the second phone, a Protel 7000: chassis, coin relay, diagnostic codes, running it with or without its own board |
-| [docs/ground-start.md](docs/ground-start.md) | ground start, the option v2 adds for coin-first phones |
-| [docs/keypad-adapter.md](docs/keypad-adapter.md) | the keypad adapter board (not finished) for phones whose own controller has to come out |
-
-Also in this repo: a **Western Electric 3-slot** rotary payphone ([wiring and bring-up](Western_Electric_3-slot/WIRING.md)), working as a phone with its coins counted by their bell and gong, without a Coin Return board, the **HB-1301-B phone board** (`HB-1301-B_phone_board/`, [README](HB-1301-B_phone_board/README.md): the first phone's original board drawn in KiCad, and the 3D-printed bracket for the Coin Return board), the **instruction cards** for the phone's panels (`instruction_cards/`), and the **firmware**, which lives in the [Analog Redial repo](https://github.com/InaccurateLabs/Analog-Redial) ([`firmware/components/payphone/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/payphone/) and [`coinboard/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/coinboard/)).
+| | Page | What's in it |
+|---|---|---|
+| **Coin Return v1** | [Assembled board: wiring and bring-up](docs/coin-board-v1-assembled.md) | cable, phone wiring, voltage, first power-up |
+| | [Build guide](docs/build-coin-board.md) | parts to buy, soldering, tests, troubleshooting |
+| | [Board reference](docs/hardware-coin-board.md) | safety, every connector and jumper, ordering |
+| | [Design notes](docs/coin-board.md) | the circuit pin by pin, part values, PCB layout |
+| **Coin Return v2** (not built yet) | [Board reference](docs/hardware-coin-board-v2.md), [build guide](docs/build-coin-board-v2.md) | what's new, connectors, assembly |
+| | [Ground start](docs/ground-start.md) | what it is, v2's circuit, the firmware plan |
+| **Payphones** | [Phones & relays](docs/phones.md) | which phones work, and measured settings |
+| | [Payphone types](docs/payphone-types.md) | how each generation signals its coins; green box tones |
+| | [Western Electric 3-slot](Western_Electric_3-slot/WIRING.md) | wiring one as a phone. Its coins are counted by their bell and gong, without a Coin Return board |
+| | [Protel 7000](docs/protel-7000.md) | chassis, diagnostics, and bypassing it |
+| **Firmware** | [Payphone firmware](docs/payphone-firmware.md) | the Payphone tab, settings and API. The code is in Analog Redial: [`payphone/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/payphone) and [`coinboard/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/coinboard) |
+| **Extras** | [Keypad adapter](docs/keypad-adapter.md) (not finished), [2110V phone board](docs/2110V.md) | for phones whose own controller has to come out |
+| | [Mounting bracket](https://github.com/InaccurateLabs/Coin-Return/blob/main/HB-1301-B_phone_board/README.md) | 3D-printed, for the GTE / Quadrum housing |
+| | [Instruction cards](https://github.com/InaccurateLabs/Coin-Return/blob/main/instruction_cards/README.md) | editable cards for the phone's windows |
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Open source hardware and software: copy it, change it, build it.
+MIT: see [LICENSE](LICENSE). The hardware, the docs and the [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) firmware are all open source, so copy it, change it, and adapt it to the phone you have.
 
 ## References
 

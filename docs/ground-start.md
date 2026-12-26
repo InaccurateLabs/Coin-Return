@@ -1,8 +1,8 @@
-# Ground-start signaling for the Coin Return board
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
-**Status:** ground start is an option on **Coin Return v2**, the next version, which isn't built yet. **v1 doesn't have it** and works with loop-start phones only. There is no firmware for it yet: sections 4 and later are the firmware plan. A loop-start phone needs none of this.
+# Ground start
 
----
+> **Status:** an option on **Coin Return v2**, the next version, which isn't built yet. **v1 doesn't have it.** There is no firmware for it yet either: section 4 is the plan. A loop-start phone needs none of this.
 
 ## 1. What is ground start and why does it matter?
 
@@ -10,7 +10,7 @@
 
 Phone goes off-hook, closing the tip/ring loop. The AG1171 detects current flow (SHK pin goes high) and the firmware provides dial tone. For incoming calls, the AG1171 applies ringing; the phone answers by going off-hook.
 
-The problem: **glare**. Both sides can seize the line at the same instant (CO starts ringing while the phone goes off-hook for an outgoing call). On a home phone this is rare and harmless. On a PBX trunk or payphone it causes misrouted calls and confused coin mechanisms.
+The problem: **glare**. Both sides can seize the line at the same instant (exchange starts ringing while the phone goes off-hook for an outgoing call). On a home phone this is rare and harmless. On a PBX trunk or payphone it causes misrouted calls and confused coin mechanisms.
 
 ### Ground start
 
@@ -18,59 +18,30 @@ Each side signals on a **different wire**, so seizure is unambiguous:
 
 | Direction | Who | Action | Other side detects |
 |---|---|---|---|
-| **Outgoing** (phone -> CO) | Phone grounds **RING** | Current flows: battery -> RING -> earth ground | CO sees RING current without TIP current = "station seizure" |
-| **Incoming** (CO -> phone) | CO grounds **TIP** | TIP goes to ~0 V | Phone sees TIP ground = "incoming call", then CO rings |
+| **Outgoing** (phone -> exchange) | Phone grounds **RING** | Current flows: battery -> RING -> earth ground | Exchange sees RING current without TIP current = "station seizure" |
+| **Incoming** (exchange -> phone) | Exchange grounds **TIP** | TIP goes to ~0 V | Phone sees TIP ground = "incoming call", then exchange rings |
 
 After seizure is acknowledged, both sides close the loop and the call proceeds as normal loop start.
 
 ### Why it matters for the payphone
 
-Western Electric single-slot coin phones (1D, 2D, and the HD550002C mechanism) use ground start. When the customer lifts the handset:
+**Coin-first** phones need it: the ones whose card says to deposit a coin before listening for dial tone. When the first coin lands in the hopper, the phone grounds RING through its coin mechanism. The exchange sees that and turns on dial tone.
 
-1. The phone grounds RING through the coin relay mechanism
-2. The CO detects RING ground and connects the line
-3. CO provides dial tone
-4. The coin mechanism controls collect/refund based on CO signaling
+**Dial-tone-first** phones don't: lifting the handset closes the loop, as on a home phone. That includes the GTE / Quadrum phone that v1 runs. On a Western Electric board name, the letter tells which it is (A coin first, C either, D dial tone first: see [Phones & relays](phones.md#payphone-types)).
 
-If the payphone runs on a loop-start line, the RING-ground seizure may or may not be detected correctly by the AG1171, because grounding one wire is not the same as closing a balanced loop through both wires. Some setups work by accident; others don't.
+On a loop-start line, a coin-first phone may or may not get dial tone, because grounding one wire isn't the same as closing the loop through both. Some work by accident; others don't.
 
 ---
 
-## 2. Hardware additions
+## 2. The hardware on v2
 
-Two things are needed on the Coin Return board, plus an earth-ground connection.
+Two circuits on the Coin Return board, plus a ground connection. The main Analog Redial board needs no change.
 
-### 2a. TIP ground switch (CO -> phone, incoming calls)
+### 2a. Grounding TIP (incoming calls)
 
-The CO must be able to ground the TIP lead to signal an incoming call before applying ringing.
+The exchange grounds TIP to announce a call before it rings. On v2, relay **K2** does that, driven by Q7 from U1's P7. Its pole 1 contacts come out on **J15**. (K1 can't be used: both of its poles switch the coin relay's polarity.)
 
-```
-TIP (from AG1171) ----+---- to phone
-                      |
-                  K_tip (relay or MOSFET)
-                      |
-                     GND
-```
-
-**Options:**
-
-| | Relay | MOSFET |
-|---|---|---|
-| Part | SPST, 5 V coil, >= 60 V contacts (e.g. G6K-2F, one pole) | N-channel, >= 60 V Vds, SOT-23 (e.g. BSS138 or AO3400A) |
-| Drive | TCA9534A (U1) pin -> NPN driver (same circuit as K1's Q2) + flyback diode | TCA9534A (U1) pin -> gate resistor; add a current-limit resistor in series with drain-to-GND path |
-| Current | 20-30 mA through contacts (phone's TIP ground draw) | Same, plus Rds(on) drop |
-| Galvanic isolation | Yes | No |
-| Board area | Larger | Smaller (SOT-23 + 2 resistors) |
-
-A relay is simpler and avoids any worry about MOSFET body-diode paths or voltage spikes.
-
-~~A second G6S-2 pole (K1) might work~~ — **no: K1 has no spare pole.** Both K1 poles are used for polarity reversal (pole 1 switches COIL_A between HV and RETURN; pole 2 switches COIL_B the opposite way). All 8 pins are committed. See [coin-board.md, Block B](coin-board.md#block-b-polarity-relay-and-the-coin-relay-connector).
-
-**K2 (added in v2)** is the dedicated ground-start relay, driven by Q7 from U1 P7. Its pole 1 contacts come out on **J15**.
-
-#### J15 terminal block (v2)
-
-J15 is a 3-pin screw terminal, wired in parallel with the line between [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) and the phone. Standard pair-1 colors: **TIP = green**, **RING = red**.
+**J15** is a 3-pin screw terminal, wired in parallel with the line between [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) and the phone. Standard pair-1 colors: **TIP = green**, **RING = red**.
 
 | J15 pin | Net | Wire to |
 |---|---|---|
@@ -81,7 +52,7 @@ J15 is a 3-pin screw terminal, wired in parallel with the line between [Analog R
 - K2's NO contact is on board GND, so K2 grounds Tip with no extra wiring, and the phone's ground wire lands on the same pin. K2's NC and its second pole are unused.
 - When the firmware raises GS (P7 high: Q7 on, K2 energized, D21 lit), Tip is grounded.
 
-### 2b. RING ground detector (phone -> CO, outgoing calls)
+### 2b. Sensing a grounded RING (outgoing calls)
 
 Detects the payphone grounding RING to seize the line. The board has both detectors, from one divider: an LM393 comparator (works without the ADS1115) and the ADS1115's AIN3 (reads the voltage).
 
@@ -119,11 +90,9 @@ The comparator's inputs have to stay inside its common-mode range, about 0 to VI
 - Ringing, and reversed line polarity, also move Ring past the threshold. The firmware must ignore RING_DET while ringing or reversed, and check SHK: Ring grounded with no loop current is a seizure, and loop current is a normal off-hook.
 - The detector needs the line's idle Ring to be below about −20 V: measure the AG1171's idle Ring against GND on the bench.
 
-### 2c. Earth ground connection
+### 2c. The ground connection
 
-Ground start requires an **earth ground** reference. The phone's chassis (metal housing on WE payphones) connects to building ground. The CO has its own ground.
-
-In the Analog Redial setup, the phone and board share the same ground (through the 5 V power supply), so "grounding RING" means connecting RING to the board's GND. The payphone's ground wire goes to **J15 pin 2**.
+On a real line, ground start works against **earth ground**: the exchange has its own, and the phone's housing is wired to the building's. With Analog Redial, the phone and the board share the board's ground instead, so "grounding RING" means connecting RING to the board's GND. The payphone's ground wire goes to **J15 pin 2**.
 
 ---
 
@@ -131,7 +100,7 @@ In the Analog Redial setup, the phone and board share the same ground (through t
 
 | Ref | Part | Purpose | LCSC |
 |---|---|---|---|
-| K2 | Panasonic TX2-5V (G6S-2 footprint), 5 V DPDT | Tip ground switch | hand solder |
+| K2 | Panasonic TX2-5V (G6S-2 footprint), 5 V DPDT | Tip ground switch | placed by JLCPCB |
 | Q7 | MMBT3904, SOT-23 | relay driver | C20526 |
 | D20 | 1N4148W, SOD-123 | flyback diode | C81598 |
 | D21, D22 | green LED, 0805 | K2 on, Ring grounded | C2297 |
@@ -152,7 +121,7 @@ U6 is a JLCPCB Basic part, so the detector adds no Extended-part fee.
 
 ---
 
-## 4. Firmware changes
+## 4. Firmware plan
 
 ### New config option
 
@@ -165,7 +134,7 @@ Settings -> Hardware -> Line mode: **Loop start** (default) | **Ground start**
 | **RING_GROUND_DETECTED** | RING voltage near 0 V AND SHK low (no loop) | Phone seized line via ground start; provide dial tone | Phone closes loop (SHK high) -> CONNECTED |
 | **TIP_GROUND_APPLIED** | Incoming call, ground-start mode | Close TIP ground switch, then apply ringing via AG1171 RM pin | Phone answers (SHK high) -> release TIP ground -> CONNECTED |
 
-### Detection logic (outgoing call, phone -> CO)
+### Detection logic (outgoing call, phone -> exchange)
 
 ```
 Every ~50 ms (ADS1115 poll or comparator interrupt):
@@ -184,10 +153,10 @@ Every ~50 ms (ADS1115 poll or comparator interrupt):
             state = CONNECTED
 ```
 
-### Incoming call sequence (CO -> phone)
+### Incoming call sequence (exchange -> phone)
 
 ```
-1. Close TIP ground switch (K_tip or MOSFET)
+1. Close the TIP ground switch (K2)
 2. Wait ~200 ms for phone to detect TIP ground
 3. Apply ringing (AG1171 RM pin)
 4. On answer (SHK goes high):
@@ -198,36 +167,18 @@ Every ~50 ms (ADS1115 poll or comparator interrupt):
 
 ### Interaction with coin mechanism
 
-The ground-start seizure event is when the firmware should start listening for coin switch closures (Nickel, Dime, Quarter inputs). The sequence:
+The expected sequence on a coin-first phone **[verify]**:
 
-1. Customer lifts handset -> phone grounds RING (ground-start seizure)
-2. Firmware detects seizure, plays "deposit coin" prompt or dial tone
-3. Customer deposits coin -> coin switch closure detected on TCA9534A (U1) pin
-4. Firmware plays dial tone (or second dial tone, depending on mode)
-5. Customer dials -> DTMF or pulse dialing proceeds normally
-
----
-
-## 5. PCB layout notes
-
-- **TIP ground switch** near the TIP trace from J2/J3 to the AG1171. If using K1's spare pole, just route K1's second pole contacts.
-- **RING sense divider** near the RING trace, short run to ADS1115 AIN input. Keep the high-impedance divider output away from switching noise (L2, Qa, D2).
-- **Earth ground pad** near J2/J3, on the board edge for easy wire access.
-- All new parts are low-voltage, low-current. No HV clearance needed beyond what's already required for the AG1171 tip/ring traces.
+1. The caller lifts the handset and drops a coin: its coin switch closes, and U1 sees it
+2. The coin reaches the hopper, and the phone grounds RING (the ground-start seizure)
+3. The firmware detects the seizure and plays dial tone
+4. The caller dials as normal
 
 ---
 
-## 6. Open questions
+## 5. Open questions
 
-- [x] ~~Does K1's spare DPDT pole have enough contact rating for TIP ground?~~ **No — K1 has no spare pole.** Both poles are used for polarity reversal (see [coin-board.md, Block B](coin-board.md#block-b-polarity-relay-and-the-coin-relay-connector)). K2 (added in v2) is the dedicated ground-start relay instead.
-- [x] ~~Which ADS1115 channel is free for RING sensing?~~ AIN3 (J13 removed on v2).
 - [ ] Does the AG1171 behave correctly when TIP is externally grounded (incoming call signaling)? It may see a fault condition. Test on bench.
 - [ ] Can the existing SHK detection reliably distinguish "RING grounded" from "loop closed"? If not, the ADC reading is the discriminator.
 - [ ] Polling rate: is ~50 ms (ADS1115 at 128 SPS cycling 4 channels) fast enough to catch a RING ground event? Phone holds RING ground for several hundred ms, so probably yes.
-- [ ] Payphone-specific: does the WE 1D/2D coin mechanism expect a specific timing on TIP ground before ringing? Check the BSP (Bell System Practice) documents.
-
----
-
-## 7. Scope
-
-**Add to the Coin Return board only.** The main Analog Redial board (home phones) does not need ground start — residential phones are all loop start. Implement as a per-line firmware config so it can be toggled without a hardware change (the hardware just needs to be present on the board).
+- [ ] Payphone-specific: does a coin-first Western Electric phone expect a specific timing on TIP ground before ringing? Check the BSP (Bell System Practice) documents.

@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · **Assembled v1** · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
 # Coin Return v1, assembled: wiring and bring-up
 
@@ -14,6 +14,8 @@ This page is for an **assembled and tested** Coin Return v1 board: how to cable 
 - A **multimeter** rated for at least 200 V DC, for the safety check on C1.
 
 ## 2. What's on the board
+
+![Coin Return v1 with its connectors labelled](pics/Coin_Return_v1_annotated.jpg)
 
 Every part is fitted, and the board has passed the bring-up below on the bench at low voltage (J14 off). **No shunts are fitted** on J7-J10 or J14: the board ships in its safe, about 19 V state.
 
@@ -157,6 +159,6 @@ Turn **Bench test mode off**. Lift the handset (the "please deposit" message pla
 
 ## 7. Once it works
 
-- **Enclose it.** Mount the board in an insulated housing or on the [3D-printed bracket](../HB-1301-B_phone_board/README.md), and keep the relay wires out of reach while it's powered.
+- **Enclose it.** Mount the board in an insulated housing or on the [3D-printed bracket](https://github.com/InaccurateLabs/Coin-Return/blob/main/HB-1301-B_phone_board/README.md), and keep the relay wires out of reach while it's powered.
 - **Troubleshooting:** see the [build guide's troubleshooting](build-coin-board.md#7-troubleshooting) for coins not counting, a flaky board (usually VIO or ground at a crimp), and a relay that doesn't move.
 - **How it works:** the [board reference](hardware-coin-board.md) covers every connector, jumper and signal.

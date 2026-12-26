@@ -1,8 +1,8 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · **Build v1** · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
 # Build the Coin Return board (v1), step by step
 
-> **Built and working with one payphone.** This page is for the Coin Return v1 board only. How it works, every connector and jumper, and the first power-up are in the [board reference](hardware-coin-board.md); read its [safety section](hardware-coin-board.md#safety-first-high-voltage) first.
+> **Built and working with one payphone.** This page is for a v1 board you solder yourself. If yours came assembled, use [wiring and bring-up](coin-board-v1-assembled.md) instead. How the board works, with every connector and jumper, is in the [board reference](hardware-coin-board.md); read its [safety section](hardware-coin-board.md#safety-first-high-voltage) first.
 
 From a board that arrives from JLCPCB with its surface-mount parts on to a board ready for its first power-up. You order the board and have JLCPCB place the small parts ([ordering](hardware-coin-board.md#8-ordering-and-building)), then buy the larger parts below and solder them yourself.
 
@@ -50,8 +50,6 @@ JLCPCB places everything else. These are the parts you buy and solder, for one v
 | | | **J13** 1 × 3 pin header (optional) | | | Spare analog input |
 
 The phone's own plugs mate with J2 and J3 (a Molex KK 396 housing and crimps). If you build a cable instead, match the housing to the header you chose.
-
-**Building a v2 board?** Use the [v2 build guide](build-coin-board-v2.md) instead.
 
 The surface-mount parts JLCPCB places (U1, U2, the MOSFETs, diodes, inductors, resistors and small capacitors) are listed in the [BOM](https://github.com/InaccurateLabs/Coin-Return/blob/main/Payphone_coin_board_v1/jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv).
 
@@ -101,7 +99,7 @@ Fit the connectors you chose in [section 1](#1-choose-your-build):
 
 Check each one sits flat on the board before soldering. Put the screw terminals' wire openings on the side where you'll bring the wires in.
 
-> **Errata — J3 (v1 only):** the KK 396 header for J3 must be fitted **with its polarizing wall facing the opposite direction from the silkscreen**. The silkscreen outline is reversed. If you fit it as drawn, the phone's plug won't reach: it hits the wall instead of sliding over it. Turn the header 180° from the outline, so the wall faces the board edge, and the plug slides on from outside. The pin order stays the same (pin 1 is still pin 1). J2 is correct as drawn; only J3 is affected.
+> **Turn J3 around (v1 errata):** the KK 396 header for J3 must be fitted **with its polarizing wall facing the opposite direction from the silkscreen**. The silkscreen outline is reversed. If you fit it as drawn, the phone's plug won't reach: it hits the wall instead of sliding over it. Turn the header 180° from the outline, so the wall faces the board edge, and the plug slides on from outside. The pin order stays the same (pin 1 is still pin 1). J2 is correct as drawn; only J3 is affected.
 
 ### Step 7: U4's socket, then U4 (optional)
 
@@ -140,35 +138,16 @@ If U1 or U4 don't answer: check the cable, especially VIO (pin 4) and GND (pin 1
 
 ### Step 2: coin switches
 
-Before wiring anything, try plugging the phone's coin switch cable into J3 as-is — there's no downside, and it might just work. The board pulls each input up to VIO; closing a switch to common (GND) reads low. Each input has its own LED on the board.
+Plug the phone's coin switch cable into J3. The board pulls each input up to VIO; closing a switch to common (GND) reads low. Each input has its own LED on the board.
 
-**J3 pinout and the coin switch cable:**
+| J3 pin | Coin | Wire (GTE / Quadrum phone) |
+|---|---|---|
+| 1 | nickel | blue |
+| 2 | dime | red |
+| 3 | quarter | white |
+| 4 | common (GND) | green |
 
-```
-        J3 (looking at the board, pins left to right)
-        pin 1       pin 2       pin 3       pin 4
-        NICKEL      DIME        QUARTER     COMMON (GND)
-        blue wire   red wire    white wire  green wire
-          |           |           |           |
-          +--- 10k ---+--- 10k ---+--- 10k ---+--- to GND
-          |  pull-up   |  pull-up   |  pull-up
-         to VIO       to VIO       to VIO
-
-   Inside the phone, each coin closes its switch between
-   its wire and the green common wire:
-
-        +3.3V (VIO)              Phone's coin switches
-          |                      ┌─────────────────────┐
-         10k                     │   ○ nickel (blue)   │
-          |                      │   ○ dime   (red)    │
-   J3.1 --+---- blue wire ------│---/ ○                │
-          |                      │   ○ quarter (white)  │
-         LED                     │       |              │
-          |                      │   ○ common (green)   │
-         GND                     └───────|──────────────┘
-                                         |
-   J3.4 ------ green wire --------------+---- GND on board
-```
+Inside the phone, each coin closes its switch between its own wire and the green common.
 
 Close each coin switch by hand (or drop a coin): the Bring-up pane shows it, and the board's LED for that input blinks. The Log pane counts each coin.
 
@@ -182,7 +161,7 @@ Close each coin switch by hand (or drop a coin): the Bring-up pane shows it, and
 2. The 20 V rail should read about **20 V** and HV about **19 V**. Check both with a meter.
 3. If you have a **100 Ω 5 W resistor** or a **12-24 V relay coil**, connect it across J11 (or J2) temporarily: press Collect and Return. The board should read a firing current. This confirms the firing path works before you go to high voltage.
 
-### Step 4: first high-voltage test — start low
+### Step 4: first high-voltage test, starting low
 
 > ⚠️ **From here on, C1 charges to dangerous voltages.** Don't touch the board, the relay wires, or C1's leads while HV is on. After each test, wait for D7 (the red HV LED) to go dark, then **measure C1 with a meter** before touching anything.
 
@@ -190,8 +169,8 @@ Add shunts **one at a time**, starting from the lowest voltage. Connect the coin
 
 | Step | Shunts fitted | HV (about) | What to check |
 |---|---|---|---|
-| 4a | **J14 only** | **52 V** | HV on for 10 s. Read the voltage on the Bring-up pane and with a meter. The relay probably won't move yet — that's fine |
-| 4b | **J14 + J9** | **60 V** | Try Collect. Watch the coin flap. If it moves all the way, stop here — this is enough voltage |
+| 4a | **J14 only** | **52 V** | HV on for 10 s. Read the voltage on the Bring-up pane and with a meter. The relay probably won't move yet, which is fine |
+| 4b | **J14 + J9** | **60 V** | Try Collect. Watch the coin flap. If it moves all the way, stop here: this is enough voltage |
 | 4c | **J14 + J8** | **78 V** | Try again if the flap didn't move at 60 V |
 | 4d | **J14 + J7** | **87 V** | The GTE / Quadrum phone needs this: the levers are stiffer than the relay alone on the bench |
 | 4e | Higher combos | up to **119 V** | Only if the relay still doesn't move. See the [voltage table](hardware-coin-board.md#2-connectors) for every combination |
@@ -208,39 +187,40 @@ Once the relay moves, check that Collect and Return go the right way:
 2. Press **Return**: the flap should swing to the **coin return** side.
 3. If they're backwards, tick **"Collect and return are the wrong way round"** on the Coin Return board card (Settings pane) rather than rewiring. The firmware swaps the direction.
 
-The Bring-up pane's current plot shows the coil current through the pulse (sampled about every 1.7 ms) and HV beside it. You can see when the relay's own contact cuts the current and how far C1 sagged. If the current looks like a short (very high, very fast), the board drops FIRE early to protect itself — check the wiring.
+The Bring-up pane's current plot shows the coil current through the pulse (sampled about every 1.7 ms) and HV beside it. You can see when the relay's own contact cuts the current and how far C1 sagged. If the current looks like a short (very high, very fast), the board drops FIRE early to protect itself: check the wiring.
 
 ### Step 6: full test with coins
 
 1. Turn **Bench test mode off**.
 2. Lift the handset. The board plays the "please deposit" message.
 3. Drop coins. The Log pane shows each coin counted, and each collect or return with its reason (on answer, at hang-up, or as each coin drops, depending on the settings).
-4. Make a call and hang up. Coins should be collected on answer and any overpayment returned at hang-up.
+4. Make a call and hang up. With the default settings, the coins are collected when the call is answered. Hang up with no answered call and they are returned.
 
 ## 7. Troubleshooting
 
 ### If a coin isn't counted
 
-The Bring-up pane's step 3 shows, for each coin input, the coins counted, the closures too short to count, and the longest closure seen.
+The Bring-up pane's step 3 shows, for each coin input, the coins counted, the closures too short to count, and the longest closure seen. On the GTE / Quadrum phone each switch closes for 40-95 ms a coin, far longer than the board needs.
 
 | What you see | Likely cause |
 |---|---|
 | Nothing on any input | The cable or a crimp. Check continuity on each wire end to end |
 | Nickel works, dime and quarter don't | The J3 plug is in backwards (the GTE / Quadrum phone's plug is symmetrical enough to force in) |
-| A coin shows on the wrong input | Two wires are swapped in the plug. Check which wire is which colour at J3 |
+| A coin shows on the wrong input | Two wires are swapped in the plug. Check the colours at J3 |
 | "Too short" closures | The switch closes for under 3 ms. Try the Coin switch capture to measure it |
 
 ### If the board is flaky: check VIO and ground first
 
-U1 and U4 need **VIO to stay above 3.0 V** with a clean ground. Measure VIO to GND at J6 (or J1) pins 4 and 1 while the HV test runs, and compare with the main board's J11.
+U1 and U4 need **VIO to stay above 3.0 V** with a clean ground. Measure VIO to GND at J6 (or J1) pins 4 and 1 while the HV test runs, and compare it with the main board's J11: they should agree within 0.1 V. Step 0 of the Bring-up pane counts I²C errors while the page is open.
 
 | What you see | Likely cause |
 |---|---|
 | "Coin Return board stopped answering" then "answering" | VIO or GND open or intermittent at a crimp |
 | "lost power" or "lost its settings" when K1 clicks | The supply sags: a thin or poorly crimped VIO, GND or 5 V wire |
 | The EN_HV LED blinks and goes out | U1 reset, same cause |
-| The 20 V rail reads about 14 V when a meter says 19-20 V | U4 is below its 2.0 V minimum; VIO is too low |
-| VIO is 0 V at the Coin Return board | A bad crimp or a pin not seated in the housing |
+| The 20 V rail reads about 14 V when a meter says 19-20 V, and HV reads about 1.7 times too high | VIO is too low: U4 is below its 2.0 V minimum, so its readings are wrong |
+| VIO is 0 V at the Coin Return board but 3.3 V at the main board | A bad crimp or a pin not seated in the housing |
+| VIO is under about 3.0 V even at the main board | The ESP32 module's own 3.3 V regulator is the limit. A clone module's is smaller than the DevKitC-1's |
 
 ### If the relay doesn't move
 
@@ -253,4 +233,4 @@ U1 and U4 need **VIO to stay above 3.0 V** with a clean ground. Measure VIO to G
 
 ---
 
-**Next: [Coin Return board reference](hardware-coin-board.md)** — how the board works, every connector and jumper, and the design details.
+**Next: [Coin Return board reference](hardware-coin-board.md)**: how the board works, every connector and jumper, and the design details.

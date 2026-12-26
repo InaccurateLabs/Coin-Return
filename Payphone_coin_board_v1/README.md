@@ -1,4 +1,8 @@
+[Coin Return](../README.md) · [Phones & relays](../docs/phones.md) · [v1 reference](../docs/hardware-coin-board.md) · [Build v1](../docs/build-coin-board.md) · [Assembled v1](../docs/coin-board-v1-assembled.md) · [v2 reference](../docs/hardware-coin-board-v2.md) · [Build v2](../docs/build-coin-board-v2.md) · [Firmware](../docs/payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
+
 # Coin Return v1
+
+![The Coin Return v1 board](../docs/pics/coin-board-v1.jpg)
 
 **Built and working on one payphone.** This is the board to build. One v1 runs a GTE / Quadrum payphone on an [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) v6 board: it reads the phone's coin switches and collects or returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones are untried.
 
@@ -28,7 +32,7 @@ It is for **loop-start** phones: lift the handset and there's dial tone. The nex
 - [Assembled board: wiring and bring-up](../docs/coin-board-v1-assembled.md): for a board that arrives built, including the cable to Analog Redial v6, v6.1 and v7
 - [Build guide](../docs/build-coin-board.md): parts to order, step by step, with photos
 - [Board reference](../docs/hardware-coin-board.md): connectors, settings, safety
-- [Design, wiring and parts](../docs/coin-board.md): how it works, pin by pin, and what the first board showed on the bench
+- [Design notes](../docs/coin-board.md): how it works, pin by pin, and what the first board showed on the bench
 - [Firmware](../docs/payphone-firmware.md): the Payphone tab and the Coin Return board driver
 
 The 3D-printed mounting bracket is in `../HB-1301-B_phone_board/Mounting_bracket/` (see [its README](../HB-1301-B_phone_board/README.md)).

@@ -1,3 +1,5 @@
+[Coin Return](../README.md) · [Phones & relays](../docs/phones.md) · [v1 reference](../docs/hardware-coin-board.md) · [Build v1](../docs/build-coin-board.md) · [Assembled v1](../docs/coin-board-v1-assembled.md) · [v2 reference](../docs/hardware-coin-board-v2.md) · [Build v2](../docs/build-coin-board-v2.md) · [Firmware](../docs/payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
+
 # Coin Return v2
 
 v2 is the next version: v1 with fixes for what the first board showed, plus ground start as an option for coin-first phones. A loop-start phone doesn't use it and works as on v1. The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been built or tested yet; [Coin Return v1](../Payphone_coin_board_v1/) is built and working, and is the one to build today.

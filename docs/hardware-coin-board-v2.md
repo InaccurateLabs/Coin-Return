@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v2](build-coin-board-v2.md) · [Board reference v2](hardware-coin-board-v2.md)
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · **v2 reference** · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
 # Board reference: Coin Return v2
 
@@ -28,7 +28,7 @@ To build one, follow [Build the Coin Return board v2](build-coin-board-v2.md), w
 | **Ground start** | none | **K2** relay grounds Tip (from U1 P7), **U6** (LM393) detects Ring grounded; both on **J15** (Tip, GND, Ring) |
 | **U1 P0** | coin 4 | coin 4 **or** the Ring detector, chosen with a shunt on **J16** |
 | **U4 AIN3** | spare input on J13 | **Ring voltage** (J13 removed) |
-| **Assembly** | some surface-mount parts left for you to solder | **JLCPCB places every surface-mount part**; you fit only the through-hole ones |
+| **Assembly** | some surface-mount parts left for you to solder | **JLCPCB places every surface-mount part**; and the relays and 2-pin headers; you fit the other through-hole parts |
 | **J12** | 2.54 mm screw terminal | 5.00 mm screw terminal |
 | **JP1, C20** | present | removed (U5 makes VIO; C5 covers the 5 V input) |
 | **Phone-line spacing** | | J15's Tip and Ring copper kept 0.8 mm from everything else |
@@ -241,7 +241,7 @@ JST XH headers are keyed, so the plug only goes in one way, and a ready-made cab
 
 ## 9. Ordering
 
-JLCPCB makes the board and places **all the surface-mount parts**, from the files in [`Payphone_coin_board_v2/jlcpcb/production_files/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v2/jlcpcb/production_files) (gerbers, BOM and placement). Several of them (U3, D3, F1, C5, C7, C14 and others) are JLCPCB Extended parts, which add a small setup fee each. You fit only the through-hole parts: C1 and C9, K1 and K2, the connectors and jumper headers, and U4 (a ready-made ADS1115 module). The parts list is in the [build guide](build-coin-board-v2.md#3-parts-to-buy).
+**Wait for the first boards to be tested before ordering your own.** JLCPCB makes the board and places **all the surface-mount parts**, from the files in [`Payphone_coin_board_v2/jlcpcb/production_files/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v2/jlcpcb/production_files) (gerbers, BOM and placement). Several of them (U3, D3, F1, C5, C7, C14 and others) are JLCPCB Extended parts, which add a small setup fee each. It also solders the 2-pin jumper headers and both relays (K1, K2). You fit the rest: C1 and C9, the connectors, J16 and U4 (a ready-made ADS1115 module). The parts list is in the [build guide](build-coin-board-v2.md#3-parts-to-buy).
 
 C5, C7 and C14 have dual footprints: they also take an 8 mm through-hole 100 µF 50 V capacitor with 3.5 mm leads, if you'd rather leave them off the JLCPCB order.
 
@@ -255,5 +255,5 @@ The firmware is on Analog Redial's **Payphone** tab (Settings → Payphone, mark
 - [Board reference: Coin Return v1](hardware-coin-board.md) and [its build guide](build-coin-board.md)
 - [Ground-start notes](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/ground-start.md): the design background and the firmware plan
 - [Payphone firmware](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/payphone-firmware.md): the Payphone tab and the Coin Return board's driver
-- [Payphone project overview](https://github.com/InaccurateLabs/Coin-Return/blob/main/README.md): the pieces, status, what each known payphone needs
+- [Coin Return home](https://github.com/InaccurateLabs/Coin-Return/blob/main/README.md): the pieces, status, what each known payphone needs
 - [telesfor.org payphone wiki](https://telesfor.org/payphones/doku.php?id=smart): smart (COCOT) and coin-line payphones, and how to identify one

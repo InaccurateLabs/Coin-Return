@@ -1,6 +1,8 @@
-# Coin Return: design, wiring and parts
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
-**Built and working (v1), for loop-start phones.** v2 adds ground start as an option ([v2 board reference](hardware-coin-board-v2.md)). One board was built 2026-11-13 and runs the GTE / Quadrum payphone: coin switches, HV at every shunt setting tried (19, 52, 60, 87 and 112 V), collect and return. Section 11 has what the first board showed. Items still marked **[verify]** were not measured. Reference designators and pin numbers match `../Payphone_coin_board_v1/Payphone_coin_board_v1.kicad_sch`. For the short public version, see [docs/hardware-coin-board.md](hardware-coin-board.md); for the phone and its firmware, [README.md](../README.md) and [payphone-firmware.md](payphone-firmware.md).
+# Design notes: Coin Return v1
+
+**Built and working (v1), for loop-start phones.** v2 adds ground start as an option ([v2 board reference](hardware-coin-board-v2.md)). This page is for changing or repairing the board: to build or use one, start with the [build guide](build-coin-board.md) or the [board reference](hardware-coin-board.md). One board runs the GTE / Quadrum payphone: coin switches, HV at every shunt setting tried (19, 52, 60, 87 and 112 V), collect and return. Section 11 has what the first board showed. Items still marked **[verify]** were not measured. Reference designators and pin numbers match `../Payphone_coin_board_v1/Payphone_coin_board_v1.kicad_sch`. The firmware is on [its own page](payphone-firmware.md).
 
 > ⚠️ **High voltage, up to 119 V DC on a 220 µF capacitor.** Read [Safety first](hardware-coin-board.md#safety-first-high-voltage) before you build or power the board. It is provided as is.
 
@@ -9,8 +11,6 @@
 | [1. Design](#part-1-design) | how the board works: connectors, logic, the two power stages, coin inputs, cable, bench checks |
 | [2. Output stage wiring](#part-2-coin-relay-output-stage-what-connects-where) | relay driver, polarity relay and firing switch, pin by pin |
 | [3. Parts and PCB layout](#part-3-parts-and-pcb-layout) | parts list, what JLCPCB places, layout and routing |
-
-The bench measurements of the coin relay and the patent notes are in a local working file (not in git).
 
 
 ## Part 1: Design
@@ -648,7 +648,7 @@ The board is surface-mount, with through-hole only for C1, K1, U4's module and t
 | C26 | 100 nF | **50 V or more**: on the 20 V rail (C28233, 100 V, the board's 100 nF part) |
 | C28 | 100 nF | X7R: compensation zero (1.6 Hz) |
 
-The full list, with LCSC numbers, is [`jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv`](../Payphone_coin_board_v1/jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv).
+The full list, with LCSC numbers, is [`jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv`](https://github.com/InaccurateLabs/Coin-Return/blob/main/Payphone_coin_board_v1/jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv).
 
 #### Hand-solder parts to purchase (v1) · about $12 from DigiKey + $2 from AliExpress
 

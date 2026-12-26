@@ -1,6 +1,16 @@
-# Phones and coin relays: what works with Coin Return
+[Coin Return](../README.md) · **Phones & relays** · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
-[Back to the main page](../README.md). This page is the detail behind it: which phones the Coin Return board can run, how each kind of phone reports coins and works its relay, and what has been measured on the phones tried so far.
+# Phones & relays: what works with Coin Return
+
+Which phones the Coin Return board can run, what each kind needs, and what has been measured on the ones tried so far:
+
+| Phone | Status |
+|---|---|
+| [GTE / Quadrum 120B style](#gte--quadrum-120b-style-the-projects-first-phone) | **Working with Coin Return v1:** coins counted, collected and returned |
+| [Western Electric 3-slot](../Western_Electric_3-slot/WIRING.md) | **Working as a phone, without a Coin Return board.** Coins are counted by their bell and gong; collect and return not tried |
+| [Protel 7000](#protel-7000-the-projects-second-phone-details) | **Not working yet:** its own chassis has to be bypassed first |
+
+Items marked **[verify]** haven't been measured.
 
 ## Payphone types
 
@@ -28,7 +38,7 @@ Payphones differ in how they report coins and how their coin relay is driven. Th
 
 Single-slot board names (from telesfor.org): first digit 1 wall, 2 flush, 3 electronic; letter A coin first, C coin first or dial tone first, D dial tone first, E postpay; last digit 1 rotary, 2 Touch-Tone, 3 manual. So a 1D2 is a wall-mounted, dial-tone-first, Touch-Tone phone.
 
-Only the Coin Return board choice, on the first phone, has been tried. The menu labels every other choice "untested" until a phone has been shown to work with it, and the Coin tones card carries the same label: no real phone's coin tones have been heard yet.
+Two choices have been tried: the Coin Return board, on the GTE / Quadrum phone, and the 3-slot's own bell and gong. The menu labels every other choice "untested" until a phone has been shown to work with it, and the Coin tones card carries the same label: no real phone's coin tones have been heard yet.
 
 ## Measured phones
 
@@ -48,8 +58,8 @@ One section per phone that has been measured. A measured phone is also a `KNOWN[
 | Direction | white positive: lever left, **collect** (bench; confirm in the phone) **[verify]**; reversed: lever right, return |
 | Switch-off | a contact on the white-green path opens as the relay operates, so it switches itself off |
 | Coin Return board settings | relay on **J2**; J10 off; HV: **J14 + J7 (87 V)** (60 V and 78 V don't give the relay enough current with the phone's levers attached); pulse **100 ms** works (the armature moves at about 65-70 ms, seen as a dip in the coil current), 100-150 ms; swap **off**, the default (confirmed in the phone: collect and return both go the right way; on the bench alone, white positive collected, which looked like "on"); coin 4 is 0 (not fitted) |
-| Tested | **yes**: collect and return in the phone, on answer and at hang-up (2026-11-14/15, 87 V, 100 ms) |
-| Source | photos and bench tests, 2026-10-24 to 2026-10-31 |
+| Tested | **yes**: collect and return in the phone, on answer and at hang-up (87 V, 100 ms) |
+| Source | photos and bench tests |
 
 ### Protel 7000 (the project's second phone, [details](protel-7000.md))
 
@@ -64,7 +74,7 @@ One section per phone that has been measured. A measured phone is also a `KNOWN[
 | Relay voltage | **TBD**: not measured. Protel's manual specifies an "industry standard (48V, 3-wire relay)", which its board makes from the 4.8 V pack **[verify]** |
 | Coin Return board settings | relay on **J11**, common on pin 2 **[verify]**; J10 **on** (two coils) **[verify]**; HV: a 48 V relay needs **J14 alone (52 V)**: try J14 off (about 19 V) first **[verify]**; pulse and swap not known; coin 4 is 0 |
 | Tested | **no** |
-| Source | the user's notes, 2026-12-06; Protel's Flash 7000 installation manual (FL7000IUG2.0, telesfor.org) |
+| Source | bench notes; Protel's Flash 7000 installation manual (FL7000IUG2.0, telesfor.org) |
 
 Notes on the settings:
 
@@ -72,7 +82,7 @@ Notes on the settings:
 - **Pulse** and **Swap** are on the Payphone tab's Coin Return board card. Swap reverses which way Collect and Return drive the relay.
 - **Coin 4** is the cents value of the fourth coin input (0 = only logged).
 
-### What the first phone taught
+### What the GTE / Quadrum phone taught
 
 - **The relay latches its flap down.** After a fire the white flap stays down, and the relay can't fire again while it is (its own contact is open): the firmware reports "no current (latched down?)". The next coin entering the chute pushes it back up. A stiff coin lever that wouldn't return caused the stuck-down states on the bench, and sent every coin straight to the box: it needed taking out and oiling.
 - **Bench voltage isn't phone voltage.** The relay moved at 60 V on the bench, alone; in the phone, with its levers attached, it needs 87 V.
@@ -80,10 +90,6 @@ Notes on the settings:
 - **The coin return lever** ("coin release") only widens the coin path to free a jam; it doesn't return the hopper's coins.
 - **A reversed J3 plug** counts nickels but not dimes or quarters.
 - **Marginal 3.3 V on the cable** (a bad crimp, or a clone module's small regulator) gives odd ADC readings and resets; Coin Return v2 has its own regulator for this.
-
-### The second phone: Protel 7000
-
-A smart (COCOT) phone on a Protel model 7000 chassis, with a two-coil QTI coin relay. Everything about it is on its own page, [protel-7000.md](protel-7000.md): photos, connectors, the relay, the chassis's diagnostic codes, initialising, bypassing the chassis, and adding a ringer.
 
 ### Still to find out for the first phone
 

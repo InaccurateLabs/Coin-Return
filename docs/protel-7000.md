@@ -10,7 +10,7 @@ A smart (COCOT) payphone on a Protel model 7000 electronic chassis, bought 2026-
 
 *The chassis board out of its case. Left: EPROM DD7018-00-69A and the Protel ASIC. Right: the power section, with a relay, a transformer, a backup cell holder and the NiCad pack (white, bottom right).*
 
-> **Doesn't work with Analog Redial's coin features while its chassis is fitted.** The chassis counts the coins itself (its electronic coin validator; it says each coin's value, "5 cents"), and works the coin relay, so the coin board can't. This one's chassis also never closed the loop (no dial tone, \*3 loop-current test fails: its line switch T2 is never driven). The plan is to bypass it with a 2110V coinless phone board and a keypad adapter board (section 8).
+> **Doesn't work with Analog Redial's coin features while its chassis is fitted.** The chassis counts the coins itself (its electronic coin validator; it says each coin's value, "5 cents"), and works the coin relay, so the Coin Return board can't. This one's chassis also never closed the loop (no dial tone, \*3 loop-current test fails: its line switch T2 is never driven). The plan is to bypass it with a 2110V coinless phone board and a keypad adapter board (section 8).
 
 ## 1. Identification
 
@@ -47,12 +47,12 @@ Two coils (left collect, right return) on three wires: **green, red, white**. Th
 
 **Readings so far:** 27 k for each coil, 127 k green-white, 280 k green-red, all drifting while the meter was on them. They were taken with the plug on the chassis, so they include its circuit (a capacitor charging makes a reading drift). **To do:** unplug the 3-pin connector and measure green-red, green-white and red-white on a low range.
 
-**Drive voltage:** not known. The chassis has a relay and a transformer next to a large capacitor, so it probably boosts the 4.8 V pack to a higher voltage to fire the relay, as the coin board does for the first phone (87 V) **[verify]**. To find out, put a meter (or the scope) across the relay plug during the diagnostic relay test (\*1 and \*2, section 5) **with a coin in**. Expect a high voltage there.
+**Drive voltage:** not known. The chassis has a relay and a transformer next to a large capacitor, so it probably boosts the 4.8 V pack to a higher voltage to fire the relay, as the Coin Return board does for the first phone (87 V) **[verify]**. To find out, put a meter (or the scope) across the relay plug during the diagnostic relay test (\*1 and \*2, section 5) **with a coin in**. Expect a high voltage there.
 
-**On the coin board** (if the chassis is bypassed):
+**On the Coin Return board** (if the chassis is bypassed):
 - If the relay turns out to be two coils with a common, wire it to **J11** with the common on pin 2 and fit **J10**. In that mode the common is always the positive end.
 - If it is one polarized coil plus a position switch, as on the first phone, use **J2**.
-- It looks like G-Tel's **Elcotel 48V Dual-Solenoid Relay & Hopper** (90-12517, for GTE-style housings), so it is probably a 48 V relay **[verify]**. The coin board's J14 alone (no J7-J9) gives 52 V, the nearest setting. Start at 19 V (J14 off) with short pulses, then fit J14.
+- It looks like G-Tel's **Elcotel 48V Dual-Solenoid Relay & Hopper** (90-12517, for GTE-style housings), so it is probably a 48 V relay **[verify]**. The Coin Return board's J14 alone (no J7-J9) gives 52 V, the nearest setting. Start at 19 V (J14 off) with short pulses, then fit J14.
 
 ## 4. Running it on its own chassis (the easiest way)
 
@@ -147,11 +147,11 @@ Without the chassis the phone has no electronics of its own. The keypad, hook sw
    - The plan: a 2110V coinless phone board (G-Tel, $29) as the phone circuit, with a keypad adapter board between it and the keypad: [keypad-adapter.md](keypad-adapter.md).
    - Wire the parts to an ordinary phone's circuit: a cheap touch-tone phone's board (network and DTMF dialler) is the simplest.
    - Its tip and ring then go to Analog Redial.
-2. **Coins:** the trigger switch's 4-wire cable to the coin board's **J3**, if the switches are plain contacts, which the orange fingers suggest **[verify]**.
-3. **Coin relay:** to the coin board, as in section 3.
+2. **Coins:** the trigger switch's 4-wire cable to the Coin Return board's **J3**, if the switches are plain contacts, which the orange fingers suggest **[verify]**.
+3. **Coin relay:** to the Coin Return board, as in section 3.
 4. **Ringer:** none. Pick a donor phone with an electronic ringer (a piezo sounder on its board) and mount it in the housing, or fit a bell (see below).
 
-A working chassis doesn't help here: it owns the coin switches, the relay and the voice prompts (set with ExpressNet and a modem, not from the keypad), so the coin board can't run the coins while it's fitted. With the chassis, Analog Redial only gives it a line ("Its own smart board" in the Payphone tab).
+A working chassis doesn't help here: it owns the coin switches, the relay and the voice prompts (set with ExpressNet and a modem, not from the keypad), so the Coin Return board can't run the coins while it's fitted. With the chassis, Analog Redial only gives it a line ("Its own smart board" in the Payphone tab).
 
 ## 9. A ringer
 

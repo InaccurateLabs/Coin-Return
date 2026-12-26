@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board v2](build-coin-board-v2.md) · [Board reference v2](hardware-coin-board-v2.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v2](build-coin-board-v2.md) · [Board reference v2](hardware-coin-board-v2.md)
 
 # Board reference: Coin Return v2
 
@@ -10,10 +10,10 @@ The Coin Return board connects a payphone's coin mechanism to Analog Redial. It 
 
 1. **Fires the coin relay** in either direction, to collect the coins in the hopper or return them. The high voltage for this is made on the board: 52-119 V for the HD550002C relay, or about 19 V for 12-24 V relays.
 2. **Reads the coin switches:** 5, 10 and 25 cents, plus a fourth input for another coin or a coin acceptor.
-3. **Ground start** for coin-line phones that wait for it: a relay grounds Tip, and a detector sees the phone ground Ring.
-4. **Talks to the main board over I²C**, on a 5-wire cable. The high voltage never goes down that cable: it exists only on the coin board and on the short wires to the coin relay.
+3. **Ground start, as an option,** for coin-first phones that need it (no firmware for it yet): a relay grounds Tip, and a detector sees the phone ground Ring.
+4. **Talks to the main board over I²C**, on a 5-wire cable. The high voltage never goes down that cable: it exists only on the Coin Return board and on the short wires to the coin relay.
 
-It plugs into Analog Redial's **J11** I²C accessory header with a cable on v6.1 (the boards being made now) and v7. Before plugging in, check that the main board's +5 V pin meets the coin board's +5 V pin (see [the cable](#8-the-cable-to-the-main-board)).
+It plugs into Analog Redial's **J11** I²C accessory header with a cable on v6.1 (the boards being made now) and v7. Before plugging in, check that the main board's +5 V pin meets the Coin Return board's +5 V pin (see [the cable](#8-the-cable-to-the-main-board)).
 
 To build one, follow [Build the Coin Return board v2](build-coin-board-v2.md), which ends with the first power-up and bring-up.
 
@@ -64,7 +64,7 @@ This design has no safety certification (UL, CE or similar). It is a hobby proto
 ## 1. Overview
 
 ```
- Analog Redial (J11)                   COIN BOARD v2
+ Analog Redial (J11)                   COIN RETURN v2
  +5V  --- J1.5 / J6.1 --> F1 --> [stage 1: 5 V -> 20 V] --> [stage 2: 20 V -> HV] --> C1 + C9 (52-119 V)
                          +-> U5 3.3 V regulator = VIO      ^ J14, J7-J9                  |
  SDA  --- J1.3 / J6.3 --+                                                                    |
@@ -136,10 +136,10 @@ Every combination is valid, and the same table is printed on the board. A missin
 |---|---|
 | ES8388 codec (main board) | 0x10 |
 | TCA9534A, the main board's expander (v6 and later) | 0x38 |
-| **U1** TCA9534A (coin board) | **0x39** |
-| **U4** ADS1115 (coin board) | **0x48** |
+| **U1** TCA9534A (Coin Return board) | **0x39** |
+| **U4** ADS1115 (Coin Return board) | **0x48** |
 
-The main board has the I²C pull-ups, so the coin board's own (R42, R43) aren't fitted. Fit them only to use the board with a host that has none.
+The main board has the I²C pull-ups, so the Coin Return board's own (R42, R43) aren't fitted. Fit them only to use the board with a host that has none.
 
 **VIO is made on the board.** U5 makes 3.3 V from the 5 V input, after F1, and U1, U4, U6 and the LEDs run from it. On v1 the logic ran from the main board's 3.3 V over the cable, and a poor crimp or a clone ESP32 module's small regulator could pull it low. The main board's 3.3 V pin (J1 pin 4, J6 pin 2) is on the connector but not connected to anything. The I²C lines work at 3.3 V, which suits Analog Redial and any other 3.3 V host. A 5 V-only host needs a level shifter.
 
@@ -183,7 +183,7 @@ If a relay moves the wrong way, tick **"Collect and return are the wrong way rou
 
 - The phone's coin switches are passive: green is the common, and it closes briefly to white, red or blue for a quarter, dime or nickel. The board ties the common to GND and pulls each line up to VIO, so a closure reads low.
 - Each line has a 1 ms RC filter and its own LED. The firmware polls every 3 ms and debounces. On the GTE / Quadrum phone each switch closes for 40-95 ms per coin (measured).
-- **Coin 4** (J12 pin 2) is wired the same, for a 50¢ or $1 switch, a coin-present switch or a coin acceptor's pulse output. It reaches U1's P0 only with J16's shunt on **1-2**. Set what it's worth on the Coin board card (0 means log it only).
+- **Coin 4** (J12 pin 2) is wired the same, for a 50¢ or $1 switch, a coin-present switch or a coin acceptor's pulse output. It reaches U1's P0 only with J16's shunt on **1-2**. Set what it's worth on the Coin Return board card (0 means log it only).
 - A Schottky diode (D16-D19) in each input lets the inputs take a switch to GND, an open-collector output or a logic output of **any voltage up to 40 V**, all active low. An active-high output needs its own inverter, and the inputs aren't protected against a negative voltage.
 
 ## 7. Ground start
@@ -228,9 +228,9 @@ The cable carries only 5 V, 3.3 V (unused here), GND, SDA and SCL. The only wire
 |---|---|---|---|
 | Analog Redial **v6.1** (the boards being made now; right-angle J11) and **v7** | 1 +5 V, 2 3.3 V, 3 SDA, 4 SCL, 5 GND | **reversed**: pin 1 to pin 5, 2 to 4, 3 to 3, 4 to 2, 5 to 1 | straight: pin 1 to pin 1 |
 
-> ⚠️ **Before you plug in, verify the +5 V side:** the main board's J11 +5 V wire must land on the coin board's +5 V pin (**J1 pin 5**, or J6 pin 1), and GND on GND (J1 pin 1, or J6 pin 5). Check with a meter on the unpowered cable. **A straight (pin 1 to pin 1) cable on J1 puts 5 V on the coin board's ground** and can damage both boards, so don't reuse a cable made for the earlier numbering. The v6 and v6.1 silkscreens both read "v6"; a right-angle J11 is a v6.1.
+> ⚠️ **Before you plug in, verify the +5 V side:** the main board's J11 +5 V wire must land on the Coin Return board's +5 V pin (**J1 pin 5**, or J6 pin 1), and GND on GND (J1 pin 1, or J6 pin 5). Check with a meter on the unpowered cable. **A straight (pin 1 to pin 1) cable on J1 puts 5 V on the Coin Return board's ground** and can damage both boards, so don't reuse a cable made for the earlier numbering. The v6 and v6.1 silkscreens both read "v6"; a right-angle J11 is a v6.1.
 
-**Why J1 is turned 180°.** Looking into the opening of the old right-angle J1 and of v6.1/v7's J11, GND (pin 5) was on the right of both. With the boards facing each other, an untwisted ribbon joins the right side of one connector to the left side of the other, so a pin 1 to pin 1 cable needed a half twist. Turning J1 so its pin 1 is GND makes the cable a reversed one (pin 1 to pin 5) that lies flat with no twist, as on coin board v1.
+**Why J1 is turned 180°.** Looking into the opening of the old right-angle J1 and of v6.1/v7's J11, GND (pin 5) was on the right of both. With the boards facing each other, an untwisted ribbon joins the right side of one connector to the left side of the other, so a pin 1 to pin 1 cable needed a half twist. Turning J1 so its pin 1 is GND makes the cable a reversed one (pin 1 to pin 5) that lies flat with no twist, as on Coin Return v1.
 
 JST XH headers are keyed, so the plug only goes in one way, and a ready-made cable joins either pin 1 to pin 1 ("same direction") or pin 1 to pin 5 ("reverse direction"). Pin numbers decide what connects, whatever the header style: vertical and right-angle headers, or one of each, all work the same. On the plain 2.54 mm header (J6), a Dupont housing can be turned round, so line up the +5 V wire with the +5 V pin (labelled on the silkscreen) at both ends.
 
@@ -247,13 +247,13 @@ C5, C7 and C14 have dual footprints: they also take an 8 mm through-hole 100 µF
 
 ## 10. Firmware
 
-The firmware is on Analog Redial's **Payphone** tab (Settings → Payphone, marked Experimental), the same as for v1. It has three panes: **Settings**, **Log** and **Bring-up**. The coin board firmware drives v1 and v2 the same way. The [build guide](build-coin-board-v2.md#7-first-power-up-and-bring-up) walks through the first power-up with it.
+The firmware is on Analog Redial's **Payphone** tab (Settings → Payphone, marked Experimental), the same as for v1. It has three panes: **Settings**, **Log** and **Bring-up**. The Coin Return board firmware drives v1 and v2 the same way. The [build guide](build-coin-board-v2.md#7-first-power-up-and-bring-up) walks through the first power-up with it.
 
 ## See also
 
 - [Build the Coin Return board v2](build-coin-board-v2.md): the parts to buy, assembly, and the first power-up and bring-up
 - [Board reference: Coin Return v1](hardware-coin-board.md) and [its build guide](build-coin-board.md)
 - [Ground-start notes](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/ground-start.md): the design background and the firmware plan
-- [Payphone firmware](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/payphone-firmware.md): the Payphone tab and the coin board's driver
+- [Payphone firmware](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/payphone-firmware.md): the Payphone tab and the Coin Return board's driver
 - [Payphone project overview](https://github.com/InaccurateLabs/Coin-Return/blob/main/README.md): the pieces, status, what each known payphone needs
 - [telesfor.org payphone wiki](https://telesfor.org/payphones/doku.php?id=smart): smart (COCOT) and coin-line payphones, and how to identify one

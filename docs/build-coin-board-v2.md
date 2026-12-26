@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board v2](build-coin-board-v2.md) · [Board reference v2](hardware-coin-board-v2.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v2](build-coin-board-v2.md) · [Board reference v2](hardware-coin-board-v2.md)
 
 # Build the Coin Return board v2, step by step
 
@@ -111,10 +111,10 @@ The firmware is on Analog Redial's **Payphone tab** (Settings → Payphone), wit
 
 ### Step 2: I²C and idle readings
 
-1. On the Payphone tab → Settings, turn on the Payphone features, pick the phone on the **Phone type** card, and tick **"A coin board is installed"**.
+1. On the Payphone tab → Settings, turn on the Payphone features, pick the phone on the **Phone type** card, and tick **"A Coin Return board (coins and relay) is installed"**.
 2. The Bring-up pane should show **U1 and U4 answering** (U4 only if fitted) and the 20 V rail at about **4.6-4.9 V**, with HV a little lower: both stages pass the 5 V through while idle.
 
-If U1 or U4 doesn't answer, check SDA and SCL in the cable first (pins 3 and 4 on the coin board), then that VIO is 3.3 V.
+If U1 or U4 doesn't answer, check SDA and SCL in the cable first (pins 3 and 4 on the Coin Return board), then that VIO is 3.3 V.
 
 ### Step 3: coin switches
 
@@ -155,7 +155,7 @@ Go up in voltage before lengthening the pulse. **Drop a coin between tests** to 
 
 1. Press **Collect**: the coin flap should swing to the **coin box** side.
 2. Press **Return**: the flap should swing to the **coin return** side.
-3. If they're the wrong way round, tick **"Collect and return are the wrong way round"** on the Coin board card instead of rewiring.
+3. If they're the wrong way round, tick **"Collect and return are the wrong way round"** on the Coin Return board card instead of rewiring.
 
 After each Collect or Return, the Bring-up pane plots the coil current through the pulse, with HV beside it, so you can see when the relay's own contact cuts the current and how far HV sagged.
 
@@ -167,7 +167,7 @@ Only for a phone that uses ground start, with K2 and J15 fitted. There is no gro
 2. Power up with the phone on-hook. **Measure J15 pin 3 (Ring) against pin 2 (GND):** it should read about −20 to −50 V. D22 should be **off**. If Ring is near 0 V or positive when idle, the detector can't tell idle from grounded on this line: stop and report it.
 3. If U4 is fitted, `http://<board>/api/payphone` shows `ain3_mv` at about 200-520 mV.
 4. Ground Ring through a **1 kΩ resistor** to J15 pin 2, as the phone would. D22 lights, and `ain3_mv` rises to about 750-810 mV. Remove the resistor: D22 goes out.
-5. Optional, to check that U1 reads the detector: set coin 4's value to 0 (log only) on the Coin board card, unplug the board, move J16's shunt to **2-3**, and repeat step 4. The Log pane shows a coin 4 closure. **Move the shunt back to 1-2 afterwards.** Until the firmware supports ground start, it reads P0 as coin 4.
+5. Optional, to check that U1 reads the detector: set coin 4's value to 0 (log only) on the Coin Return board card, unplug the board, move J16's shunt to **2-3**, and repeat step 4. The Log pane shows a coin 4 closure. **Move the shunt back to 1-2 afterwards.** Until the firmware supports ground start, it reads P0 as coin 4.
 
 K2 can't be tested from the web UI yet: the firmware holds P7 low, so K2 and D21 stay off.
 
@@ -195,7 +195,7 @@ K2 can't be tested from the web UI yet: the firmware holds P7 low, so K2 and D21
 
 | What you see | Likely cause |
 |---|---|
-| "coin board stopped answering", then "answering" | SDA, SCL or GND intermittent at a crimp |
+| "Coin Return board stopped answering", then "answering" | SDA, SCL or GND intermittent at a crimp |
 | VIO under 3.2 V | the 5 V input is sagging (a thin or poorly crimped 5 V or GND wire), or U5 has a problem |
 | "lost power" or "lost its settings" when K1 clicks or stage 1 starts | the 5 V supply or its wires sag under the load (about 1 A peaks) |
 | The 20 V rail and HV read wrong compared with a meter | U4 not seated in its socket |

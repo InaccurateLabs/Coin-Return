@@ -1,6 +1,6 @@
 # Payphone features in the firmware
 
-Settings → **Payphone**, marked *Experimental*. Everything on it except the coin board works on any Analog Redial board. Items marked **[verify]** are from memory and need checking against a real phone. The coin board and the whole tab run the project's first payphone (GTE / Quadrum style, coin board v1 on a v6 board, since 2026-11-15); coin tones have not been heard from a real phone yet. What each phone model needs is collected in [the payphone types](phones.md#payphone-types).
+Settings → **Payphone**, marked *Experimental*. Everything on it except the Coin Return board works on any Analog Redial board. Items marked **[verify]** are from memory and need checking against a real phone. The Coin Return board and the whole tab run the project's first payphone (GTE / Quadrum style, Coin Return v1 on a v6 board, since 2026-11-15); coin tones have not been heard from a real phone yet. What each phone model needs is collected in [the payphone types](phones.md#payphone-types).
 
 The tab has three panes, `?sub=settings` (the default; `sub=all` shows every card), `log` and `bringup`, each building only its own cards.
 
@@ -9,11 +9,11 @@ The tab has three panes, `?sub=settings` (the default; `sub=all` shows every car
 The first card on the Settings pane. Two menus, in order:
 
 1. **Housing**: Quadrum / GTE 120B style, Western Electric / AT&T single-slot, Western Electric 3-slot, Nortel Millennium, Other or not sure (with the years each was made).
-2. **What handles the coins**, listing only what that housing is found with, the usual first: coin switches and relay wired to the coin board, **no coin board (use it as a phone, listening for any coin tones it sends)**, its own smart board, a coin-line totalizer (coin tones), coinless, or not sure. Every choice but the coin board and the 3-slot's own bell and gong is labelled **untested** in the menu and in its status row, as is the Coin tones card (not Coin bells, its 3-slot version), until a real phone has shown it works (`tested` in `INSIDES[]`).
+2. **What handles the coins**, listing only what that housing is found with, the usual first: coin switches and relay wired to the Coin Return board, **no Coin Return board (use it as a phone, listening for any coin tones it sends)**, its own smart board, a coin-line totalizer (coin tones), coinless, or not sure. Every choice but the Coin Return board and the 3-slot's own bell and gong is labelled **untested** in the menu and in its status row, as is the Coin tones card (not Coin bells, its 3-slot version), until a real phone has shown it works (`tested` in `INSIDES[]`).
 
-Below them, a description of each choice as it's picked, and **A coin board is installed** (with a link to the board's page) when the choice uses one. **Use these settings** saves both, sets coin tones and coin required as that choice needs, turns the coin board on or off from the box, and for a measured phone sets the coin board's pulse (and swap, for a measured phone whose swap is known). The saved choice then shows a table: dialing, ringing, how coins are seen, how the relay is worked, the coin board, and the measured values (with the shunts to fit, which firmware can't set).
+Below them, a description of each choice as it's picked, and **A Coin Return board (coins and relay) is installed** (with a link to the board's page) when the choice uses one. **Use these settings** saves both, sets coin tones and coin required as that choice needs, turns the Coin Return board on or off from the box, and for a measured phone sets the Coin Return board's pulse (and swap, for a measured phone whose swap is known). The saved choice then shows a table: dialing, ringing, how coins are seen, how the relay is worked, the Coin Return board, and the measured values (with the shunts to fit, which firmware can't set).
 
-Cards that don't apply are hidden, with a line naming them and **Show all settings** (`sub=all`). A smart board or coinless phone hides every card; a coin board phone hides Coin tones; the Coin board card shows only while a board is installed (or for "not sure"). The Bring-up pane always shows everything. "Not sure" changes nothing and shows every card, which is the way to start on a phone nobody has tried.
+Cards that don't apply are hidden, with a line naming them and **Show all settings** (`sub=all`). A smart board or coinless phone hides every card; a phone wired to the Coin Return board hides Coin tones; the Coin Return board card shows only while a board is installed (or for "not sure"). The Bring-up pane always shows everything. "Not sure" changes nothing and shows every card, which is the way to start on a phone nobody has tried.
 
 The table is `components/payphone/payphone_types.c` (plain data, host-tested by `test/host/test_payphone_types.c`): `HOUSINGS[]`, `INSIDES[]` and `KNOWN[]`, the measured phones. The categories and what each needs are in [the payphone types](phones.md#payphone-types). The choice is stored as two bytes appended to `payphone_cfg_t`.
 
@@ -43,14 +43,14 @@ The **What happens to the coins** card picks when they're collected (tested on t
 - A call is "answered" when ringback or dialing turns into a connected call. A wrong number, a busy line, no answer, or only the board's own codes don't count.
 - **No answered call:** when the handset goes down with coins and no answered call, they are, as chosen on the card: **returned**; **collected if one of the board's codes was used, else returned** (a code that isn't ticked Free, like 1212 for the weather, keeps the coin, while a wrong number or no answer gives it back); or **collected**.
 - **Coin limit:** the hopper jams if too many coins pile up and are released together, so at a set number of coins (8 by default, 0 for no limit) they are returned or collected at once.
-- **A coin from the coin board while the handset is down** is returned at once, in every mode.
-- Whether the coin board really fires its relay for these is **Bench test mode** on the Bring-up pane (on for a board that has never saved it): while it is on, the relay never fires by itself, but the log still shows what would have happened.
+- **A coin from the Coin Return board while the handset is down** is returned at once, in every mode.
+- Whether the Coin Return board really fires its relay for these is **Bench test mode** on the Bring-up pane (on for a board that has never saved it): while it is on, the relay never fires by itself, but the log still shows what would have happened.
 
-Each one goes in the log ("25 c collected: call answered"), with "no coin board on this line" when there's nothing to fire, so the logic can be watched with the simulate buttons on any board.
+Each one goes in the log ("25 c collected: call answered"), with "(no relay method set)" when there's nothing to fire, so the logic can be watched with the simulate buttons on any board.
 
-## The coin board (`firmware/components/coinboard/`)
+## The Coin Return board (`firmware/components/coinboard/`)
 
-The **Coin board** card (Settings pane): "A coin board is connected", which line it's on, a swap for a relay wired the other way round, the FIRE pulse (100 ms by default, 20-1000 ms), and what coin 4 is worth (0: not a coin, only logged). The Phone type card sets the first, and for a measured phone the pulse.
+The **Coin Return board** card (Settings pane): "A Coin Return board is connected", which line it's on, a swap for a relay wired the other way round, the FIRE pulse (100 ms by default, 20-1000 ms), and what coin 4 is worth (0: not a coin, only logged). The Phone type card sets the first, and for a measured phone the pulse.
 
 The **Bring-up** pane is for a new board, or a phone nobody has tried:
 
@@ -61,12 +61,12 @@ The **Bring-up** pane is for a new board, or a phone nobody has tried:
 
 The console has `coinboard [collect|return|hv]` and `v6check`, and the self-test checks the board when it's set up.
 
-Nothing touches the bus for it unless both the Payphone features and "A coin board is connected" are on.
+Nothing touches the bus for it unless both the Payphone features and "A Coin Return board is connected" are on.
 
 - **Bus:** U1 (TCA9534A, 0x39) and U4 (ADS1115, 0x48), 100 kHz, shared with the codec and, on v6, line 2's expander at 0x38.
 - **U1's pins:** P0 coin 4, P1 quarter, P2 dime, P3 nickel (inputs, closed = low); P4 FIRE, P5 POL, P6 EN_HV, P7 unconnected (outputs). Configuration register 0x0F.
 - **Start-up:** output register to 0 before the configuration register, so no output is ever high on the way up. U1 keeps its registers through an ESP32 reset, so this runs early in boot (a crash mid-pulse could have left FIRE high), and again on every `esp_restart()`.
-- **Polling:** U1 every 3 ms. A coin is two closed polls in a row (a one-poll spike is noise), then the input has to read open for 30 ms before it counts again, so bounce never counts twice. Closed for 2 s: logged once as stuck. Coins go in as a third source, "coin board", on the card's line. Coin tones are ignored on that line, since the switches see the same coins.
+- **Polling:** U1 every 3 ms. A coin is two closed polls in a row (a one-poll spike is noise), then the input has to read open for 30 ms before it counts again, so bounce never counts twice. Closed for 2 s: logged once as stuck. Coins go in as a third source, "Coin Return board", on the card's line. Coin tones are ignored on that line, since the switches see the same coins.
 - **Readback:** U1's input register reads every pin, outputs included, so each poll also checks that EN_HV, POL, FIRE and P7 are where they were set. Two polls off means the chip reset (all inputs: the pulldowns hold everything low) or a pin is held by a fault: the sequence stops and the log names the pin. The configuration register is also read back once a second.
 - **U4:** single conversions at 860 samples a second, ±4.096 V. The coil current while firing (with HV every fourth), HV and the 20 V rail while charging, all four slowly when idle. Without U4 the sequence uses fixed times and reports "not measured".
 - **The sequence** (`coin_fire.c`):
@@ -91,7 +91,7 @@ The firmware can't see J7-J9, so it fires at whatever HV settles at: with stage 
 
 ## For scripts and Home Assistant
 
-- `GET /api/payphone`: settings, credit per line, the counter, the log, and `board` (the coin board's status, as on the card), as JSON.
+- `GET /api/payphone`: settings, credit per line, the counter, the log, and `board` (the Coin Return board's status, as on the card), as JSON.
 - `POST /payphone_coin` with `line` and `cents` (5, 10 or 25): the same as a simulate button.
 - Each coin sends the webhook / Home Assistant event `coin`, with the cents as its detail.
 
@@ -100,11 +100,11 @@ The firmware can't see J7-J9, so it fires at whatever HV settles at: with stage 
 - `firmware/components/payphone/`: settings and the counter (NVS namespace `payphone`), the log, and `coin_tone.c`, the tone detector (two Goertzel bins on 10 ms windows at 8 kHz; no ESP-IDF code, so `firmware/test/host/test_coin_tone.c` runs it against synthetic coins, dial tone, DTMF and noise).
 - `telephony.c`: the detector runs on each line's received audio next to the DTMF detector, only while off-hook; a coin is a queued event like a digit. The state `COIN_WAIT` is the "please deposit" wait; the coin rule sits in front of every dial-plan action.
 - `webui.c`: the tab, `/payphone_enable`, `/payphone_type`, `/payphone_set`, `/payphone_coin`, `/payphone_reset`, `/coinboard_set`, `/coinboard_test`, `/api/payphone`.
-- `coinboard/`: the coin board (above). `telephony.c` keeps each line's hopper and calls `payphone_relay()`; the coin board registers as its handler.
+- `coinboard/`: the Coin Return board (above). `telephony.c` keeps each line's hopper and calls `payphone_relay()`; the Coin Return board registers as its handler.
 
 ## Still to build
 
-- Coin board v2: the ground-start relay on P7 (for coin-first coin-line phones), and its firmware.
+- Coin Return v2: the ground-start relay on P7 (for coin-first coin-line phones), and its firmware.
 - A second phone type measured, so `KNOWN[]` has more than one entry.
 - Timed calls ("please deposit 5 cents for the next 3 minutes").
 - A refund of the credit when a call fails, instead of using it when the call is placed.

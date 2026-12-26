@@ -1,6 +1,6 @@
 # Ground-start signaling for the Coin Return board
 
-**Status:** the hardware is on coin board v2 (designed, not built yet). There is no firmware for it yet. Sections 4 and later are the firmware plan.
+**Status:** ground start is an option on **Coin Return v2**, the next version, which isn't built yet. **v1 doesn't have it** and works with loop-start phones only. There is no firmware for it yet: sections 4 and later are the firmware plan. A loop-start phone needs none of this.
 
 ---
 
@@ -38,7 +38,7 @@ If the payphone runs on a loop-start line, the RING-ground seizure may or may no
 
 ## 2. Hardware additions
 
-Two things are needed on the coin board, plus an earth-ground connection.
+Two things are needed on the Coin Return board, plus an earth-ground connection.
 
 ### 2a. TIP ground switch (CO -> phone, incoming calls)
 

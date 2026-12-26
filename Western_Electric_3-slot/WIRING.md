@@ -1,6 +1,6 @@
 # Western Electric 3-slot payphone: wiring and bring-up
 
-The goal is to get the phone working as a plain rotary phone on an Analog Redial line, then add a ringer, then a coin relay.
+The goal is to get the phone working as a plain rotary phone on an [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) line, then add a ringer, then a coin relay.
 
 ![Wiring diagram](wiring-diagram.png)
 

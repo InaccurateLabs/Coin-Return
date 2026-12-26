@@ -1,4 +1,4 @@
-**Home** · [Phones & relays](docs/phones.md) · [Hardware v1](docs/hardware-coin-board.md) · [Build v1](docs/build-coin-board.md) · [Hardware v2](docs/hardware-coin-board-v2.md) · [Build v2](docs/build-coin-board-v2.md) · [Firmware](docs/payphone-firmware.md)
+**Home** · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Phones & relays](docs/phones.md) · [Hardware v1](docs/hardware-coin-board.md) · [Build v1](docs/build-coin-board.md) · [Hardware v2](docs/hardware-coin-board-v2.md) · [Build v2](docs/build-coin-board-v2.md) · [Firmware](docs/payphone-firmware.md)
 
 <h1 align="center">
   <img src="docs/assets/logo.svg" alt="Coin Return" width="480">
@@ -89,14 +89,14 @@ Phones that count the coins themselves (Elcotel, Protel, Intellicall and other "
 
 Bought an assembled Coin Return v1? Start with [wiring and bring-up](docs/coin-board-v1-assembled.md).
 
-**Main board:** any Analog Redial board for the Payphone tab (coin required, messages, the coin counter). The Coin Return board plugs into the **J11** I²C header on v6 and later.
+**Main board:** any [Analog Redial board](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/board.md) for the Payphone tab (coin required, messages, the coin counter). The Coin Return board plugs into the **J11** I²C header on [v6](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/hardware-smd6.md) and later.
 
 ## Build one
 
 1. **Get a board:** order **v1**. Its KiCad and JLCPCB fab files are in [`Payphone_coin_board_v1/`](Payphone_coin_board_v1/). v2's are in [`Payphone_coin_board_v2/`](Payphone_coin_board_v2/), but wait until it has been built and tested before ordering it. (The folders keep the name the project started with.)
 2. **Build it:** [Build Coin Return v1](docs/build-coin-board.md) ([v2's guide](docs/build-coin-board-v2.md) is ready for when it is). It ends with the first power-up.
 3. **Wire it to your phone:** [Phones & relays](docs/phones.md) says what each phone needs, and the board's coin switch and relay connectors are in the hardware reference.
-4. **Set it up:** the Payphone tab in Analog Redial's web UI ([firmware notes](docs/payphone-firmware.md)).
+4. **Set it up:** the Payphone tab in Analog Redial's web UI ([how to set it up](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/setup.md#10-payphones), [firmware notes](docs/payphone-firmware.md)). Don't have a main board yet? [Start with Analog Redial](https://github.com/InaccurateLabs/Analog-Redial#readme).
 
 ## Documentation
 
@@ -111,7 +111,7 @@ Bought an assembled Coin Return v1? Start with [wiring and bring-up](docs/coin-b
 | [docs/ground-start.md](docs/ground-start.md) | ground start, the option v2 adds for coin-first phones |
 | [docs/keypad-adapter.md](docs/keypad-adapter.md) | the keypad adapter board (not finished) for phones whose own controller has to come out |
 
-Also in this repo: a **Western Electric 3-slot** rotary payphone ([wiring and bring-up](Western_Electric_3-slot/WIRING.md)), working as a phone with its coins counted by their bell and gong, without a Coin Return board, the **HB-1301-B phone board** (`HB-1301-B_phone_board/`, [README](HB-1301-B_phone_board/README.md): the first phone's original board drawn in KiCad, and the 3D-printed bracket for the Coin Return board), the **instruction cards** for the phone's panels (`instruction_cards/`), and the **firmware**, which lives in the [Analog Redial repo](https://github.com/InaccurateLabs/Analog-Redial) (`firmware/components/payphone/` and `coinboard/`).
+Also in this repo: a **Western Electric 3-slot** rotary payphone ([wiring and bring-up](Western_Electric_3-slot/WIRING.md)), working as a phone with its coins counted by their bell and gong, without a Coin Return board, the **HB-1301-B phone board** (`HB-1301-B_phone_board/`, [README](HB-1301-B_phone_board/README.md): the first phone's original board drawn in KiCad, and the 3D-printed bracket for the Coin Return board), the **instruction cards** for the phone's panels (`instruction_cards/`), and the **firmware**, which lives in the [Analog Redial repo](https://github.com/InaccurateLabs/Analog-Redial) ([`firmware/components/payphone/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/payphone/) and [`coinboard/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/coinboard/)).
 
 ## License
 

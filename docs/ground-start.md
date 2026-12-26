@@ -70,7 +70,7 @@ A relay is simpler and avoids any worry about MOSFET body-diode paths or voltage
 
 #### J15 terminal block (v2)
 
-J15 is a 3-pin screw terminal, wired in parallel with the line between Analog Redial and the phone. Standard pair-1 colors: **TIP = green**, **RING = red**.
+J15 is a 3-pin screw terminal, wired in parallel with the line between [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) and the phone. Standard pair-1 colors: **TIP = green**, **RING = red**.
 
 | J15 pin | Net | Wire to |
 |---|---|---|

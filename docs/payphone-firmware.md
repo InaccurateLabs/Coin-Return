@@ -1,6 +1,6 @@
 # Payphone features in the firmware
 
-Settings → **Payphone**, marked *Experimental*. Everything on it except the Coin Return board works on any Analog Redial board. Items marked **[verify]** are from memory and need checking against a real phone. The Coin Return board and the whole tab run the project's first payphone (GTE / Quadrum style, Coin Return v1 on a v6 board, since 2026-11-15); coin tones have not been heard from a real phone yet. What each phone model needs is collected in [the payphone types](phones.md#payphone-types).
+Settings → **Payphone**, marked *Experimental*. Everything on it except the Coin Return board works on any [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) board. Items marked **[verify]** are from memory and need checking against a real phone. The Coin Return board and the whole tab run the project's first payphone (GTE / Quadrum style, Coin Return v1 on a v6 board, since 2026-11-15); coin tones have not been heard from a real phone yet. What each phone model needs is collected in [the payphone types](phones.md#payphone-types).
 
 The tab has three panes, `?sub=settings` (the default; `sub=all` shows every card), `log` and `bringup`, each building only its own cards.
 
@@ -85,7 +85,7 @@ Nothing touches the bus for it unless both the Payphone features and "A Coin Ret
 
 The firmware can't see J7-J9, so it fires at whatever HV settles at: with stage 2 broken it fires at about 19 V, as with J14 off.
 
-**Tests:** `firmware/test/host/run.sh` runs `test_coin_inputs.c` (bouncing switches, every poll phase), `test_coin_fire.c` (the sequence against a model of both power stages and the relay, checking at every millisecond that FIRE is never high without EN_HV, POL never changes while current flows, and FIRE never exceeds 1 s; and each fault above), and `test_coinboard.c` (the driver against simulated U1 and U4: start-up order, coins, collect and return, a chip reset mid-charge, a held pin, the cable coming off, no U4, the features switched off). `test_payphone_types.c` checks the phone type table (every housing's insides exist, the measured phones point at a real pair).
+**Tests:** [`firmware/test/host/run.sh`](https://github.com/InaccurateLabs/Analog-Redial/blob/main/firmware/test/host/run.sh) runs `test_coin_inputs.c` (bouncing switches, every poll phase), `test_coin_fire.c` (the sequence against a model of both power stages and the relay, checking at every millisecond that FIRE is never high without EN_HV, POL never changes while current flows, and FIRE never exceeds 1 s; and each fault above), and `test_coinboard.c` (the driver against simulated U1 and U4: start-up order, coins, collect and return, a chip reset mid-charge, a held pin, the cable coming off, no U4, the features switched off). `test_payphone_types.c` checks the phone type table (every housing's insides exist, the measured phones point at a real pair).
 
 **Bringing up a board** follows the Bring-up pane's steps (the public version is [hardware-coin-board.md §9](hardware-coin-board.md#9-firmware-and-first-power-up)). On the first board the problems found were, in order: a bad 5 V crimp, A2 not soldered, VIO at 2.8 V from a clone module's regulator (U4 then reads the rail as 14 V and HV 1.7x high), a bad VIO crimp, a reversed J3 plug, and a stiff coin lever. Start a new relay at 60 V and go up; the HD550002C needed 87 V in the phone.
 
@@ -97,7 +97,7 @@ The firmware can't see J7-J9, so it fires at whatever HV settles at: with stage 
 
 ## How it's built
 
-- `firmware/components/payphone/`: settings and the counter (NVS namespace `payphone`), the log, and `coin_tone.c`, the tone detector (two Goertzel bins on 10 ms windows at 8 kHz; no ESP-IDF code, so `firmware/test/host/test_coin_tone.c` runs it against synthetic coins, dial tone, DTMF and noise).
+- [`firmware/components/payphone/`](https://github.com/InaccurateLabs/Analog-Redial/tree/main/firmware/components/payphone/): settings and the counter (NVS namespace `payphone`), the log, and `coin_tone.c`, the tone detector (two Goertzel bins on 10 ms windows at 8 kHz; no ESP-IDF code, so [`firmware/test/host/test_coin_tone.c`](https://github.com/InaccurateLabs/Analog-Redial/blob/main/firmware/test/host/test_coin_tone.c) runs it against synthetic coins, dial tone, DTMF and noise).
 - `telephony.c`: the detector runs on each line's received audio next to the DTMF detector, only while off-hook; a coin is a queued event like a digit. The state `COIN_WAIT` is the "please deposit" wait; the coin rule sits in front of every dial-plan action.
 - `webui.c`: the tab, `/payphone_enable`, `/payphone_type`, `/payphone_set`, `/payphone_coin`, `/payphone_reset`, `/coinboard_set`, `/coinboard_test`, `/api/payphone`.
 - `coinboard/`: the Coin Return board (above). `telephony.c` keeps each line's hopper and calls `payphone_relay()`; the Coin Return board registers as its handler.

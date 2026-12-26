@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
 
 # Coin Return v1, assembled: wiring and bring-up
 
@@ -9,7 +9,7 @@ This page is for an **assembled and tested** Coin Return v1 board: how to cable 
 ## 1. What you need
 
 - **An Analog Redial main board, v6 or later**, with the J11 I²C accessory header fitted, and firmware with the **Payphone** tab (Settings → Payphone).
-- **A 5-wire cable** from the main board's J11 to the coin board's J1. **Which cable depends on your main board version: see [section 3](#3-the-cable-to-analog-redial).**
+- **A 5-wire cable** from the main board's J11 to the Coin Return board's J1. **Which cable depends on your main board version: see [section 3](#3-the-cable-to-analog-redial).**
 - **A payphone with a coin relay and coin switches** wired to plugs that fit J2 and J3 (the GTE / Quadrum phone's own cables plug straight in). See [section 4](#4-wiring-the-payphone).
 - A **multimeter** rated for at least 200 V DC, for the safety check on C1.
 
@@ -49,9 +49,9 @@ JLCPCB places most of the small parts. Seven larger surface-mount parts are fitt
 
 ## 3. The cable to Analog Redial
 
-> **Check this before you plug in.** Analog Redial v6.1 and v7 number J11 the other way round from the first v6 boards. Coin board v1 matches the **first v6 boards**, so **v6.1 and v7 need a reversed cable**. A cable the wrong way round puts 5 V on the coin board's ground.
+> **Check this before you plug in.** Analog Redial v6.1 and v7 number J11 the other way round from the first v6 boards. Coin Return v1 matches the **first v6 boards**, so **v6.1 and v7 need a reversed cable**. A cable the wrong way round puts 5 V on the Coin Return board's ground.
 
-| Coin board v1, J1 | Signal | v6 (first five boards, vertical J11) | v6.1 and v7 (right-angle J11) |
+| Coin Return v1, J1 | Signal | v6 (first five boards, vertical J11) | v6.1 and v7 (right-angle J11) |
 |---|---|---|---|
 | 1 | GND | pin 1 | pin 5 |
 | 2 | SCL | pin 2 | pin 4 |
@@ -62,7 +62,7 @@ JLCPCB places most of the small parts. Seven larger surface-mount parts are fitt
 
 **Tell them apart:** both v6 and v6.1 read "v6" on the silkscreen. A **vertical** J11 is v6; a **right-angle** J11 is v6.1. v7 says v7.
 
-**Before the first power-up, check with a meter** (both boards unpowered, cable connected): the coin board's J1 pin 5 beeps to the main board's +5 V, and J1 pin 1 beeps to its GND.
+**Before the first power-up, check with a meter** (both boards unpowered, cable connected): the Coin Return board's J1 pin 5 beeps to the main board's +5 V, and J1 pin 1 beeps to its GND.
 
 Cable notes:
 
@@ -121,8 +121,8 @@ The firmware's **Payphone** tab (Settings → Payphone) has a **Bring-up** pane 
 
 1. No shunts, no relay on J2. The coin switch cable can be on J3.
 2. Check the cable with a meter ([section 3](#3-the-cable-to-analog-redial)), then connect it.
-3. Power the main board. **Nothing on the coin board should get warm.**
-4. In Settings: turn on the Payphone features, pick your phone on the **Phone type** card, and tick **"A coin board is installed"**.
+3. Power the main board. **Nothing on the Coin Return board should get warm.**
+4. In Settings: turn on the Payphone features, pick your phone on the **Phone type** card, and tick **"A Coin Return board (coins and relay) is installed"**.
 5. The Bring-up pane shows **U1 and U4 answering**, and the 20 V rail at about **4.6-4.9 V** (both stages pass 5 V through while idle).
 
 If U1 or U4 don't answer, check the cable, VIO (J1 pin 4) and GND (J1 pin 1). If they answer but the rail reads near 0 V, the 5 V wire (J1 pin 5) is open.
@@ -149,7 +149,7 @@ After each Collect or Return, the Bring-up pane plots the coil current and HV th
 
 ### Step 6: collect vs return
 
-**Collect** swings the flap to the **coin box**; **Return** to the **coin return chute**. If they're backwards, tick **"Collect and return are the wrong way round"** on the Coin board card.
+**Collect** swings the flap to the **coin box**; **Return** to the **coin return chute**. If they're backwards, tick **"Collect and return are the wrong way round"** on the Coin Return board card.
 
 ### Step 7: a real call
 

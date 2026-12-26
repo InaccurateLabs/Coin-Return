@@ -1,6 +1,6 @@
-# Coin board v2
+# Coin Return v2
 
-v2 is v1 with fixes for what the first board showed, plus ground start for coin-line phones. The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been built or tested yet; [coin board v1](../Payphone_coin_board_v1/) is built and working.
+v2 is the next version: v1 with fixes for what the first board showed, plus ground start as an option for coin-first phones. A loop-start phone doesn't use it and works as on v1. The first v2 boards were ordered from JLCPCB on 2026-12-19 and haven't been built or tested yet; [Coin Return v1](../Payphone_coin_board_v1/) is built and working, and is the one to build today.
 
 - Board reference: [docs/hardware-coin-board-v2.md](../docs/hardware-coin-board-v2.md)
 - Assembly and bring-up: [docs/build-coin-board-v2.md](../docs/build-coin-board-v2.md)

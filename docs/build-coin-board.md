@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build the coin board v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
+[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
 
 # Build the Coin Return board (v1), step by step
 
@@ -133,7 +133,7 @@ The firmware's **Payphone tab** (Settings → Payphone) has three panes: **Setti
 1. **Leave J14, J7-J9 and J10 without shunts.** Don't connect the relay yet.
 2. Connect the 5-wire cable to the main board's J11 (or J6 to a header). **Straight cable for the first five v6 boards, reversed for v6.1 and v7** ([pinout](hardware-coin-board.md#7-the-cable-to-the-main-board)): check with a meter that +5 V meets +5 V (pin 5 here) and GND meets GND (pin 1 here) before powering up.
 3. Power the board from a current-limited 5 V supply. **Nothing should get warm.**
-4. On the Payphone tab → Settings, turn on the Payphone features, pick the phone on the **Phone type** card, and tick **"A coin board is installed"**.
+4. On the Payphone tab → Settings, turn on the Payphone features, pick the phone on the **Phone type** card, and tick **"A Coin Return board (coins and relay) is installed"**.
 5. The Bring-up pane should show **U1 and U4 answering** and the 20 V rail at about **4.6-4.9 V** (both stages pass the 5 V through while idle), with HV a little lower.
 
 If U1 or U4 don't answer: check the cable, especially VIO (pin 4) and GND (pin 1). I²C works without the 5 V wire, so a reading here proves the 5 V wire is good too.
@@ -206,7 +206,7 @@ Once the relay moves, check that Collect and Return go the right way:
 
 1. Press **Collect**: the coin flap should swing to the **coin box** side.
 2. Press **Return**: the flap should swing to the **coin return** side.
-3. If they're backwards, tick **"Collect and return are the wrong way round"** on the Coin board card (Settings pane) rather than rewiring. The firmware swaps the direction.
+3. If they're backwards, tick **"Collect and return are the wrong way round"** on the Coin Return board card (Settings pane) rather than rewiring. The firmware swaps the direction.
 
 The Bring-up pane's current plot shows the coil current through the pulse (sampled about every 1.7 ms) and HV beside it. You can see when the relay's own contact cuts the current and how far C1 sagged. If the current looks like a short (very high, very fast), the board drops FIRE early to protect itself — check the wiring.
 
@@ -236,11 +236,11 @@ U1 and U4 need **VIO to stay above 3.0 V** with a clean ground. Measure VIO to G
 
 | What you see | Likely cause |
 |---|---|
-| "coin board stopped answering" then "answering" | VIO or GND open or intermittent at a crimp |
+| "Coin Return board stopped answering" then "answering" | VIO or GND open or intermittent at a crimp |
 | "lost power" or "lost its settings" when K1 clicks | The supply sags: a thin or poorly crimped VIO, GND or 5 V wire |
 | The EN_HV LED blinks and goes out | U1 reset, same cause |
 | The 20 V rail reads about 14 V when a meter says 19-20 V | U4 is below its 2.0 V minimum; VIO is too low |
-| VIO is 0 V at the coin board | A bad crimp or a pin not seated in the housing |
+| VIO is 0 V at the Coin Return board | A bad crimp or a pin not seated in the housing |
 
 ### If the relay doesn't move
 

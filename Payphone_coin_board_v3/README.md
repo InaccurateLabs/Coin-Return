@@ -1,4 +1,4 @@
-# Coin board v3
+# Coin Return v3
 
 > ⚠️ **Not finished, do not use.** This is [v2](../Payphone_coin_board_v2/) with C1 and C9 swapped to a bigger-diameter, shorter capacitor. The parts are not yet re-placed or re-routed, there are no fab files, and nothing has been built.
 

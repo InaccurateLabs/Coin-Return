@@ -2,7 +2,7 @@
 
 > ⛔ **Routed and ordered, but not built or tested yet.** The keypad pins come from philtel.org and haven't been checked on a real phone yet.
 
-For a smart payphone (a Protel 7000, for example) whose own controller has to come out so the coin board can run the coins: this board connects the phone's keypad (DB-25), hookswitch and handset to an off-the-shelf 2110V coinless phone board, which then is the telephone on an Analog Redial line.
+For a smart payphone (a Protel 7000, for example) whose own controller has to come out so the Coin Return board can run the coins: this board connects the phone's keypad (DB-25), hookswitch and handset to an off-the-shelf 2110V coinless phone board, which then is the telephone on an Analog Redial line.
 
 Full description, pinouts and what still has to be measured: [docs/keypad-adapter.md](../docs/keypad-adapter.md). The 2110V board it plugs into: [docs/2110V.md](../docs/2110V.md).
 

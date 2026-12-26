@@ -1,7 +1,7 @@
 # GitHub Pages site: README.md becomes the home page and docs/*.md the
 # pages. Publish from the main branch, root folder.
 title: Coin Return
-description: A coin board for real payphones, run by Analog Redial. Counts coins and collects or returns them.
+description: Coin Return is an add-on board for Analog Redial that runs a real payphone's coins. It counts them and collects or returns them.
 theme: jekyll-theme-cayman
 
 # Only README.md, docs/ and LICENSE belong on the site. KiCad projects and
@@ -11,5 +11,6 @@ exclude:
   - HB-1301-B_phone_board
   - Payphone_coin_board_v1
   - Payphone_coin_board_v2
+  - Payphone_coin_board_v3
   - instruction_cards
   - "*.odp"

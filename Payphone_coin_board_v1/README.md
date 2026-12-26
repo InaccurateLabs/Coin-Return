@@ -1,6 +1,8 @@
-# Coin board v1
+# Coin Return v1
 
 **Built and working on one payphone.** This is the board to build. One v1 runs a GTE / Quadrum payphone on an Analog Redial v6 board: it reads the phone's coin switches and collects or returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones are untried.
+
+It is for **loop-start** phones: lift the handset and there's dial tone. The next version, [v2](../Payphone_coin_board_v2/), adds **ground start** as an option for coin-first phones.
 
 > ⚠️ **High voltage: up to 119 V DC, stored in a capacitor.** Read [Safety first](../docs/hardware-coin-board.md#safety-first-high-voltage) before you build or power one. It is provided as is.
 
@@ -27,6 +29,6 @@
 - [Build guide](../docs/build-coin-board.md): parts to order, step by step, with photos
 - [Board reference](../docs/hardware-coin-board.md): connectors, settings, safety
 - [Design, wiring and parts](../docs/coin-board.md): how it works, pin by pin, and what the first board showed on the bench
-- [Firmware](../docs/payphone-firmware.md): the Payphone tab and the coin board driver
+- [Firmware](../docs/payphone-firmware.md): the Payphone tab and the Coin Return board driver
 
 The 3D-printed mounting bracket is in `../HB-1301-B_phone_board/Mounting_bracket/` (see [its README](../HB-1301-B_phone_board/README.md)).

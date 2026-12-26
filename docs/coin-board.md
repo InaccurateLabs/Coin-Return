@@ -1,8 +1,8 @@
 # Coin Return: design, wiring and parts
 
-**Built and working (v1).** One board was built 2026-11-13 and runs the GTE / Quadrum payphone: coin switches, HV at every shunt setting tried (19, 52, 60, 87 and 112 V), collect and return. Section 11 has what the first board showed. Items still marked **[verify]** were not measured. Reference designators and pin numbers match `../Payphone_coin_board_v1/Payphone_coin_board_v1.kicad_sch`. For the short public version, see [docs/hardware-coin-board.md](hardware-coin-board.md); for the phone and its firmware, [README.md](../README.md) and [payphone-firmware.md](payphone-firmware.md).
+**Built and working (v1), for loop-start phones.** v2 adds ground start as an option ([v2 board reference](hardware-coin-board-v2.md)). One board was built 2026-11-13 and runs the GTE / Quadrum payphone: coin switches, HV at every shunt setting tried (19, 52, 60, 87 and 112 V), collect and return. Section 11 has what the first board showed. Items still marked **[verify]** were not measured. Reference designators and pin numbers match `../Payphone_coin_board_v1/Payphone_coin_board_v1.kicad_sch`. For the short public version, see [docs/hardware-coin-board.md](hardware-coin-board.md); for the phone and its firmware, [README.md](../README.md) and [payphone-firmware.md](payphone-firmware.md).
 
-> ⚠️ **High voltage, up to 119 V DC on a 240 µF capacitor.** Read [Safety first](hardware-coin-board.md#safety-first-high-voltage) before you build or power the board. It is provided as is.
+> ⚠️ **High voltage, up to 119 V DC on a 220 µF capacitor.** Read [Safety first](hardware-coin-board.md#safety-first-high-voltage) before you build or power the board. It is provided as is.
 
 | Part | Covers |
 |---|---|
@@ -20,7 +20,7 @@ One board, surface-mount with a few through-hole parts, that (1) fires the HD550
 ### 1. Block diagram
 
 ```
- Analog Redial                         COIN BOARD
+ Analog Redial                         COIN RETURN
  (v6 J11)                                                      HV zone (up to 119 V)
  +5V  --- J6.5 ---------> [U2 MC34063 5V->20V] --> 20V --> [U3 UC3843 + Q6 + L2 + D2] --> HV (C1)
  VIO  --- J6.4                  ^ Q1                                                        |

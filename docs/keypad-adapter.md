@@ -4,13 +4,13 @@
 
 ## Why
 
-A smart payphone's controller (the Protel 7000's chassis, for example) handles the keypad, the hookswitch, the handset and the ringer as well as the coins. To let the coin board run the coins ([protel-7000.md](protel-7000.md)), the controller comes out, and something else has to be the telephone. Instead of designing that telephone circuit, this board uses an off-the-shelf one:
+A smart payphone's controller (the Protel 7000's chassis, for example) handles the keypad, the hookswitch, the handset and the ringer as well as the coins. To let the Coin Return board run the coins ([protel-7000.md](protel-7000.md)), the controller comes out, and something else has to be the telephone. Instead of designing that telephone circuit, this board uses an off-the-shelf one:
 
 ```
  Protel keypad (DB-25) --+                                  coin switches + coin relay
                          +-- [keypad adapter] --- 2110V --- tip/ring --- Analog Redial line
  Bell coinless keypad ---+        |                 board                       |
-   (8-pin)                     buzzer           (handset,                  coin board (I2C)
+   (8-pin)                     buzzer           (handset,                  Coin Return board (I2C)
                                                  hookswitch)
 ```
 
@@ -156,7 +156,7 @@ Still to measure on this keypad:
 
 ## v2: a standalone telephone board (planned)
 
-Chosen 2026-12-07: our own line-powered telephone board instead of the 2110V. It works on any phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life part with ones in production. The coin board stays as it is, on I²C.
+Chosen 2026-12-07: our own line-powered telephone board instead of the 2110V. It works on any phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life part with ones in production. The Coin Return board stays as it is, on I²C.
 
 | Job | Part | Notes |
 |---|---|---|
@@ -183,7 +183,7 @@ Possible, but it's most of a telephone: the 2110V does all of this for $29.
 | Dialling | the keypad as touch tones: a dialler chip (most keypad-input ones are obsolete), a small microcontroller making the tones, or the keys sent to Analog Redial over I²C (no tones on the line, but firmware work) |
 | Ringer | a ring detector and buzzer, or Analog Redial switching a buzzer over I²C |
 
-The audio side (levels, sidetone, hum) is where the time goes: expect several rounds of prototypes. The I²C route fits Analog Redial best (one cable with the coin board, no tones to make), but it only works on an Analog Redial line. Worth doing later, once the 2110V version works and the 2110V runs out.
+The audio side (levels, sidetone, hum) is where the time goes: expect several rounds of prototypes. The I²C route fits Analog Redial best (one cable with the Coin Return board, no tones to make), but it only works on an Analog Redial line. Worth doing later, once the 2110V version works and the 2110V runs out.
 
 ## Log
 

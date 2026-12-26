@@ -10,7 +10,7 @@ A smart (COCOT) payphone on a Protel model 7000 electronic chassis, bought 2026-
 
 *The chassis board out of its case. Left: EPROM DD7018-00-69A and the Protel ASIC. Right: the power section, with a relay, a transformer, a backup cell holder and the NiCad pack (white, bottom right).*
 
-> **Doesn't work with Analog Redial's coin features while its chassis is fitted.** The chassis counts the coins itself (its electronic coin validator; it says each coin's value, "5 cents"), and works the coin relay, so the Coin Return board can't. This one's chassis also never closed the loop (no dial tone, \*3 loop-current test fails: its line switch T2 is never driven). The plan is to bypass it with a 2110V coinless phone board and a keypad adapter board (section 8).
+> **Doesn't work with [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)'s coin features while its chassis is fitted.** The chassis counts the coins itself (its electronic coin validator; it says each coin's value, "5 cents"), and works the coin relay, so the Coin Return board can't. This one's chassis also never closed the loop (no dial tone, \*3 loop-current test fails: its line switch T2 is never driven). The plan is to bypass it with a 2110V coinless phone board and a keypad adapter board (section 8).
 
 ## 1. Identification
 

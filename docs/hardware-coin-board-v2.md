@@ -6,7 +6,7 @@
 
 > ⚠️ **Danger: high voltage.** This board makes up to **119 V DC** and stores it in two 120 µF capacitors (C1 and C9, 240 µF in all). That can cause a painful shock, burns and serious injury, and in the wrong circumstances it can kill. Build and test it only if you are experienced with high-voltage circuits, and read [Safety first](#safety-first-high-voltage) before you power it. The board is a hobby prototype, uncertified and provided as is: you build and use it at your own risk.
 
-The Coin Return board connects a payphone's coin mechanism to Analog Redial. It does four jobs:
+The Coin Return board connects a payphone's coin mechanism to [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial). It does four jobs:
 
 1. **Fires the coin relay** in either direction, to collect the coins in the hopper or return them. The high voltage for this is made on the board: 52-119 V for the HD550002C relay, or about 19 V for 12-24 V relays.
 2. **Reads the coin switches:** 5, 10 and 25 cents, plus a fourth input for another coin or a coin acceptor.

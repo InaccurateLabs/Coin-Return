@@ -15,7 +15,7 @@ The bench measurements of the coin relay and the patent notes are in a local wor
 
 ## Part 1: Design
 
-One board, surface-mount with a few through-hole parts, that (1) fires the HD550002C coin relay in either direction from a high voltage made on the board, (2) reads the phone's 5 / 10 / 25 cent coin switches, and (3) talks to Analog Redial over I2C. Options for other payphones: a relay with two coils and a common wire (J10), 12-24 V coils (J14 off, section 6), a fourth coin input, inputs that take a coin acceptor's logic output up to 40 V (section 8), screw terminals beside the phone's own plugs, and a spare analog input (J13). It needs only **5 V, VIO, GND, SDA, SCL** from the main board. VIO is the host's I2C logic voltage (3.3 V from Analog Redial, 3.0 to 5.5 V works; section 3).
+One board, surface-mount with a few through-hole parts, that (1) fires the HD550002C coin relay in either direction from a high voltage made on the board, (2) reads the phone's 5 / 10 / 25 cent coin switches, and (3) talks to [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) over I2C. Options for other payphones: a relay with two coils and a common wire (J10), 12-24 V coils (J14 off, section 6), a fourth coin input, inputs that take a coin acceptor's logic output up to 40 V (section 8), screw terminals beside the phone's own plugs, and a spare analog input (J13). It needs only **5 V, VIO, GND, SDA, SCL** from the main board. VIO is the host's I2C logic voltage (3.3 V from Analog Redial, 3.0 to 5.5 V works; section 3).
 
 ### 1. Block diagram
 

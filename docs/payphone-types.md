@@ -2,7 +2,7 @@
 
 **Status: planning and initial implementation.** Green box tone generation is in the firmware; nothing here has been tested with a real payphone yet.
 
-This doc covers which payphones work with Analog Redial, what hardware they need, and what the firmware's "Collect and return method" setting does.
+This doc covers which payphones work with [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial), what hardware they need, and what the firmware's "Collect and return method" setting does.
 
 ---
 

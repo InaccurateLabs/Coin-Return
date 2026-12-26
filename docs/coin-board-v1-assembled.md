@@ -2,13 +2,13 @@
 
 # Coin Return v1, assembled: wiring and bring-up
 
-This page is for an **assembled and tested** Coin Return v1 board: how to cable it to Analog Redial, wire it to the payphone, and bring it up. You don't need to solder anything. If you're building a bare board yourself, use the [build guide](build-coin-board.md) instead.
+This page is for an **assembled and tested** Coin Return v1 board: how to cable it to [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial), wire it to the payphone, and bring it up. You don't need to solder anything. If you're building a bare board yourself, use the [build guide](build-coin-board.md) instead.
 
 > **Warning: high voltage.** The board makes up to **119 V DC** and stores it in a 220 µF capacitor (C1). That can cause a painful shock, burns and serious injury. Read [Safety first](hardware-coin-board.md#safety-first-high-voltage) before you power it. The board is a hobby prototype, uncertified and provided as is.
 
 ## 1. What you need
 
-- **An Analog Redial main board, v6 or later**, with the J11 I²C accessory header fitted, and firmware with the **Payphone** tab (Settings → Payphone).
+- **An [Analog Redial main board](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/board.md), v6 or later**, with the J11 I²C accessory header fitted, and firmware with the **Payphone** tab (Settings → Payphone).
 - **A 5-wire cable** from the main board's J11 to the Coin Return board's J1. **Which cable depends on your main board version: see [section 3](#3-the-cable-to-analog-redial).**
 - **A payphone with a coin relay and coin switches** wired to plugs that fit J2 and J3 (the GTE / Quadrum phone's own cables plug straight in). See [section 4](#4-wiring-the-payphone).
 - A **multimeter** rated for at least 200 V DC, for the safety check on C1.

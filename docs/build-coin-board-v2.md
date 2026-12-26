@@ -98,7 +98,7 @@ Plug the ADS1115 module into its socket with its pin labels matching the silkscr
 
 > ⚠️ **Read the [safety section](hardware-coin-board-v2.md#safety-first-high-voltage) before powering the board.** Start with J14 off, and finish each step before adding voltage. Never skip ahead to high voltage.
 
-The firmware is on Analog Redial's **Payphone tab** (Settings → Payphone), with three panes: **Settings**, **Log** and **Bring-up**. The Bring-up pane walks through the steps below as a checklist, and marks each one pass or fail from the board's own readings.
+The firmware is on [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)'s **Payphone tab** (Settings → Payphone), with three panes: **Settings**, **Log** and **Bring-up**. The Bring-up pane walks through the steps below as a checklist, and marks each one pass or fail from the board's own readings.
 
 **Bench test mode** (top of the Bring-up pane) is on by default. While it is on, the relay never fires by itself, whatever coins or calls do, but the test buttons work. Leave it on until the phone is fully tested.
 

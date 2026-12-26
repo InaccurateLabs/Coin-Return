@@ -15,7 +15,7 @@ A smart payphone's controller (the Protel 7000's chassis, for example) handles t
 ```
 
 - **2110V coinless phone board** ([2110V.md](2110V.md): what's on it, its connectors and settings; G-Tel 90-02103-00, $28.95; "Limited availability, product is in End of Life", 14 in stock 2026-12-07: buy two). A complete line-powered telephone: speech circuit, touch-tone dialler, ringer output. 3.75 x 3.75 in. Connections: a **7-pin keypad connector**, a 2-wire hookswitch, handset screw terminals or a 4-pin modular handset jack, line on screw terminals or RJ11, a ringer connector, a volume connector, a 3-position handset microphone volume jumper. G-Tel lists it for 2110V, 2110V2 and Bell-style coinless phones; philtel.org runs one with a Protel keypad through a hand-wired DB-25 adapter, which this board replaces.
-- **Line requirements (G-Tel):** 24-56 V DC, loop current 22-90 mA, loop start. Analog Redial gives about 34 V on-hook and about 25 mA: inside the range, near its low end for current.
+- **Line requirements (G-Tel):** 24-56 V DC, loop current 22-90 mA, loop start. [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) gives about 34 V on-hook and about 25 mA: inside the range, near its low end for current.
 - **Ringer:** G-Tel sells a matching "2110V Electronic Ringer" ($6). philtel's ringer board plugs into the 2110V with a 2-pin cable (DuPont on the 2110V, 2.54 mm JST on the ringer).
 
 **Not chosen:** G-Tel's GTE/Quadrum conversion kit (PP-Kit, $189: its own keypad assembly with a phone board and a piezo ringer). It works the same way, with a new keypad instead of the phone's own. An earlier plan, a speech circuit and an I²C keypad scanner of our own, is parked: the 2110V does the same for $29.

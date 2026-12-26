@@ -4,11 +4,11 @@
 
 ## Payphone types
 
-Payphones differ in how they report coins and how their coin relay is driven. The housing says little: a Quadrum is only a case, and the same case held many different boards. What matters is **what handles the coins**, and the Payphone tab's **Phone type** card asks for both, in that order (`firmware/components/payphone/payphone_types.c`, see [payphone-firmware.md](payphone-firmware.md#phone-type)).
+Payphones differ in how they report coins and how their coin relay is driven. The housing says little: a Quadrum is only a case, and the same case held many different boards. What matters is **what handles the coins**, and the Payphone tab's **Phone type** card asks for both, in that order ([`firmware/components/payphone/payphone_types.c`](https://github.com/InaccurateLabs/Analog-Redial/blob/main/firmware/components/payphone/payphone_types.c), see [payphone-firmware.md](payphone-firmware.md#phone-type)).
 
 **What handles the coins** (the categories the firmware uses):
 
-| Inside | Coins seen by | Relay worked by | Analog Redial's part |
+| Inside | Coins seen by | Relay worked by | [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)'s part |
 |---|---|---|---|
 | **Coin switches and relay wired to the Coin Return board** (own board removed or bypassed) | the Coin Return board | the Coin Return board, 19-119 V | everything: credit, messages, collect and return |
 | **Smart (COCOT) board, working and programmed**: Elcotel, Protel, Intellicall, Ernest, AT&T Private Payphone, Nortel Millennium | the phone's board | the phone's board | **doesn't work with the Coin Return board**: only the line. A board that says each coin's value as it drops ("5 cents"), such as the Protel 7000 with its electronic coin validator, keeps the coins and relay to itself; to use the Coin Return board, remove or bypass it. Most need programming with their own software and a modem; an Elcotel 5 also needs a 6 V battery and line voltage for its escrow relay |

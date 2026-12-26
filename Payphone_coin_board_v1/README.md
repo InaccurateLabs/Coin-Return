@@ -1,6 +1,6 @@
 # Coin Return v1
 
-**Built and working on one payphone.** This is the board to build. One v1 runs a GTE / Quadrum payphone on an Analog Redial v6 board: it reads the phone's coin switches and collects or returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones are untried.
+**Built and working on one payphone.** This is the board to build. One v1 runs a GTE / Quadrum payphone on an [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) v6 board: it reads the phone's coin switches and collects or returns the coins by firing the phone's coin relay (87 V, 100 ms). Other phones are untried.
 
 It is for **loop-start** phones: lift the handset and there's dial tone. The next version, [v2](../Payphone_coin_board_v2/), adds **ground start** as an option for coin-first phones.
 

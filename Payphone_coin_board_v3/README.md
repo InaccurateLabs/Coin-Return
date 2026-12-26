@@ -1,3 +1,5 @@
+[Coin Return](../README.md) · [Phones & relays](../docs/phones.md) · [v1 reference](../docs/hardware-coin-board.md) · [Build v1](../docs/build-coin-board.md) · [Assembled v1](../docs/coin-board-v1-assembled.md) · [v2 reference](../docs/hardware-coin-board-v2.md) · [Build v2](../docs/build-coin-board-v2.md) · [Firmware](../docs/payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
+
 # Coin Return v3
 
 > ⚠️ **Not finished, do not use.** This is [v2](../Payphone_coin_board_v2/) with C1 and C9 swapped to a bigger-diameter, shorter capacitor. The parts are not yet re-placed or re-routed, there are no fab files, and nothing has been built.

@@ -1,4 +1,4 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v2](build-coin-board-v2.md) · [Board reference v2](hardware-coin-board-v2.md)
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · **Build v2** · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
 # Build the Coin Return board v2, step by step
 
@@ -176,7 +176,7 @@ K2 can't be tested from the web UI yet: the firmware holds P7 low, so K2 and D21
 1. Turn **Bench test mode** off.
 2. Lift the handset. The board plays the deposit message.
 3. Drop coins. The Log pane shows each coin, and each collect or return with its reason.
-4. Make a call and hang up. Coins are collected on answer, and any overpayment is returned at hang-up (depending on the settings).
+4. Make a call and hang up. With the default settings, the coins are collected when the call is answered. Hang up with no answered call and they are returned.
 
 ## 8. Troubleshooting
 

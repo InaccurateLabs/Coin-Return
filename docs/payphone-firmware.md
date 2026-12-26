@@ -1,6 +1,8 @@
-# Payphone features in the firmware
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · **Firmware** · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
-Settings → **Payphone**, marked *Experimental*. Everything on it except the Coin Return board works on any [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) board. Items marked **[verify]** are from memory and need checking against a real phone. The Coin Return board and the whole tab run the project's first payphone (GTE / Quadrum style, Coin Return v1 on a v6 board, since 2026-11-15); coin tones have not been heard from a real phone yet. What each phone model needs is collected in [the payphone types](phones.md#payphone-types).
+# Payphone firmware
+
+How the Payphone tab works, setting by setting, and how the firmware drives the Coin Return board. To set up a phone, start with [Analog Redial's setup guide](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/setup.md#10-payphones). The tab is at Settings → **Payphone**, marked *Experimental*. Everything on it except the Coin Return board works on any [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) board. Items marked **[verify]** are from memory and need checking against a real phone. The Coin Return board and the whole tab run the project's first payphone (GTE / Quadrum style, Coin Return v1 on a v6 board); coin tones have not been heard from a real phone yet. What each phone model needs is collected in [the payphone types](phones.md#payphone-types).
 
 The tab has three panes, `?sub=settings` (the default; `sub=all` shows every card), `log` and `bringup`, each building only its own cards.
 
@@ -30,9 +32,7 @@ The two spoken messages are prompts like the operator message: type the text, th
 
 ## Collect and return
 
-The firmware keeps the coins dropped since the handset was lifted (the phone's hopper holds them):
-
-The **What happens to the coins** card picks when they're collected (tested on the first phone in all three modes):
+The coins dropped since the handset was lifted wait in the phone's hopper, and the firmware keeps count of them. The **What happens to the coins** card picks when they're collected (tested on the first phone in all three modes):
 
 | Setting | A call this line placed is answered | The handset goes down |
 |---|---|---|
@@ -87,7 +87,7 @@ The firmware can't see J7-J9, so it fires at whatever HV settles at: with stage 
 
 **Tests:** [`firmware/test/host/run.sh`](https://github.com/InaccurateLabs/Analog-Redial/blob/main/firmware/test/host/run.sh) runs `test_coin_inputs.c` (bouncing switches, every poll phase), `test_coin_fire.c` (the sequence against a model of both power stages and the relay, checking at every millisecond that FIRE is never high without EN_HV, POL never changes while current flows, and FIRE never exceeds 1 s; and each fault above), and `test_coinboard.c` (the driver against simulated U1 and U4: start-up order, coins, collect and return, a chip reset mid-charge, a held pin, the cable coming off, no U4, the features switched off). `test_payphone_types.c` checks the phone type table (every housing's insides exist, the measured phones point at a real pair).
 
-**Bringing up a board** follows the Bring-up pane's steps (the public version is [hardware-coin-board.md §9](hardware-coin-board.md#9-firmware-and-first-power-up)). On the first board the problems found were, in order: a bad 5 V crimp, A2 not soldered, VIO at 2.8 V from a clone module's regulator (U4 then reads the rail as 14 V and HV 1.7x high), a bad VIO crimp, a reversed J3 plug, and a stiff coin lever. Start a new relay at 60 V and go up; the HD550002C needed 87 V in the phone.
+**Bringing up a board** follows the Bring-up pane's steps (written out in the [build guide](build-coin-board.md#6-first-power-up-and-bring-up)). On the first board the problems found were, in order: a bad 5 V crimp, A2 not soldered, VIO at 2.8 V from a clone module's regulator (U4 then reads the rail as 14 V and HV 1.7x high), a bad VIO crimp, a reversed J3 plug, and a stiff coin lever. Start a new relay at 60 V and go up; the HD550002C needed 87 V in the phone.
 
 ## For scripts and Home Assistant
 
@@ -104,7 +104,7 @@ The firmware can't see J7-J9, so it fires at whatever HV settles at: with stage 
 
 ## Still to build
 
-- Coin Return v2: the ground-start relay on P7 (for coin-first coin-line phones), and its firmware.
+- [Ground start](ground-start.md), for coin-first phones on Coin Return v2.
 - A second phone type measured, so `KNOWN[]` has more than one entry.
 - Timed calls ("please deposit 5 cents for the next 3 minutes").
 - A refund of the credit when a call fails, instead of using it when the call is placed.

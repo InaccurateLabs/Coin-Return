@@ -1,6 +1,8 @@
-# Keypad adapter board
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
-**Status: v1 is routed and ordered (JLCPCB files in the KiCad folder); not built or tested yet.** The Protel connector's handset, hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project: [`Keypad_adapter_v1/`](../Keypad_adapter_v1/) (schematic PDF in the same folder).
+# Keypad adapter (not finished)
+
+**Status: v1 is routed and ordered (JLCPCB files in the KiCad folder); not built or tested yet.** The Protel connector's handset, hookswitch and V1 pins are read from its labels; the keypad pins come from philtel.org and still have to be checked on the Protel 7000 with a meter (see [What to measure](#what-to-measure)). KiCad project: [`Keypad_adapter_v1/`](https://github.com/InaccurateLabs/Coin-Return/tree/main/Keypad_adapter_v1/) (schematic PDF in the same folder).
 
 ## Why
 
@@ -156,7 +158,7 @@ Still to measure on this keypad:
 
 ## v2: a standalone telephone board (planned)
 
-Chosen 2026-12-07: our own line-powered telephone board instead of the 2110V. It works on any phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life part with ones in production. The Coin Return board stays as it is, on I²C.
+The plan: our own line-powered telephone board instead of the 2110V. It works on any phone line (Analog Redial or not), needs no Analog Redial firmware, and replaces an end-of-life part with ones in production. The Coin Return board stays as it is, on I²C.
 
 | Job | Part | Notes |
 |---|---|---|
@@ -184,11 +186,6 @@ Possible, but it's most of a telephone: the 2110V does all of this for $29.
 | Ringer | a ring detector and buzzer, or Analog Redial switching a buzzer over I²C |
 
 The audio side (levels, sidetone, hum) is where the time goes: expect several rounds of prototypes. The I²C route fits Analog Redial best (one cable with the Coin Return board, no tones to make), but it only works on an Analog Redial line. Worth doing later, once the 2110V version works and the 2110V runs out.
-
-## Log
-
-- **2026-12-07 (later):** the Protel connector's labels give the handset (T1 7 red, T2 19 green, R1 9 yellow, R2 21 black), hookswitch (H1 8, H2 20) and V1 (5); pins 1-4 empty, so philtel's keypad pins are 10-13 and 22-25. Handset: transmitter 1.4 k, receiver 159 ohm. Board updated: keypad pins moved, J7 (hookswitch) and J8 (handset) added; ERC clean, PCB matches the schematic.
-- **2026-12-07:** v1 drawn: schematic (ERC clean), PCB with footprints placed, nets assigned and board outline, not routed (DRC: only the DB-25 silkscreen crossing the board edge, as expected for a connector that overhangs it).
 
 ## Sources
 

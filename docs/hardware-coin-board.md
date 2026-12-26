@@ -1,10 +1,10 @@
-[Coin Return home](../README.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial) · [Build Coin Return v1](build-coin-board.md) · [Board reference v1](hardware-coin-board.md) · [v2](hardware-coin-board-v2.md)
+[Coin Return](../README.md) · [Phones & relays](phones.md) · **v1 reference** · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
 # Board reference: Coin Return v1
 
-> **v1 is the working version.** It runs loop-start phones: lift the handset and there's dial tone. The next version, v2, isn't built yet. It adds **ground start** as an option for coin-first phones, and its own 3.3 V regulator. See the [v2 board reference](hardware-coin-board-v2.md).
-
-> **Built and working with one payphone.** The design and fab files are published ([KiCad project](https://github.com/InaccurateLabs/Coin-Return/tree/main/Payphone_coin_board_v1)). One v1 board has been built and runs a GTE / Quadrum style payphone: it counts the phone's coins and collects and returns them. Other phones and relays haven't been tried yet. Values marked as measured come from that phone; the rest come from datasheets and arithmetic.
+> **Built and working on one payphone,** a GTE / Quadrum style: it counts the coins, collects them and returns them. Other phones and relays haven't been tried. Values marked as measured come from that phone; the rest come from datasheets and arithmetic.
+>
+> v1 is for **loop-start** phones: lift the handset and there's dial tone. The next version, [v2](hardware-coin-board-v2.md), adds **ground start** as an option for coin-first phones. It isn't built yet.
 
 > ⚠️ **Danger: high voltage.** This board makes up to **119 V DC** and stores it in a 220 µF capacitor (C1). That can cause a painful shock, burns and serious injury, and in the wrong circumstances it can kill. Build and test it only if you are experienced with high-voltage circuits, and read [Safety first](#safety-first-high-voltage) before you power it. The board is a hobby prototype, uncertified and provided as is: you build and use it at your own risk.
 
@@ -30,7 +30,7 @@ It plugs into v6's **J11** I²C accessory header. It should also work on any boa
 
 **While you work:**
 
-- **Bring it up in stages.** Follow the first power-up steps in [section 9](#9-firmware-and-first-power-up). Keep **J14 off** until everything else works, and start from a current-limited 5 V supply.
+- **Bring it up in stages.** Follow the first power-up steps in the [build guide](build-coin-board.md#6-first-power-up-and-bring-up). Keep **J14 off** until everything else works, and start from a current-limited 5 V supply.
 - **Change shunts and wiring only when it is unplugged and C1 reads near zero.** That covers J7-J10, J14 and the relay wires.
 - **Match the voltage to the relay.** A 12-24 V coil on the 52-119 V setting burns out the coil and can damage the board.
 - **Use one hand** when you must probe a live board, with the other kept away from it. Work dry, with no loose jewellery or stray metal on the bench, and don't work alone.
@@ -41,7 +41,7 @@ It plugs into v6's **J11** I²C accessory header. It should also work on any boa
 
 This design has been built and tested on one phone only, and it has no safety certification (UL, CE or similar). It is a hobby prototype, not a consumer product, and it does not replace electrical safety training. The same applies to anything you connect to it, including the payphone's own wiring.
 
-**No warranty.** The hardware design files and documentation are provided **as is**, without warranty of any kind, express or implied, including fitness for a particular purpose. The author is not liable for injury, death, fire or damage of any kind arising from building or using this board or following this page. See the note in the repository's [`LICENSE`](https://github.com/InaccurateLabs/Analog-Redial/blob/main/LICENSE).
+**No warranty.** The hardware design files and documentation are provided **as is**, without warranty of any kind, express or implied, including fitness for a particular purpose. The author is not liable for injury, death, fire or damage of any kind arising from building or using this board or following this page. See the note in the repository's [`LICENSE`](https://github.com/InaccurateLabs/Coin-Return/blob/main/LICENSE).
 
 ## 1. Overview
 
@@ -72,6 +72,8 @@ This design has been built and tested on one phone only, and it has no safety ce
 **Safe at power-up.** Pull-downs hold EN_HV, POL and FIRE low until the firmware drives them, so nothing fires and there is no high voltage until the firmware asks for it. The supply runs only for a collect or return, then turns off again.
 
 ## 2. Connectors
+
+![Coin Return v1 with its connectors labelled](pics/Coin_Return_v1_annotated.jpg)
 
 The payphone has two separate cables for this board: a 4-wire one from the coin switches and a 3-wire one from the coin relay.
 
@@ -199,45 +201,21 @@ Estimated cost for 5 boards: about **$40 a board**, delivered to the US with the
 
 *The v1 board mounted in the GTE / Quadrum phone on a 3D-printed bracket, with the coin switch cable (J3) and the relay cable (J2) plugged in.*
 
-## 9. Firmware and first power-up
+## 9. Firmware
 
 The firmware is on the **Payphone** tab (Settings → Payphone, marked Experimental). It has three panes: **Settings**, **Log** and **Bring-up**. On Settings, turn on the Payphone features, then pick the phone on the **Phone type** card: its housing, then what handles the coins. For a phone whose coin switches and relay are wired to this board, choose "Coin switches and coin relay wired to the Coin Return board" and tick "A Coin Return board (coins and relay) is installed"; the settings that phone needs are filled in, and cards that don't apply are hidden ("Show all settings" brings them back). For a phone nobody has tried, choose "Other, or not sure" and set everything by hand. The **Coin Return board** card then has the line, the relay pulse and the swap. The console has the same tests as `coinboard [collect|return|hv]`.
 
 **Bench test mode**, at the top of the Bring-up pane, is on until you turn it off: while it is on, the relay never fires by itself, whatever coins or calls do (a coin switch shorted on the bench would otherwise return a coin at full HV), but the test buttons work. Turn it off when the phone is ready to run.
 
-The **Bring-up** pane runs the steps below as a checklist and marks each one pass or fail from the board's own readings: whether U1 and U4 answer, the idle rail, each coin switch seen, the HV test's peak rail and HV against the shunts you've fitted, the firing current into a load, and HV bleeding down afterwards. A live line at the top shows the 20 V rail, HV and the coil current, and the **Collect**, **Return** and **HV on for 10 s** buttons (the last charges without firing, to read the voltage) are in the steps. Step 5 has a pulse-length box for that test only, and after each Collect or Return the card plots the coil current through the pulse (about every 1.7 ms) with HV beside it, so you can see when the relay's own contact cuts the current and how far C1 sagged. The **Log** pane has the coin count, the simulate buttons and the log.
+The **Bring-up** pane runs the first power-up steps as a checklist and marks each one pass or fail from the board's own readings: whether U1 and U4 answer, the idle rail, each coin switch seen, the HV test's peak rail and HV against the shunts you've fitted, the firing current into a load, and HV bleeding down afterwards. A live line at the top shows the 20 V rail, HV and the coil current, and the **Collect**, **Return** and **HV on for 10 s** buttons (the last charges without firing, to read the voltage) are in the steps. Step 5 has a pulse-length box for that test only, and after each Collect or Return the card plots the coil current through the pulse (about every 1.7 ms) with HV beside it, so you can see when the relay's own contact cuts the current and how far C1 sagged. The **Log** pane has the coin count, the simulate buttons and the log.
 
-Suggested first power-up, one step at a time:
-
-1. No relay, J14 off. Connect the cable and tick "A Coin Return board is connected": the card should show U1 and U4 answering and the 20 V rail at about 4.6-4.9 V, with HV a little lower (both stages pass the 5 V through while idle). I²C works without the 5 V, so this reading is what shows the 5 V wire is good.
-2. Close each coin switch by hand: the card shows it, and the log counts a coin.
-3. **HV on for 10 s**, still with J14 off: about 20 V on the rail and 19 V on HV. Check both with a meter.
-4. A 100 Ω 5 W resistor (or a 12-24 V coil) on J11: Collect and Return should read a current.
-5. Fit J14 + J9 (60 V) and the coin relay: HV on, then Collect and Return, watching the coin flap and the current plot. If the flap doesn't move all the way, go up a voltage before lengthening the pulse (the GTE / Quadrum phone needs 87 V at 100 ms). Drop a coin between tests to reset a relay that switches itself off.
-6. Turn Bench test mode off, lift the handset, drop coins and make a call: the Log pane shows each coin, and each collect or return with its reason.
-
-### If a coin isn't counted
-
-Step 3 of the Bring-up pane shows, for each coin input, the coins counted, the closures too short to count, and the longest closure seen. The **Coin switch capture** card below it finds the cause: choose 2-5 coins of each kind, press Start, and drop the nickels, dimes and quarters it asks for. It reads the four inputs every 0.2 ms and shows, for each kind, how long the switch stays closed (minimum, average and maximum), how the contacts bounce, and how many of the coins the board would count. A closure under about 3 ms is "too short" (the normal polling is every 3 ms); a coin that closes the wrong input means two wires are swapped (check the plug is the right way round: J3's green wire is pin 4); nothing on any input means it never reached the board (a wire or crimp, or a sensor that isn't a plain contact). A plug forced in backwards gives a telltale pattern: the nickel still counts but the dime and quarter don't. On the GTE / Quadrum phone the three switches stay closed for 40-95 ms a coin, far longer than the board needs.
-
-### If it is flaky: check VIO and ground first
-
-U1 and U4 need **VIO to stay above 3.0 V** (U4's own minimum is 2.0 V) with a clean ground. Measure VIO to GND at the Coin Return board's J6 (or J1) pins 4 and 1 while the HV test runs, and compare it with the main board's J11 pins 4 and 1: they should agree within 0.1 V. The bring-up card's step 0 counts I²C errors while the page is open.
-
-| What you see | Likely cause |
-|---|---|
-| The log keeps showing "Coin Return board stopped answering" then "answering"; the I²C error count climbs | VIO or GND open or intermittent at a crimp or the connector |
-| "The Coin Return board lost power" or "lost its settings" when K1 clicks (Return) or stage 1 starts | the supply sags under load: a thin or poorly crimped VIO, GND or 5 V wire, or a weak 3.3 V source on the main board |
-| The EN_HV LED blinks and goes out; the HV test ends early | U1 reset, for the same reason |
-| The rail reads about 14 V when a meter says 19-20 V, and HV reads high (about 1.7 times) | U4 is below its 2.0 V minimum, so its readings are wrong |
-| VIO is 0 V at the Coin Return board but 3.3 V at the main board | a bad crimp, or a pin not seated in the housing |
-| VIO is under about 3.0 V even at the main board | the module's own 3.3 V regulator is the limit; a clone module's is smaller than the DevKitC-1's |
+**First power-up and troubleshooting** are in the [build guide](build-coin-board.md#6-first-power-up-and-bring-up), step by step. If your board came assembled, use [its own bring-up page](coin-board-v1-assembled.md#6-bring-up).
 
 ## See also
 
 - [Build the Coin Return board (v1), step by step](build-coin-board.md): the parts to order, which way round each part goes, and the checks before power
-- [Coin Return: design, wiring and parts](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/coin-board.md): every part value, how each stage works, the output stage pin by pin, the parts list and the layout
-- [Payphone project overview](https://github.com/InaccurateLabs/Coin-Return/blob/main/README.md): the pieces, status, what each known payphone needs, and other payphone projects (PhilTel, Futel and more)
+- [Design notes](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/coin-board.md): every part value, how each stage works, the output stage pin by pin, the parts list and the layout
+- [Coin Return home](https://github.com/InaccurateLabs/Coin-Return/blob/main/README.md): the pieces, status, what each known payphone needs, and other payphone projects (PhilTel, Futel and more)
 - [telesfor.org payphone wiki](https://telesfor.org/payphones/doku.php?id=smart): smart (COCOT) and coin-line payphones, their makers and boards, and how to program them; a good place to identify a phone
 - [Payphone firmware](https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/payphone-firmware.md): the Payphone tab and the Coin Return board's driver
 - [Schematic (PDF)](https://github.com/InaccurateLabs/Coin-Return/blob/main/Payphone_coin_board_v1/Payphone_coin_board_v1_schematic.pdf)

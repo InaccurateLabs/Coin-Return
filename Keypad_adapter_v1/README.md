@@ -1,3 +1,5 @@
+[Coin Return](../README.md) · [Phones & relays](../docs/phones.md) · [v1 reference](../docs/hardware-coin-board.md) · [Build v1](../docs/build-coin-board.md) · [Assembled v1](../docs/coin-board-v1-assembled.md) · [v2 reference](../docs/hardware-coin-board-v2.md) · [Build v2](../docs/build-coin-board-v2.md) · [Firmware](../docs/payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
+
 # Keypad adapter v1 (not finished: do not use)
 
 > ⛔ **Routed and ordered, but not built or tested yet.** The keypad pins come from philtel.org and haven't been checked on a real phone yet.

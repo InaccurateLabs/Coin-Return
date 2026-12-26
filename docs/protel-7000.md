@@ -1,6 +1,8 @@
-# Protel 7000 payphone (the project's second phone)
+[Coin Return](../README.md) · [Phones & relays](phones.md) · [v1 reference](hardware-coin-board.md) · [Build v1](build-coin-board.md) · [Assembled v1](coin-board-v1-assembled.md) · [v2 reference](hardware-coin-board-v2.md) · [Build v2](build-coin-board-v2.md) · [Firmware](payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
 
-A smart (COCOT) payphone on a Protel model 7000 electronic chassis, bought 2026-12. It's on line 1 of the bench fixture board ("electrical", J8). Anything not measured yet is marked **[verify]**. The summary rows for this phone are in [../README.md](phones.md#payphone-types).
+# Protel 7000
+
+A smart (COCOT) payphone on a Protel model 7000 electronic, and the project's second phone. **It doesn't work yet.** Anything not measured yet is marked **[verify]**. The summary rows for this phone are in [Phones & relays](phones.md#protel-7000-the-projects-second-phone-details).
 
 ![Inside the phone: Protel chassis on the left, coin relay and coin switches on the right](pics/protel7000_inside.jpg)
 
@@ -54,7 +56,7 @@ Two coils (left collect, right return) on three wires: **green, red, white**. Th
 - If it is one polarized coil plus a position switch, as on the first phone, use **J2**.
 - It looks like G-Tel's **Elcotel 48V Dual-Solenoid Relay & Hopper** (90-12517, for GTE-style housings), so it is probably a 48 V relay **[verify]**. The Coin Return board's J14 alone (no J7-J9) gives 52 V, the nearest setting. Start at 19 V (J14 off) with short pulses, then fit J14.
 
-## 4. Running it on its own chassis (the easiest way)
+## 4. Running it on its own chassis
 
 The chassis counts the coins, speaks its prompts, works the relay and dials out. Analog Redial only gives it a line. On the Payphone tab, set Phone type to **"Its own smart board, working and programmed"**: that turns off Analog Redial's own coin features for the line.
 
@@ -165,11 +167,3 @@ The phone has no bell: the chassis rings through the beeper on its board, so it 
 - telesfor.org, [Protel](https://telesfor.org/payphones/doku.php?id=smart:protel) and its [documents](https://telesfor.org/payphones/doku.php?id=smart:protel:docu): the Flash 7000 installation manual (FL7000IUG2.0), the init sheet, a keypad programming sheet, ExpressNet.
 - philtel.org, [Fixing a Protel payphone, part 1](https://philtel.org/2022/06/27/fixing-a-protel-pt1.html): a 7000 brought back with a new battery, a new keypad and initialisation.
 - G-Tel (payphone.com): [Protel 4.8 Volt Battery](https://payphone.com/Protel-4.8-Volt-Battery.html), [Protel 7000 refurbished board](https://payphone.com/Protel-7000-Refurbished-Board.html), [310/7000 instruction manual](https://payphone.com/files/attachments/17424/310-7000%20Instruction%20Manual-Version3.3.pdf).
-
-## 11. Log
-
-- **2026-12-06:**
-  - Connected to the fixture board's line 1.
-  - NiCad pack 0.6 V. With the handset up, a quiet beep about once a second (likely the chassis's own sound, not Analog Redial's).
-  - The fixture logged one off-hook and its off-hook alert, then on-hook.
-  - Relay readings taken in circuit (section 3).

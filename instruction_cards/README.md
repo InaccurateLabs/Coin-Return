@@ -1,3 +1,5 @@
+[Coin Return](../README.md) · [Phones & relays](../docs/phones.md) · [v1 reference](../docs/hardware-coin-board.md) · [Build v1](../docs/build-coin-board.md) · [Assembled v1](../docs/coin-board-v1-assembled.md) · [v2 reference](../docs/hardware-coin-board-v2.md) · [Build v2](../docs/build-coin-board-v2.md) · [Firmware](../docs/payphone-firmware.md) · [Analog Redial](https://github.com/InaccurateLabs/Analog-Redial)
+
 # Payphone instruction cards
 
 Editable cards in the style of the paper inserts behind the plastic windows on a payphone: an **upper** card (the brand, rates and services) and a **lower** card (dialing instructions). They are plain SVG, so you can open them in Inkscape, Affinity, Illustrator, or a text editor.

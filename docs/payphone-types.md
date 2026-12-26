@@ -10,7 +10,7 @@ This doc covers which payphones work with Analog Redial, what hardware they need
 
 | Phone type | Era | Coin detection | Collect / return | Line seizure | What you need |
 |---|---|---|---|---|---|
-| **Three-slot** (WE 233G, 234G) | ~1920s--1960s | A bell and a gong (no tones), heard on the line | Coin relay run by DC on the line (about ±110 V, polarity = collect or return) **[verify]** | Coin-first: ground start. Dial-tone-first: loop start | Tip/ring from Analog Redial works as a rotary phone. Coins need a bell pickup and the coin board (both untried). |
+| **Three-slot** (WE 233G, 234G) | ~1920s--1960s | A bell and a gong (no tones), heard on the line | Coin relay run by DC on the line (about ±110 V, polarity = collect or return) **[verify]** | Coin-first: ground start. Dial-tone-first: loop start | Tip/ring from Analog Redial works as a rotary phone. Coins are counted by their bell and gong, through the phone's own pickup (works on one 233). Collect and return need the coin board (untried). |
 | **Single-slot, tone** (WE 1C early) | ~1970s--1980s | Totalizer sends coin tones | **Green box tones** | Ground start | Tip/ring from Analog Redial, if the totalizer and its tone decoder work **[verify]**. |
 | **Single-slot, ACTS** (WE 1D, 1D2) | ~1980s--2000s | Totalizer sends coin tones **[verify]** | **DC voltage** (+/-130 V polarity reversal) via ACTS | Ground start | Coin board for collect/return. Coin tones may still work for detection if the totalizer is intact. |
 | **COCOT** (Protel, Elcotel, Palco...) | ~1980s--2000s | Microprocessor, proprietary | Proprietary protocol | Varies | **Not compatible while its controller is fitted.** If the phone says each coin's value as it drops ("5 cents"), its controller and electronic coin validator handle the coins and relay, and Analog Redial can't (tried: Protel 7000, [docs/protel-7000.md](docs/protel-7000.md)). Bypass the controller: coin parts to the coin board, keypad/hookswitch/handset to a keypad adapter. |
@@ -26,13 +26,13 @@ This doc covers which payphones work with Analog Redial, what hardware they need
 
 Western Electric 233G, 234G, and similar. Three separate coin slots at the top (nickel, dime, quarter). There is no totalizer and no tones: each coin strikes a bell or a gong as it falls, and the operator heard the sound over the line:
 
-- **Coin signals:** one ding for a nickel, two dings for a dime, a gong for a quarter. The firmware listens for them (`coin_bell.c`; Settings → Payphone, phone type **Western Electric 3-slot**, **Its own bell and gong**), tuned on one 233. It needs the phone's own pickup connected, which many conversions left out: see [the 3-slot wiring notes](../Western_Electric_3-slot/WIRING.md#coin-sound-pickup).
+- **Coin signals:** one ding for a nickel, two dings for a dime, a gong for a quarter. The firmware listens for them (`coin_bell.c`; Settings → Payphone, phone type **Western Electric 3-slot**, **Its own bell and gong**), and this works on the one 233 tried: 16 of 16 coins on the last test, with pennies ignored. Leave about two seconds between coins. It needs the phone's own pickup connected, which many conversions left out: see [the 3-slot wiring notes](../Western_Electric_3-slot/WIRING.md#coin-sound-pickup).
 
 - **Collect / return:** The coins wait in a hopper. Its coin relay is run by DC from the exchange, about ±110 V on tip and ring together against ground; the polarity decides collect (coins drop into the vault) or return (coins come back) **[verify]**. The phone doesn't respond to green box tones. The coin board may drive the relay with its wires moved to J2 (untried).
 
 - **Line seizure:** Depends on the phone. A **coin-first** phone (its card says to deposit a coin before listening for dial tone) asks for dial tone with a ground start once a coin is in. See `ground-start.md`: coin board v2's relay on P7, no firmware yet. A phone converted to **dial-tone-first**, or with its coin parts removed, is plain loop start.
 
-**What you need:** Tip and ring from the AG1171. Lifting the handset and dialling (rotary) work like any phone if it's dial-tone-first. Coin counting and collect/return need the bell pickup and the coin board, both untried.
+**What you need:** Tip and ring from the AG1171. Lifting the handset and dialling (rotary) work like any phone if it's dial-tone-first. Coin counting needs only the phone's own pickup, connected. Collect and return need the coin board, untried.
 
 **Common issues:** Salvaged three-slot phones are old. Hoppers, relays and coin chutes may be worn, corroded, or missing parts, and many were converted or stripped over the years.
 

@@ -38,9 +38,8 @@ It is open source (MIT license): the KiCad hardware, the firmware and these docs
 *Coin Return v1: the high-voltage supply, polarity relay and coin switch inputs.*
 
 <p align="center">
-  <img src="docs/assets/video-placeholder.svg" alt="Video of the Coin Return board working: coming soon" width="480"><br>
-  <!-- Replace with a YouTube thumbnail and link once the video is up -->
-  Video coming soon
+  <a href="https://youtu.be/cJAOSn4Oe7c"><img src="https://img.youtube.com/vi/cJAOSn4Oe7c/maxresdefault.jpg" alt="Watch Coin Return running a payphone, on YouTube" width="480"></a><br>
+  <a href="https://youtu.be/cJAOSn4Oe7c">Watch the video</a>
 </p>
 
 ## How it works

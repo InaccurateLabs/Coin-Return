@@ -60,7 +60,7 @@ The high voltage stays on the board and the short wires to the relay. The cable 
 - **Loop start (v1 is enough):** you lift the handset and get dial tone, like a home phone. The GTE / Quadrum phone works this way, and so does a dial-tone-first phone.
 - **Ground start (needs v2):** a **coin-first** phone, whose card says to deposit a coin before listening for dial tone, asks for it by grounding one wire of the line. v2 can detect that, on its own terminal block (J15). Leave J15 empty and v2 runs a loop-start phone just as v1 does. The Analog Redial firmware for ground start isn't written yet. More: [ground start](docs/ground-start.md).
 
-**You also need an Analog Redial board**, [v6](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/hardware-smd6.md) or later, which has the J11 connector Coin Return plugs into. Don't have one? [Start with Analog Redial](https://github.com/InaccurateLabs/Analog-Redial#readme).
+**You also need an Analog Redial board**, [v6](https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/hardware-smd6.md) or later, which has the J11 connector Coin Return plugs into. Don't have one? [Start with Analog Redial](https://github.com/InaccurateLabs/Analog-Redial#readme), or read about it on [its Hackaday.io page](https://hackaday.io/project/206945-analog-redial-a-hackable-analog-telephone-system).
 
 ## Which payphones?
 

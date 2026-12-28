@@ -53,7 +53,7 @@ The high voltage stays on the board and the short wires to the relay. The cable 
 |---|---|---|
 | **v1** | **Built and working** on one phone, a GTE / Quadrum 120B style | **The one to build today.** Loop-start phones |
 | **v2** | Next version: ordered, not built or tested yet | Loop-start phones, plus **ground start** as an option |
-| **v3** | In design, do not use | v2 with shorter, wider high-voltage capacitors |
+| **v3** | In design, do not use | v2 with one shorter, wider high-voltage capacitor |
 
 **Loop start or ground start?** It depends on how the phone asks for dial tone:
 

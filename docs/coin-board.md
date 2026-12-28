@@ -609,7 +609,7 @@ The board is surface-mount, with through-hole only for C1, K1, U4's module and t
 
 | Ref | Function | Part |
 |---|---|---|
-| C1 | 220 uF / 200 V (v1); 2 x 120 uF / 200 V in parallel (v2) | **v1:** Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads. **v2:** Chemi-Con EKXJ201ELL121MJ40S, 10 mm dia, about 41 mm seated, 5 mm leads (240 µF total). Or 2 x 100 uF / 200 V (200 µF, droop ~25 V instead of ~21 V) |
+| C1 | 220 uF / 200 V (v1); 2 x 120 uF / 200 V in parallel (v2); 220 uF / 200 V (v3) | **v1:** Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads. **v2:** Chemi-Con EKXJ201ELL121MJ40S, 10 mm dia, about 41 mm seated, 5 mm leads (240 µF total). Or 2 x 100 uF / 200 V (200 µF, droop ~25 V instead of ~21 V). **v3:** JLCPCB C410335 (Chemi-Con EKXG201ETD221MM25S) if JLCPCB solders it, or DigiKey UCS2D221MHD1TN (Nichicon) for hand soldering; both 18 x 25 mm, 7.5 mm leads |
 | K1 | DPDT relay, 5 V coil | Panasonic TX2-5V (2 A, 220 VDC switching, 140 mW coil). The Omron G6S-2 DC5 fits the same footprint (`Relay_DPDT_Omron_G6S-2`) |
 | J2 | relay cable | Molex 0026604030, KK 396, 3-pin |
 | J3 | coin switch cable | Molex 0026604040, KK 396, 4-pin |

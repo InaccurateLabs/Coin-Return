@@ -7835,7 +7835,7 @@
 		)
 		(uuid "b50b1787-a03e-4a16-8625-d9b10adb80e9")
 	)
-	(text "Changes for V2:\nadd ground start relay K2 and ring-ground detector U6 (J15, J16)\nJ1/J6 pin order reversed to match Analog Redial v6.1/v7 J11\n\nslightly bigger holes for A-D board.\nfix silkscreen for HV area.\nMove coin switch terminal block pitch to 5mm or 5.08mm\nadd 3.3V regulator (U5, always used; JP2 removed/DNP).\nKeeping original Molex 0026604030/040 (KK 396 with friction lock ramp).\nC1: 2x 120uF/200V (Chemi-Con EPAG201ELL121MJ40S), 10mm dia, 5mm lead spacing.\n\n!! rotate 180 the large white connector for coin counting switches."
+	(text "Changes for V2:\nadd ground start relay K2 and ring-ground detector U6 (J15, J16)\nJ1/J6 pin order reversed to match Analog Redial v6.1/v7 J11\n\nslightly bigger holes for A-D board.\nfix silkscreen for HV area.\nMove coin switch terminal block pitch to 5mm or 5.08mm\nadd 3.3V regulator (U5, always used; JP2 removed/DNP).\nKeeping original Molex 0026604030/040 (KK 396 with friction lock ramp).\nC1 (v3): one 220uF/200V, JLCPCB C410335 (Chemi-Con EKXG201ETD221MM25S) or DigiKey UCS2D221MHD1TN (Nichicon), 18mm dia, 7.5mm lead spacing.\n\n!! rotate 180 the large white connector for coin counting switches."
 		(exclude_from_sim no)
 		(at 213.106 103.632 0)
 		(effects
@@ -7980,6 +7980,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1843da48-14aa-4190-9c8b-12ed8187c191")
+	)
+	(junction
+		(at 173.99 138.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1bfea31c-d04f-4be5-a23c-d9f6cb7aa161")
 	)
 	(junction
 		(at 290.83 46.99)
@@ -8144,12 +8150,6 @@
 		(uuid "55f9d45b-fc30-4335-aeee-1f61b5846757")
 	)
 	(junction
-		(at 170.18 138.43)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "580cf15b-77b7-4c07-ae35-6af164aede7b")
-	)
-	(junction
 		(at 278.13 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8226,12 +8226,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "891bd3f9-8b91-4cf7-a5e2-2bf69d56023d")
-	)
-	(junction
-		(at 173.99 146.05)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8a09cadf-b53e-4bb7-a8d3-a4387dfe9972")
 	)
 	(junction
 		(at 148.59 186.69)
@@ -8340,12 +8334,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a9997762-c272-420a-9a74-c00e67ea1f1c")
-	)
-	(junction
-		(at 176.53 138.43)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ad20a6d9-d6e6-4251-9792-417b5a23817d")
 	)
 	(junction
 		(at 132.08 168.91)
@@ -8733,7 +8721,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 138.43) (xy 186.69 138.43)
+			(xy 166.37 138.43) (xy 173.99 138.43)
 		)
 		(stroke
 			(width 0)
@@ -8830,6 +8818,16 @@
 			(type default)
 		)
 		(uuid "14952f22-33b4-44c2-9608-a4353b5ad50d")
+	)
+	(wire
+		(pts
+			(xy 173.99 138.43) (xy 186.69 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14f5220d-9d84-42ee-a736-c98640523936")
 	)
 	(wire
 		(pts
@@ -8930,16 +8928,6 @@
 			(type default)
 		)
 		(uuid "21257e52-11dd-4cad-9ebb-f9c8b3ee256f")
-	)
-	(wire
-		(pts
-			(xy 170.18 146.05) (xy 173.99 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "230ab31f-59c3-4d63-837f-3643d9037fcf")
 	)
 	(wire
 		(pts
@@ -10923,16 +10911,6 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 146.05) (xy 176.53 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfba402f-bfc6-499f-8229-a5d4729c8064")
-	)
-	(wire
-		(pts
 			(xy 60.96 248.92) (xy 80.01 248.92)
 		)
 		(stroke
@@ -11190,16 +11168,6 @@
 			(type default)
 		)
 		(uuid "e46d3167-70dd-4389-9443-a3ee7a361cdf")
-	)
-	(wire
-		(pts
-			(xy 166.37 138.43) (xy 176.53 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e501b140-0811-4d72-96d3-9b25c3c460b3")
 	)
 	(wire
 		(pts
@@ -22120,15 +22088,6 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C192257"
-			(at 268.18 246.08 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Relay_THT:Relay_DPDT_Omron_G6S-2"
 			(at 248.92 245.11 0)
 			(hide yes)
@@ -22153,6 +22112,17 @@
 		)
 		(property "Description" "Ground-start relay, 5 V coil. Same part as K1"
 			(at 248.92 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C192257"
+			(at 268.18 246.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26918,15 +26888,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C192257"
-			(at 288.036 136.144 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Relay_THT:Relay_DPDT_Omron_G6S-2"
 			(at 287.02 153.67 0)
 			(hide yes)
@@ -26952,6 +26913,17 @@
 		)
 		(property "Description" "Panasonic TX2-5V, 2 Form C, 5 V 140 mW coil, 220 VDC max switching. Same pins and coil polarity as the Omron G6S-2 DC5, which also fits"
 			(at 287.02 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C192257"
+			(at 288.036 136.144 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29122,98 +29094,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 176.53 142.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "c0066760-8ea3-48ef-9613-92a0513bad84")
-		(property "Reference" "C9"
-			(at 177.165 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "120uF/200V"
-			(at 171.196 133.858 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
-			(at 176.53 152.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 176.53 152.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Polarized capacitor"
-			(at 176.53 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "EKXJ201ELL121ML20S"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2eaf8c62-4f5d-4dc9-b0d7-eb86842638fb")
-		)
-		(pin "2"
-			(uuid "128fdcf6-69ca-4b6f-a164-8f889c97326d")
-		)
-		(instances
-			(project "Payphone_coin_board_v3"
-				(path "/65d67a88-28a0-4b0c-a749-df348fda1ee9"
-					(reference "C9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VCC")
 		(at 44.45 62.23 180)
 		(unit 1)
@@ -30894,17 +30774,17 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 170.18 142.24 0)
+		(at 173.99 142.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "d0b18a41-52e4-4af2-9528-87fb5a91d4fa")
 		(property "Reference" "C1"
-			(at 170.815 139.7 0)
+			(at 174.625 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30914,8 +30794,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120uF/200V"
-			(at 164.846 136.144 0)
+		(property "Value" "220uF/200V"
+			(at 168.656 136.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30925,8 +30805,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
-			(at 170.18 152.24 0)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm"
+			(at 173.99 152.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30936,8 +30816,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 170.18 152.24 0)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C410335"
+			(at 173.99 152.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30948,7 +30828,7 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 170.18 142.24 0)
+			(at 173.99 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30958,8 +30838,30 @@
 				)
 			)
 		)
-		(property "MPN" "EKXJ201ELL121ML20S"
-			(at 0 0 0)
+		(property "MPN" "EKXG201ETD221MM25S"
+			(at 3.81 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C410335"
+			(at 3.81 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "UCS2D221MHD1TN (Nichicon), for hand soldering"
+			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

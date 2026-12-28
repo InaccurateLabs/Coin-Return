@@ -2,12 +2,22 @@
 
 # Coin Return v3
 
-> ⚠️ **Not finished, do not use.** This is [v2](../Payphone_coin_board_v2/) with C1 and C9 swapped to a bigger-diameter, shorter capacitor. The parts are not yet re-placed or re-routed, there are no fab files, and nothing has been built.
+> ⚠️ **Not finished, do not use.** This is [v2](../Payphone_coin_board_v2/) with C1 and C9 replaced by one shorter, wider capacitor. The layout isn't finished, there are no fab files, and nothing has been built.
 
 ## What changes from v2
 
-- **C1 and C9:** Chemi-Con **EKXJ201ELL121ML20S** (120 µF, 200 V, 16 mm can, 7.5 mm lead spacing, 21.5 mm seated height) instead of v2's EKXJ201ELL121MJ40S (10 mm, about 41.5 mm tall). The footprint is `Capacitor_THT:CP_Radial_D16.0mm_P7.50mm`, with the part number in the schematic's `MPN` field. The two cans need about 17 mm between centres.
-- **To do:** place and route C1 and C9 (they still sit at v2's positions, so DRC reports courtyard overlaps and HV clearance errors there), then re-run DRC and the schematic parity check.
+- **C1:** one 220 µF 200 V capacitor (18 mm can, 25 mm tall, 26.5 mm at most, 7.5 mm lead spacing) instead of v2's two 120 µF ones (C1 and C9, 10 mm, about 41.5 mm tall). C9 is removed. The footprint is `Capacitor_THT:CP_Radial_D18.0mm_P7.50mm`, as on v1. See [Parts](#parts) for which one to order.
+- **To do:** finish routing the HV track around C1, refill the zones, then re-run DRC and the schematic parity check.
+
+## Parts
+
+C1 has two sources. Both fit the same footprint. The KiCad files use the JLCPCB part.
+
+| Ref | Value | If JLCPCB solders it (default) | If you order locally and hand-solder it |
+|---|---|---|---|
+| C1 | 220 µF 200 V, 18 × 25 mm, 7.5 mm leads | LCSC [C410335](https://jlcpcb.com/partdetail/C410335), Chemi-Con EKXG201ETD221MM25S | DigiKey [UCS2D221MHD1TN](https://www.digikey.com/en/products/detail/nichicon/UCS2D221MHD1TN/4332913), Nichicon |
+
+If you hand-solder C1, leave it off the JLCPCB order (untick it in the BOM and placement files). It's **polarized**: the stripe goes to the GND pad. The other parts are the same as [v2's](../docs/build-coin-board-v2.md#3-parts-to-buy).
 
 ## Other open items carried over from v2
 

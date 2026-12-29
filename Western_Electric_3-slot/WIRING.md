@@ -6,6 +6,10 @@ The goal is to get the phone working as a plain rotary phone on an [Analog Redia
 
 ![Wiring diagram](wiring-diagram.png)
 
+<img src="3-slot-inside.jpg" width="480" alt="The opened Western Electric 3-slot payphone: induction coil at the top, hookswitch on the right, coin hopper at the bottom">
+
+*The back half with the front removed. The 101A coil is at the top, the hookswitch contacts are on the right, and the coin hopper is at the bottom.*
+
 The phone has a 101A induction coil and a 452B capacitor in place of the external subscriber set. The wiring was traced from photos and matches the standard Western Electric 302 circuit, so confirm it with a meter as you go.
 
 ## The coil's terminals
@@ -19,6 +23,11 @@ As mounted, the coil is upside down. Looking at the phone:
 | Lower left (two joined screws) | L1 | slate | hookswitch R; **the spare screw takes the phone line** |
 | Lower right | R | red and white | handset (microphone and receiver) |
 | Bottom (two joined screws) | L2 / Y | nothing | **the loose red lug and the other side of the phone line** |
+
+| The coil as mounted, with the hookswitch below | The coil's markings |
+|---|---|
+| <img src="3-slot-coil-hookswitch.jpg" width="400" alt="The 101A coil above the hookswitch contacts, with the loose red lug between them"> | <img src="3-slot-coil-closeup.jpg" width="400" alt="Close-up of the 101A induction coil, turned so its L2 and Y markings read upright"> |
+| The loose red lug is just below the coil's left side | Turned upside down from how it's mounted, so the lettering reads the right way up |
 
 ## Checklist
 
@@ -87,6 +96,13 @@ Don't touch the terminals while the line is plugged in: ringing puts about 90 V 
 The coins strike a bell and a gong in the front half. A pickup next to them (the brass button with two brown wires) should put that sound on the line. In Western Electric's circuit it runs in series with the coin chute's electromagnet: finger **R**, terminal **E**, electromagnet, terminal **A**, pickup, finger **BKX**. That is how the diagram above draws it.
 
 In this phone's photos both brown wires end at **A** and **E**, and nothing runs from there to the **R** and **BKX** fingers, so the pickup looks disconnected. Unplug the phone line for all of this.
+
+| The coin chute, inside the front half | The five contact fingers |
+|---|---|
+| <img src="3-slot-coin-chute.jpg" width="400" alt="The coin chute with its electromagnet at the top, the round pickup on the left, the bell on the right, and terminals A and E below"> | <img src="3-slot-contact-fingers.jpg" width="400" alt="Terminals A and E with brown and green wires, above five contact fingers"> |
+| Electromagnet at the top, pickup (round, with brown wires) on the left, bell on the right, terminals **A** and **E** below | Top to bottom: **W**, **Y** (yellow), **BB** (blue), **R** (red) and **BKX** (two black wires) |
+
+*Both photos were taken before the changes below.*
 
 - [x] Add the missing wire from terminal **E** to finger **R** (red-white in the original, orange-white here).
 - [x] Take the brown wire off **E**. Measure from it to terminal **A**: this is the pickup alone. Measured: **22.5 Ω**.
